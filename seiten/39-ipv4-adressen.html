@@ -1,0 +1,217 @@
+<!-- ================================================================ 39 -->
+<section class="seite" data-nr="39">
+  <header class="kopf"><span class="wo"><b>3.1</b> IPv4-Adressen</span><span>Etappe 3 · Adressen vergeben</span></header>
+  <div class="inhalt">
+    <div class="thema-kopf">
+      <div>
+        <div class="nr">THEMA 3.1</div>
+        <h1>IPv4-Adressen<span class="cursor">_</span></h1>
+        <p class="kurz">Wie eine IPv4-Adresse aufgebaut ist, wie Du sie ins Dualsystem umrechnest und welche Adressarten es gibt.</p>
+      </div>
+      <div class="buffet">
+        <div><span class="label dunkel">Im Lernbuffet</span>
+          <ul><li>Infoseite IPv4-Adressen</li><li>Lernpaket IPv4-Adressen</li><li>Input (freiwillig)</li><li>Selbstüberprüfung</li></ul>
+        </div>
+        <div class="qr">QR<br>zum<br>Thema</div>
+      </div>
+    </div>
+
+    <div class="blick">
+      <span class="label">Auf einen Blick</span>
+      <ul>
+        <li>Eine IPv4-Adresse ist <b>32 Bit</b> lang. Man teilt sie in vier <b>Oktette</b> zu je 8 Bit und schreibt jedes Oktett als Dezimalzahl von 0 bis 255, getrennt durch Punkte: <code>192.168.10.1</code></li>
+        <li>Zum Umrechnen nutzt Du die Stellenwerttafel. Beispiel: 192 = 128 + 64</li>
+      </ul>
+      <div style="display:flex;gap:4mm;align-items:center;margin:1.4mm 0 1.4mm 4mm">
+        <div>
+          <div class="bits kopfzeile"><span>128</span><span>64</span><span>32</span><span>16</span><span>8</span><span>4</span><span>2</span><span>1</span></div><br>
+          <div class="bits" style="margin-top:-1px"><span>1</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></div>
+        </div>
+        <span class="mono">= 192</span>
+      </div>
+      <ul>
+        <li><b>Private Adressen</b> gelten nur im eigenen Netz und werden im Internet nicht weitergeleitet:<br>
+          <code>10.0.0.0</code> bis <code>10.255.255.255</code> · <code>172.16.0.0</code> bis <code>172.31.255.255</code> · <code>192.168.0.0</code> bis <code>192.168.255.255</code></li>
+        <li><b>Besondere Adressen:</b> <code>127.0.0.0</code> bis <code>127.255.255.255</code> ist <b>Loopback</b> (der eigene Rechner). <code>169.254.0.0</code> bis <code>169.254.255.255</code> ist <b>APIPA</b>: Diese Adresse gibt sich ein Gerät selbst, wenn kein DHCP-Server antwortet.</li>
+        <li>Fast alle übrigen Adressen sind <b>öffentlich</b>: weltweit eindeutig und im Internet erreichbar.</li>
+      </ul>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">1</div>
+      <div>
+        <div class="a-kopf"><h3>Von dezimal nach dual</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Beginne links: Passt 128 in die Zahl? Dann schreibe 1 und rechne mit dem Rest weiter, sonst 0. Die erste Zeile ist ein Beispiel.</p>
+          <table class="ausfuellen" style="--h:6.8mm">
+            <tr><th>Dezimal</th><th class="mitte">128</th><th class="mitte">64</th><th class="mitte">32</th><th class="mitte">16</th><th class="mitte">8</th><th class="mitte">4</th><th class="mitte">2</th><th class="mitte">1</th><th style="width:34mm">Probe</th></tr>
+            <tr><td class="geg">192</td><td class="geg mitte">1</td><td class="geg mitte">1</td><td class="geg mitte">0</td><td class="geg mitte">0</td><td class="geg mitte">0</td><td class="geg mitte">0</td><td class="geg mitte">0</td><td class="geg mitte">0</td><td class="geg">128 + 64</td></tr>
+            <tr><td class="geg">13</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="geg">100</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="geg">172</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="geg">255</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="geg">0</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">2</div>
+      <div>
+        <div class="a-kopf"><h3>Von dual nach dezimal</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <div class="zwei-eng" style="grid-template-columns:repeat(5,1fr);line-height:2.4">
+            <div><span class="dual">00001111</span><br>= <span class="luecke" style="--b:14mm"></span></div>
+            <div><span class="dual">10000001</span><br>= <span class="luecke" style="--b:14mm"></span></div>
+            <div><span class="dual">11000000</span><br>= <span class="luecke" style="--b:14mm"></span></div>
+            <div><span class="dual">11111110</span><br>= <span class="luecke" style="--b:14mm"></span></div>
+            <div><span class="dual">01010101</span><br>= <span class="luecke" style="--b:14mm"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 40 -->
+<section class="seite" data-nr="40">
+  <header class="kopf"><span class="wo"><b>3.1</b> IPv4-Adressen</span><span>Etappe 3 · Adressen vergeben</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">3</div>
+      <div>
+        <div class="a-kopf"><h3>Ganze Adressen umrechnen</h3><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>a) Schreibe <code>172.16.5.200</code> im Dualsystem. Denke an die führenden Nullen: Jedes Oktett hat genau 8 Stellen.</p>
+          <div style="display:flex;gap:1.6mm;align-items:center">
+            <div class="bits eng"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><b>.</b>
+            <div class="bits eng"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><b>.</b>
+            <div class="bits eng"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><b>.</b>
+            <div class="bits eng"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+          <p>b) Welche Adresse ist das? <span class="dual">11000000.10101000.00000001.00001010</span></p>
+          <p style="line-height:2.2"><span class="luecke" style="--b:16mm"></span>.<span class="luecke" style="--b:16mm"></span>.<span class="luecke" style="--b:16mm"></span>.<span class="luecke" style="--b:16mm"></span></p>
+          <div class="karo" style="--n:5"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">4</div>
+      <div>
+        <div class="a-kopf"><h3>Gültig oder nicht?</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <table class="ausfuellen">
+            <tr><th>Adresse</th><th class="mitte" style="width:16mm">gültig</th><th class="mitte" style="width:16mm">ungültig</th><th style="width:78mm">Begründung, wenn ungültig</th></tr>
+            <tr><td class="geg">192.168.1.256</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td></tr>
+            <tr><td class="geg">10.0.0.1</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td></tr>
+            <tr><td class="geg">192.168.0</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td></tr>
+            <tr><td class="geg">8.8.8.8</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td></tr>
+            <tr><td class="geg">172.16.300.1</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">5</div>
+      <div>
+        <div class="a-kopf"><h3>Welche Adressart?</h3><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <table class="ausfuellen" style="--h:6.6mm">
+            <tr><th>Adresse</th><th class="mitte" style="width:20mm">privat</th><th class="mitte" style="width:20mm">öffentlich</th><th class="mitte" style="width:20mm">Loopback</th><th class="mitte" style="width:20mm">APIPA</th></tr>
+            <tr><td class="geg">10.20.30.40</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td class="geg">172.20.1.5</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td class="geg">172.32.0.1</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td class="geg">192.168.178.20</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td class="geg">169.254.12.7</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td class="geg">127.0.0.1</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td class="geg">192.169.1.1</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+          </table>
+          <div class="tipp"><span class="label">Tipp</span>Bei 172 entscheidet das zweite Oktett: Nur 16 bis 31 ist privat. Bei 192 müssen die ersten beiden Oktette genau 192.168 sein.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">6</div>
+      <div>
+        <div class="a-kopf"><h3>Zwei Adressen für einen Router</h3><span class="chip buero">Am Büro</span><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Der Router der LIFestyle Architekten hat zwei Anschlüsse. Ins Büro hat er die Adresse <code>192.168.10.1</code>, zum Internet hin <code>84.150.23.7</code>. Erkläre, warum er zwei verschiedene Arten von Adressen braucht.</p>
+          <div class="linien" style="--n:3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 41 -->
+<section class="seite" data-nr="41">
+  <header class="kopf"><span class="wo"><b>3.1</b> IPv4-Adressen</span><span>Etappe 3 · Adressen vergeben</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">7</div>
+      <div>
+        <div class="a-kopf"><h3>Warum IPv4-Adressen knapp sind</h3><span class="chip">Rechner</span><span class="stufe s3"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>a) Wie viele verschiedene IPv4-Adressen gibt es? Schreibe die Rechnung auf.</p>
+          <div class="linien" style="--n:1"></div>
+          <p>b) Auf der Erde leben über 8 Milliarden Menschen. Viele besitzen ein Smartphone und einen Computer. Reichen die Adressen?</p>
+          <div class="linien" style="--n:2"></div>
+          <p>c) Nenne zwei Wege, wie das Internet trotzdem funktioniert.</p>
+          <div class="linien" style="--n:2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">8</div>
+      <div>
+        <div class="a-kopf"><h3>Adressen-Diktat</h3><span class="chip">Zu zweit</span><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Eine Person denkt sich eine IPv4-Adresse aus und liest sie dual vor, Oktett für Oktett. Die andere schreibt mit und rechnet die Adresse dezimal aus. Nach drei Adressen tauscht Ihr. Kontrolliert jede Adresse gemeinsam.</p>
+          <div class="karo" style="--n:6"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pruefung">
+      <span class="punkte">4 Punkte</span>
+      <span class="label">Wie in der Prüfung</span>
+      <p class="situation">Ein Mitarbeiter ruft beim Support an: „Mein Rechner hat die IP-Adresse 169.254.10.33 und ich komme nicht ins Internet.“</p>
+      <p>a) Erläutern Sie, wie diese Adresse zustande kommt. <span class="leise">(2 Punkte)</span></p>
+      <div class="linien" style="--n:2"></div>
+      <p>b) Nennen Sie zwei mögliche Ursachen. <span class="leise">(2 Punkte)</span></p>
+      <div class="linien" style="--n:2"></div>
+    </div>
+
+    <div class="zwei" style="margin-top:auto">
+      <div class="wortschatz">
+        <span class="label dunkel">Fachwortschatz</span>
+        <table>
+          <tr><td>Adresse</td><td>address</td></tr>
+          <tr><td>Oktett</td><td>octet</td></tr>
+          <tr><td>Dualzahl</td><td>binary number</td></tr>
+          <tr><td>private Adresse</td><td>private address</td></tr>
+          <tr><td>öffentliche Adresse</td><td>public address</td></tr>
+          <tr><td>Loopback-Adresse</td><td>loopback address</td></tr>
+        </table>
+      </div>
+      <div class="kann">
+        <span class="label dunkel">Das kann ich</span>
+        <table>
+          <tr><td>den Aufbau einer IPv4-Adresse beschreiben</td><td class="ref">3, 4</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>zwischen dezimal und dual umrechnen</td><td class="ref">1–3, 8</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>private, öffentliche und besondere Adressen unterscheiden</td><td class="ref">5, 6, P</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Kür: erklären, warum IPv4-Adressen knapp sind</td><td class="ref">7</td><td class="hak"><span class="box"></span></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="weiter"><span class="leise" style="border:none;padding:0;background:none">Weiter</span><i>›</i><span>Lernpaket IPv4-Adressen</span><i>›</i><span>Selbstüberprüfung</span><i>›</i><span class="ziel">Kompetenznachweis</span></div>
+  </div>
+  <footer class="fuss"></footer>
+</section>

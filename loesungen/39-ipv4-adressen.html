@@ -1,0 +1,10 @@
+<h3>3.1 IPv4-Adressen (S. 39–41)</h3>
+<div class="l"><b class="n">1</b> 13 = <span class="dual">00001101</span> (8+4+1) · 100 = <span class="dual">01100100</span> (64+32+4) · 172 = <span class="dual">10101100</span> (128+32+8+4) · 255 = <span class="dual">11111111</span> · 0 = <span class="dual">00000000</span></div>
+<div class="l"><b class="n">2</b> 15 · 129 · 192 · 254 · 85</div>
+<div class="l"><b class="n">3</b> a) <span class="dual">10101100.00010000.00000101.11001000</span> b) 192.168.1.10</div>
+<div class="l"><b class="n">4</b> ungültig (256 &gt; 255) · gültig · ungültig (nur drei Oktette) · gültig · ungültig (300 &gt; 255)</div>
+<div class="l"><b class="n">5</b> privat · privat · öffentlich (172.32 liegt außerhalb von 172.16 bis 172.31) · privat · APIPA · Loopback · öffentlich (192.169, nicht 192.168)</div>
+<div class="l"><b class="n">6</b> Innen nutzt das Büro private Adressen: frei wählbar, im Internet nicht weitergeleitet. Außen braucht der Router eine öffentliche Adresse vom Provider, weltweit eindeutig; nur über sie ist das Büro im Internet erreichbar. Wie der Router zwischen beiden übersetzt (NAT), lernst Du in Etappe 4.</div>
+<div class="l"><b class="n">7</b> a) 2<sup>32</sup> = 4 294 967 296, rund 4,3 Milliarden. b) Nein, das ist weniger als eine Adresse pro Mensch; dazu kommen Server, Router und vernetzte Geräte. c) NAT: viele Geräte mit privaten Adressen teilen sich eine öffentliche. IPv6: Adressen mit 128 Bit.</div>
+<div class="l"><b class="n">8</b> Kontrolle gemeinsam.</div>
+<div class="l"><b class="n">P</b> a) 169.254.x.x ist eine APIPA-Adresse. Der Client bezieht seine Adresse per DHCP, hat aber keine Antwort bekommen und sich deshalb selbst eine Adresse aus 169.254.0.0/16 gegeben. Ein Gateway hat er so nicht. b) Zwei von: Kabel nicht gesteckt oder defekt · Switch-Port aus · DHCP-Server ausgefallen · alle Adressen im Bereich vergeben · WLAN nicht verbunden.</div>

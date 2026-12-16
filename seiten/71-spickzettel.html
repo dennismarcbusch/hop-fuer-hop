@@ -1,0 +1,78 @@
+<!-- ================================================================ 71 -->
+<section class="seite" data-nr="71">
+  <header class="kopf"><span class="wo"><b>Anhang</b> Spickzettel</span><span>Lernfeld 3 · Clients in Netzwerke einbinden</span></header>
+  <div class="inhalt">
+    <h1>Spickzettel<span class="cursor">_</span></h1>
+
+    <div>
+      <h3 style="margin-bottom:1.2mm">Zweierpotenzen</h3>
+      <table class="ausfuellen" style="--h:6.4mm;font-size:8pt">
+        <tr><th>n</th><th class="mitte">0</th><th class="mitte">1</th><th class="mitte">2</th><th class="mitte">3</th><th class="mitte">4</th><th class="mitte">5</th><th class="mitte">6</th><th class="mitte">7</th><th class="mitte">8</th><th class="mitte">9</th><th class="mitte">10</th><th class="mitte">11</th><th class="mitte">12</th></tr>
+        <tr><td class="geg">2<sup>n</sup></td><td class="geg mitte">1</td><td class="geg mitte">2</td><td class="geg mitte">4</td><td class="geg mitte">8</td><td class="geg mitte">16</td><td class="geg mitte">32</td><td class="geg mitte">64</td><td class="geg mitte">128</td><td class="geg mitte">256</td><td class="geg mitte">512</td><td class="geg mitte">1024</td><td class="geg mitte">2048</td><td class="geg mitte">4096</td></tr>
+      </table>
+      <p class="klein mono" style="margin-top:1mm">2<sup>13</sup> = 8192 · 2<sup>14</sup> = 16 384 · 2<sup>15</sup> = 32 768 · 2<sup>16</sup> = 65 536 · 2<sup>24</sup> = 16 777 216 · 2<sup>32</sup> = 4 294 967 296</p>
+    </div>
+
+    <div class="zwei">
+      <div>
+        <h3 style="margin-bottom:1.2mm">Maskenwerte in einem Oktett</h3>
+        <table class="ausfuellen" style="--h:5.6mm;font-size:8pt">
+          <tr><th class="mitte">Einsen</th><th>dual</th><th class="mitte">dezimal</th></tr>
+          <tr><td class="geg mitte">0</td><td class="geg">00000000</td><td class="geg mitte">0</td></tr>
+          <tr><td class="geg mitte">1</td><td class="geg">10000000</td><td class="geg mitte">128</td></tr>
+          <tr><td class="geg mitte">2</td><td class="geg">11000000</td><td class="geg mitte">192</td></tr>
+          <tr><td class="geg mitte">3</td><td class="geg">11100000</td><td class="geg mitte">224</td></tr>
+          <tr><td class="geg mitte">4</td><td class="geg">11110000</td><td class="geg mitte">240</td></tr>
+          <tr><td class="geg mitte">5</td><td class="geg">11111000</td><td class="geg mitte">248</td></tr>
+          <tr><td class="geg mitte">6</td><td class="geg">11111100</td><td class="geg mitte">252</td></tr>
+          <tr><td class="geg mitte">7</td><td class="geg">11111110</td><td class="geg mitte">254</td></tr>
+          <tr><td class="geg mitte">8</td><td class="geg">11111111</td><td class="geg mitte">255</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3 style="margin-bottom:1.2mm">Präfix, Maske, Hosts</h3>
+        <table class="ausfuellen" style="--h:4.95mm;font-size:7.8pt">
+          <tr><th>Präfix</th><th>Subnetzmaske</th><th class="mitte">Hosts</th></tr>
+          <tr><td class="geg">/8</td><td class="geg">255.0.0.0</td><td class="geg mitte">16 777 214</td></tr>
+          <tr><td class="geg">/16</td><td class="geg">255.255.0.0</td><td class="geg mitte">65 534</td></tr>
+          <tr><td class="geg">/20</td><td class="geg">255.255.240.0</td><td class="geg mitte">4094</td></tr>
+          <tr><td class="geg">/22</td><td class="geg">255.255.252.0</td><td class="geg mitte">1022</td></tr>
+          <tr><td class="geg">/23</td><td class="geg">255.255.254.0</td><td class="geg mitte">510</td></tr>
+          <tr><td class="geg">/24</td><td class="geg">255.255.255.0</td><td class="geg mitte">254</td></tr>
+          <tr><td class="geg">/25</td><td class="geg">255.255.255.128</td><td class="geg mitte">126</td></tr>
+          <tr><td class="geg">/26</td><td class="geg">255.255.255.192</td><td class="geg mitte">62</td></tr>
+          <tr><td class="geg">/27</td><td class="geg">255.255.255.224</td><td class="geg mitte">30</td></tr>
+          <tr><td class="geg">/28</td><td class="geg">255.255.255.240</td><td class="geg mitte">14</td></tr>
+          <tr><td class="geg">/29</td><td class="geg">255.255.255.248</td><td class="geg mitte">6</td></tr>
+          <tr><td class="geg">/30</td><td class="geg">255.255.255.252</td><td class="geg mitte">2</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="zwei">
+      <div>
+        <h3 style="margin-bottom:1.2mm">Adressbereiche</h3>
+        <table class="ausfuellen" style="--h:6mm;font-size:8pt">
+          <tr><td>privat</td><td class="geg">10.0.0.0/8</td></tr>
+          <tr><td>privat</td><td class="geg">172.16.0.0/12</td></tr>
+          <tr><td>privat</td><td class="geg">192.168.0.0/16</td></tr>
+          <tr><td>Loopback</td><td class="geg">127.0.0.0/8</td></tr>
+          <tr><td>APIPA</td><td class="geg">169.254.0.0/16</td></tr>
+          <tr><td>Broadcast an alle</td><td class="geg">255.255.255.255</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3 style="margin-bottom:1.2mm">Häufige Ports <span class="leise klein">(Etappe 4)</span></h3>
+        <table class="ausfuellen" style="--h:6mm;font-size:8pt">
+          <tr><td class="geg">20, 21</td><td>FTP</td><td class="geg">80</td><td>HTTP</td></tr>
+          <tr><td class="geg">22</td><td>SSH</td><td class="geg">110</td><td>POP3</td></tr>
+          <tr><td class="geg">23</td><td>Telnet</td><td class="geg">143</td><td>IMAP</td></tr>
+          <tr><td class="geg">25</td><td>SMTP</td><td class="geg">443</td><td>HTTPS</td></tr>
+          <tr><td class="geg">53</td><td>DNS</td><td class="geg">3389</td><td>RDP</td></tr>
+          <tr><td class="geg">67, 68</td><td>DHCP</td><td></td><td></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>

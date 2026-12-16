@@ -1,0 +1,16 @@
+<h3>3.2 Netzkennzahlen (S. 42–44)</h3>
+<div class="l"><b class="n">1</b> /8 = 255.0.0.0 · /16 = 255.255.0.0 · 255.255.255.0 = /24 · 255.255.255.252 = /30 · /25 = 255.255.255.128 · 255.255.255.224 = /27 · /20 = 255.255.240.0 · 255.255.248.0 = /21</div>
+<div class="l"><b class="n">2</b> a) nach dem dritten Punkt: <span class="dual">…00001010 | 01001101</span> b) zwei Stellen weiter: <span class="dual">…00001010.01 | 001101</span> c) nach dem ersten Oktett: <span class="dual">00001010 | .00000001…</span></div>
+<div class="l"><b class="n">3</b> 45 = <span class="dual">00101101</span> · 240 = <span class="dual">11110000</span> · UND = <span class="dual">00100000</span> = 32. Netzadresse 172.16.32.0 · Broadcast 172.16.47.255 (32 + 15 im dritten Oktett) · 12 Hostbits · 2<sup>12</sup> − 2 = 4094 Hosts</div>
+<div class="l"><b class="n">4</b>
+  <table>
+    <tr><th></th><th>Netz</th><th>Broadcast</th><th>erster</th><th>letzter</th><th>Hosts</th></tr>
+    <tr><td>a</td><td>10.0.5.0</td><td>10.0.5.255</td><td>.1</td><td>.254</td><td>254</td></tr>
+    <tr><td>b</td><td>…1.128</td><td>…1.255</td><td>.129</td><td>.254</td><td>126</td></tr>
+    <tr><td>c</td><td>…20.32</td><td>…20.63</td><td>.33</td><td>.62</td><td>30</td></tr>
+    <tr><td>d</td><td>172.20.192.0</td><td>172.20.255.255</td><td>…192.1</td><td>…255.254</td><td>16 382</td></tr>
+  </table>
+  Zu d): 200 = <span class="dual">11001000</span>, Maske im dritten Oktett 192 = <span class="dual">11000000</span>, UND = 192; 14 Hostbits.</div>
+<div class="l"><b class="n">5</b> a) ja (beide 192.168.10.0) · b) nein (192.168.10.0 und 192.168.10.64) · c) ja (beide 10.1.0.0) · d) nein (172.16.5.0 und 172.16.6.0)</div>
+<div class="l"><b class="n">6</b> 255.255.255.0 · 192.168.10.255 · 192.168.10.1 bis 192.168.10.254 · 254 Adressen. Ein /28-Netz hat 2<sup>4</sup> − 2 = 14 Hosts. Das reicht nicht: Schon 15 Arbeitsplätze, Router, Server und Drucker sind 18 Geräte, dazu Access Point und Laptops.</div>
+<div class="l"><b class="n">P</b> a) 100 = <span class="dual">01100100</span>, Maske 224 = <span class="dual">11100000</span>, UND = 96. Netzadresse 192.168.50.96, Broadcast 192.168.50.127. b) Das Gateway 192.168.50.129 liegt außerhalb des eigenen Netzes (.96 bis .127). Der Client kann es nicht direkt erreichen und hat damit keinen Weg in fremde Netze. Lösung: ein Gateway aus dem eigenen Netz eintragen oder Adresse und Maske des Clients korrigieren.</div>

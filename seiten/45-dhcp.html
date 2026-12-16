@@ -1,0 +1,158 @@
+<!-- ================================================================ 45 -->
+<section class="seite" data-nr="45">
+  <header class="kopf"><span class="wo"><b>3.3</b> DHCP</span><span>Etappe 3 · Adressen vergeben</span></header>
+  <div class="inhalt">
+    <div class="thema-kopf">
+      <div>
+        <div class="nr">THEMA 3.3</div>
+        <h1>DHCP<span class="cursor">_</span></h1>
+        <p class="kurz">Wie Clients Adresse, Maske, Gateway und DNS-Server automatisch bekommen und wie Du einen Adressbereich planst.</p>
+      </div>
+      <div class="buffet">
+        <div><span class="label dunkel">Im Lernbuffet</span>
+          <ul><li>Infoseite DHCP</li><li>Simulation in Packet Tracer</li><li>Input (freiwillig)</li><li>Selbstüberprüfung</li></ul>
+        </div>
+        <div class="qr">QR<br>zum<br>Thema</div>
+      </div>
+    </div>
+
+    <div class="blick">
+      <span class="label">Auf einen Blick</span>
+      <ul>
+        <li><b>DHCP</b> (Dynamic Host Configuration Protocol) vergibt Adressen automatisch. Der <b>DHCP-Server</b> verwaltet dafür einen <b>Bereich</b> (Pool) freier Adressen.</li>
+        <li>Ein Client bekommt mindestens: IP-Adresse, Subnetzmaske, Standardgateway, DNS-Server und die <b>Leasedauer</b>. Die Adresse ist nur geliehen; nach der Hälfte der Leasedauer bittet der Client um Verlängerung.</li>
+        <li>Router, Server und Drucker brauchen gleichbleibende Adressen: <b>statisch</b> eingetragen und aus dem Bereich <b>ausgeschlossen</b>, oder per <b>Reservierung</b> (der Server gibt einer bestimmten MAC-Adresse immer dieselbe IP-Adresse).</li>
+      </ul>
+      <svg viewBox="0 0 170 58" style="width:146mm;height:auto;display:block;margin:1.6mm auto 0">
+        <rect x="2" y="3" width="34" height="52" rx="3" fill="#FFFFFF" stroke="#0B0F14" stroke-width="1"/>
+        <rect x="134" y="3" width="34" height="52" rx="3" fill="#FFFFFF" stroke="#0B0F14" stroke-width="1"/>
+        <text x="19" y="11" font-size="4.2" font-weight="700" text-anchor="middle">CLIENT</text>
+        <text x="151" y="11" font-size="4.2" font-weight="700" text-anchor="middle">DHCP-SERVER</text>
+        <use href="#pc" x="11" y="20" width="16" height="12"/>
+        <text x="19" y="40" font-size="3.2" text-anchor="middle" fill="#5B6573">UDP-Port 68</text>
+        <text x="19" y="45" font-size="3.2" text-anchor="middle" fill="#5B6573">noch ohne Adresse</text>
+        <g transform="translate(142 17)" stroke="#0B0F14" stroke-width=".8"><rect width="18" height="5.4" rx=".8" fill="#FFFFFF"/><rect y="6.2" width="18" height="5.4" rx=".8" fill="#FFFFFF"/><rect y="12.4" width="18" height="5.4" rx=".8" fill="#FFFFFF"/><g fill="#FFB020" stroke-width=".4"><rect x="2" y="1.7" width="2" height="2"/><rect x="2" y="7.9" width="2" height="2"/><rect x="2" y="14.1" width="2" height="2"/></g></g>
+        <text x="151" y="40" font-size="3.2" text-anchor="middle" fill="#5B6573">UDP-Port 67</text>
+        <g stroke="#0B0F14" stroke-width=".9" fill="none" marker-end="url(#spitze)">
+          <path d="M39 16 H131" stroke-dasharray="2.4 1.6"/>
+          <path d="M131 27 H39"/>
+          <path d="M39 38 H131" stroke-dasharray="2.4 1.6"/>
+          <path d="M131 49 H39"/>
+        </g>
+        <g font-size="3.6" text-anchor="middle">
+          <text x="85" y="14"><tspan font-weight="800" fill="#A85F00">1</tspan> DHCPDISCOVER · Broadcast</text>
+          <text x="85" y="25"><tspan font-weight="800" fill="#A85F00">2</tspan> DHCPOFFER</text>
+          <text x="85" y="36"><tspan font-weight="800" fill="#A85F00">3</tspan> DHCPREQUEST · Broadcast</text>
+          <text x="85" y="47"><tspan font-weight="800" fill="#A85F00">4</tspan> DHCPACK</text>
+        </g>
+      </svg>
+      <p class="klein leise" style="margin-top:.6mm">Merkwort: <b>DORA</b> (Discover, Offer, Request, Acknowledge). Gestrichelt: Broadcast an alle.</p>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">1</div>
+      <div>
+        <div class="a-kopf"><h3>Wer sagt was?</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Schreibe in den Kreis die Nummer im Ablauf und darunter den Namen der Nachricht und wer sie schickt.</p>
+          <div class="karten">
+            <div class="karte"><span class="eck"></span><p style="padding-right:6mm">„Ich nehme das Angebot von Server 192.168.10.1 an.“</p><div class="linien" style="--n:1;margin-top:1mm"></div></div>
+            <div class="karte"><span class="eck"></span><p style="padding-right:6mm">„Ich biete Dir 192.168.10.105 an.“</p><div class="linien" style="--n:1;margin-top:1mm"></div></div>
+            <div class="karte"><span class="eck"></span><p style="padding-right:6mm">„Bestätigt. Die Adresse gehört Dir für 8 Stunden.“</p><div class="linien" style="--n:1;margin-top:1mm"></div></div>
+            <div class="karte"><span class="eck"></span><p style="padding-right:6mm">„Gibt es hier einen DHCP-Server?“</p><div class="linien" style="--n:1;margin-top:1mm"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">2</div>
+      <div>
+        <div class="a-kopf"><h3>Ein Client startet</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text" style="line-height:2.25">
+          Ein Client kennt beim Start weder seine eigene Adresse noch die des DHCP-Servers. Deshalb schickt er seine erste Nachricht als <span class="luecke" style="--b:26mm"></span> an alle. Als Absender verwendet er <span class="luecke" style="--b:24mm"></span>.
+          Der Server antwortet mit einem <span class="luecke" style="--b:28mm"></span>. Die Adresse gehört dem Client nur für die <span class="luecke" style="--b:26mm"></span>; nach der <span class="luecke" style="--b:18mm"></span> dieser Zeit bittet er um Verlängerung.
+          Antwortet kein DHCP-Server, gibt sich ein Windows-Client selbst eine Adresse aus dem Bereich <span class="luecke" style="--b:44mm"></span>.
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 46 -->
+<section class="seite" data-nr="46">
+  <header class="kopf"><span class="wo"><b>3.3</b> DHCP</span><span>Etappe 3 · Adressen vergeben</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">3</div>
+      <div>
+        <div class="a-kopf"><h3>Einen Bereich planen</h3><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Eine Zahnarztpraxis nutzt das Netz <code>192.168.50.0/24</code>. Der Router hat <code>.1</code>, der Server <code>.5</code>, beide statisch. Zwei Drucker sollen immer dieselbe Adresse bekommen. Für 8 PCs und 6 Tablets soll DHCP die Adressen vergeben, mit Platz für neue Geräte.</p>
+          <table class="ausfuellen" style="--h:6.6mm">
+            <tr><td style="width:50mm">Bereich (Pool) von … bis …</td><td></td></tr>
+            <tr><td>ausgeschlossene Adressen</td><td></td></tr>
+            <tr><td>Reservierung Drucker 1</td><td></td></tr>
+            <tr><td>Reservierung Drucker 2</td><td></td></tr>
+            <tr><td>Option Standardgateway</td><td></td></tr>
+            <tr><td>Option DNS-Server</td><td></td></tr>
+            <tr><td>Leasedauer mit Begründung</td><td></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">4</div>
+      <div>
+        <div class="a-kopf"><h3>Plötzlich im falschen Netz</h3><span class="chip buero">Am Büro</span><span class="stufe s3"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Im Büro (Netz <code>192.168.10.0/24</code>, DHCP-Server auf dem Router <code>192.168.10.1</code>) erreichen einige Clients seit heute den Server nicht mehr. Ein Client zeigt:</p>
+<div class="term">C:\&gt; ipconfig /all
+   DHCP aktiviert. . . . . . . . . . : Ja
+   IPv4-Adresse  . . . . . . . . . . : <b>192.168.0.23</b>(Bevorzugt)
+   Subnetzmaske  . . . . . . . . . . : 255.255.255.0
+   Standardgateway . . . . . . . . . : 192.168.0.1
+   DHCP-Server . . . . . . . . . . . : <b>192.168.0.1</b>
+   DNS-Server  . . . . . . . . . . . : 192.168.0.1</div>
+          <p>a) Was ist passiert?</p>
+          <div class="linien" style="--n:2"></div>
+          <p>b) Wie findest und behebst Du die Ursache?</p>
+          <div class="linien" style="--n:2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pruefung">
+      <span class="punkte">2 Punkte</span>
+      <span class="label">Wie in der Prüfung</span>
+      <p>Erläutern Sie, warum ein Client die Nachricht DHCPDISCOVER als Broadcast versendet.</p>
+      <div class="linien" style="--n:2"></div>
+    </div>
+
+    <div class="zwei" style="margin-top:auto">
+      <div class="wortschatz">
+        <span class="label dunkel">Fachwortschatz</span>
+        <table>
+          <tr><td>Adressbereich</td><td>address pool, scope</td></tr>
+          <tr><td>Reservierung</td><td>reservation</td></tr>
+          <tr><td>Ausschluss</td><td>exclusion</td></tr>
+          <tr><td>Leasedauer</td><td>lease time</td></tr>
+          <tr><td>Angebot, Bestätigung</td><td>offer, acknowledgement</td></tr>
+        </table>
+      </div>
+      <div class="kann">
+        <span class="label dunkel">Das kann ich</span>
+        <table>
+          <tr><td>erklären, wozu DHCP dient und was ein Client bekommt</td><td class="ref">2</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>den Ablauf DORA beschreiben</td><td class="ref">1, P</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>einen Bereich mit festen Adressen planen</td><td class="ref">3</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Kür: typische DHCP-Fehler erkennen</td><td class="ref">4</td><td class="hak"><span class="box"></span></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="weiter"><span class="leise" style="border:none;padding:0;background:none">Weiter</span><i>›</i><span>Simulation in Packet Tracer</span><i>›</i><span>Selbstüberprüfung</span><i>›</i><span class="ziel">Kompetenznachweis</span></div>
+  </div>
+  <footer class="fuss"></footer>
+</section>

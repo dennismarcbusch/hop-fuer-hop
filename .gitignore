@@ -1,0 +1,5 @@
+# Gebautes, nicht einchecken
+heft.html
+*.pdf
+vorschau/
+__pycache__/

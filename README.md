@@ -1,0 +1,98 @@
+# Hop für Hop
+
+Ein freies Arbeitsheft zum Hineinschreiben für **IT-Systeme, Jahrgangsstufe 10**, Lernfeld 3 „Clients in Netzwerke einbinden“, im ersten Ausbildungsjahr der IT-Berufe an der Berufsschule.
+
+Stand 16.12.2026 · **Entwurf**, geschrieben von Claude, fachlich noch nicht von einer Lehrkraft geprüft. Der vollständige Entwurf mit allen 72 Seiten entsteht gerade; danach teilen die Kolleginnen und Kollegen das Heft zur Durchsicht unter sich auf.
+
+## Idee
+
+Das Lernbuffet (SeGeL-Baustein „Guide mit Alternativen“) bekommt neben Infoseite, Lernpaket, Input und Fremdquellen ein klassisches **Arbeitsheft**, wie es am Gymnasium in Englisch, Mathematik oder Latein verwendet wird: ein gedrucktes A4-Heft zum Hineinschreiben, parallel zu den Themen, mit Aufgaben in Stufen, Selbsttests und Lösungen.
+
+- **Für wen:** Lernende, die lieber mit Stift üben, und für Phasen ohne Gerät.
+- **Was es nicht ist:** kein Lehrbuch. Die Erklärung steht auf der Infoseite; das Heft hat je Thema nur einen kurzen Merkkasten „Auf einen Blick“.
+- **Ort im SeGeL-Ablauf:** eine Wahl im Lernbuffet, vor Selbstüberprüfung und Kompetenznachweis. Nachweise bleiben in ByCS.
+
+## Titel
+
+Ein Hop ist die Teilstrecke, die ein Datenpaket bis zum nächsten Router zurücklegt. Das Heft führt ebenso Station für Station durch das Lernfeld bis zur Übergabe des Büros. Der Titel gehört zur IT (anders als etwa „Logbuch“, das in jedes Fach passt) und klingt wie „Schritt für Schritt“, man versteht ihn also auch ohne den Fachbegriff. Auf dem Umschlag steht darüber „Arbeitsheft · Jahrgangsstufe 10“. Entschieden am 16.12.2026. Ob es schon Hefte oder Bücher mit diesem Namen gibt, ist nicht geprüft.
+
+## Bauen
+
+Voraussetzungen: Python 3 mit [Playwright](https://playwright.dev/python/) und Chromium (`pip install playwright` und `playwright install chromium`), für Vorschaubilder `pdftoppm` (Paket poppler-utils).
+
+```bash
+python bauen.py --png
+```
+
+Ergebnis: `heft.html`, `Hop-fuer-Hop-ITS10-Entwurf.pdf` und mit `--png` Vorschaubilder je Seite in `vorschau/` (`seite-17.png`, `seite-L1.png` …). Alles davon ist gebaut und wird nicht eingecheckt. Mit `--ausgabe ORDNER` landet es in einem anderen Ordner. Das Skript meldet jede Seite, deren Inhalt nicht auf das Blatt passt, und endet dann mit Fehlercode 1.
+
+Was der Bau selbst erledigt, damit niemand es von Hand pflegen muss:
+
+- links/rechts und die Fußzeile jeder Seite, mit dem Baudatum als Stand (`{{STAND}}` im Text wird ebenfalls ersetzt),
+- die Lösungsseiten: `heft.js` füllt Seite für Seite mit den Blöcken aus `loesungen/`,
+- den Fachwortschatz im Anhang (Seite 69–70): alphabetisch aus den Wortschatz-Kästen aller Themen,
+- Hinweise auf fehlende Heftseiten (Soll: 1–72) und Fehler bei Seitenzahlen.
+
+## Dateien
+
+| Datei | Inhalt |
+| --- | --- |
+| `seiten/NN-name.html` | die Heftseiten ab Seite NN, eine Datei je Thema oder Etappenseite; jede Seite ist ein festes A4-Blatt (`<section class="seite" data-nr="NN">`) |
+| `loesungen/NN-name.html` | die Lösungen zur gleichnamigen Seitendatei (nur Überschrift und Lösungsblöcke) |
+| `rahmen.html` | Kopf des Dokuments und gemeinsame Zeichen für Grafiken (PC, Switch, Router, Server, Access Point, Internet, Drucker) |
+| `heft.css` | Druck-Layout im Design Bitflip |
+| `heft.js` | verteilt die Lösungen beim Bauen auf die Seiten L1, L2 … |
+| `bauen.py` | setzt das Heft zusammen, baut das PDF und meldet Seiten, deren Inhalt überläuft |
+| `bilder/` | Würfel und Inselszene im Design Bitflip |
+| `schrift/` | Inter und JetBrains Mono (SIL Open Font License, Lizenztexte liegen bei) |
+
+## Aufbau des Heftes
+
+72 Seiten plus Umschlag (durch 4 teilbar, für Rückstichheftung), Lösungen als Beilage zum Heraustrennen.
+
+| Teil | Seiten |
+| --- | --- |
+| Vorspann: So arbeitest Du mit diesem Heft, Inhalt, Lernlandkarte, Situation | 1–4 |
+| Etappe 1: Planen und verkabeln (Netzwerkkomponenten, Übertragungsmedien, Strukturierte Verkabelung, Netzwerktopologien, Netzwerkdimensionen) | 5–21 |
+| Etappe 2: Geräte verbinden (Schichtenmodelle, Ethernet, Switching, ARP, WLAN) | 22–37 |
+| Etappe 3: Adressen vergeben (IPv4-Adressen, Netzkennzahlen, DHCP) | 38–49 |
+| Etappe 4: Netze trennen und anbinden (Subnetze, Statisches Routing, NAT, TCP und UDP) | 50–64 |
+| Quer und Kür: Linux-Grundlagen, IPv6-Basics | 65–68 |
+| Anhang: Fachwortschatz, Spickzettel, Notizen | 69–72 |
+| Lösungen | L1 … |
+
+Die Situation: Die LIFestyle Architekten GmbH zieht in neue Büroräume mit 15 Arbeitsplätzen, Besprechungsraum, Technikraum und Empfang. Die Klasse plant und baut das Netz über vier Etappen im Übungsbüro im Schulhaus nach. Etappen und Themen folgen dem Vorschlag „Etappen für Lernfeld 3“ aus dem Konzept von SailorSloth.
+
+**Jedes Thema** (2 bis 4 Seiten) hat dieselbe Folge:
+
+1. Kopf mit Lernbuffet-Kasten (Stationen des Themas, Platz für einen QR-Code zur Themenseite)
+2. Auf einen Blick
+3. Aufgaben in drei Stufen: Basis (für den Kompetenznachweis), Standard (wie im Leistungsnachweis), Kür
+4. Am Büro: das Thema an der Situation der LIFestyle Architekten
+5. Wie in der Prüfung: eigene Aufgabe im Stil der Abschlussprüfung Teil 1, in Sie-Form und mit Punkten; keine Originalaufgaben
+6. Fachwortschatz Deutsch–Englisch
+7. Das kann ich: die Kompetenzen des Themas mit Aufgabennummern
+
+**Jede Etappe** hat eine Startseite mit Startcheck, eine Seite „Auftrag am Büro“ als Formular für das Handlungsprodukt (Abgabe als Foto in ByCS) und zwei Seiten „Teste Dich“ mit Selbsteinschätzung und Fehlerprotokoll.
+
+## Bezug zu SailorSloth
+
+- Das Heft gehört zum Lernbuffet der Plattform SailorSloth (fachinformatiker.schule). Im Lernbuffet könnte ein Stationstyp `arbeitsheft` mit Seitenangabe auf das Heft verweisen („Hop für Hop, S. 39–41“).
+- Die Kompetenzen bei IPv4-Adressen stammen aus `lernfelder/lf3/ipv4-adressen/thema.mdoc` im Repo fachinformatiker.schule; für die übrigen Themen sind sie ein Vorschlag.
+- Die QR-Codes kommen, sobald die Adressen der Themenseiten feststehen.
+
+## Gestaltung
+
+- Bitflip: Weiß, Tinte, Amber als einzige Akzentfarbe, JetBrains Mono für Titel und Labels, Inter für Text.
+- Schwarzweißdruck an Seite 39 geprüft: lesbar. Die gefüllten Stufen-Kästchen nutzen deshalb das dunklere Amber.
+- Schreiblinien 7 mm, Kästchen 5 mm.
+
+## Offene Fragen
+
+1. **Lösungen:** als Beilage zum Heraustrennen (Entwurf), als eigenes Lösungsheft oder nur digital in ByCS?
+2. **Stufen:** Das Heft hat drei Stufen, SailorSloth kennt zwei (`basis`, `kuer`). Drei Stufen im Heft beibehalten?
+3. **Druck und Verteilung:** in der Schule gedruckt und am Schuljahresbeginn ausgeteilt, oder als PDF zum Ausdrucken einzelner Seiten? Farbe oder Schwarzweiß?
+4. **Quelle:** Nach Freigabe des Musters die Aufgaben je Thema als Markdoc-Datei neben `thema.mdoc` führen und das Heft daraus bauen, damit Kompetenzen und Lernbuffet aus einer Quelle kommen? Der Entwurf ist von Hand gesetzt.
+5. **Situation:** Text der E-Mail und Grundriss mit dem ITS10-Kurs in ByCS abgleichen.
+6. **Fachliche Prüfung:** Aufgaben und Lösungen sind von Claude und nicht von einer Lehrkraft geprüft.
+7. **Lizenz:** Das Repo ist öffentlich, hat aber noch keine Lizenz.

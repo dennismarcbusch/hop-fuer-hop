@@ -1,0 +1,195 @@
+<!-- ================================================================ 42 -->
+<section class="seite" data-nr="42">
+  <header class="kopf"><span class="wo"><b>3.2</b> Netzkennzahlen</span><span>Etappe 3 · Adressen vergeben</span></header>
+  <div class="inhalt">
+    <div class="thema-kopf">
+      <div>
+        <div class="nr">THEMA 3.2</div>
+        <h1>Netzkennzahlen<span class="cursor">_</span></h1>
+        <p class="kurz">Mit Subnetzmaske oder Präfix bestimmst Du, in welchem Netz ein Gerät liegt und welche Adressen darin frei sind.</p>
+      </div>
+      <div class="buffet">
+        <div><span class="label dunkel">Im Lernbuffet</span>
+          <ul><li>Infoseite Netzkennzahlen</li><li>Lernpaket Netzkennzahlen</li><li>Input (freiwillig)</li><li>Selbstüberprüfung</li></ul>
+        </div>
+        <div class="qr">QR<br>zum<br>Thema</div>
+      </div>
+    </div>
+
+    <div class="blick">
+      <span class="label">Auf einen Blick</span>
+      <ul>
+        <li>Eine IPv4-Adresse besteht aus <b>Netzanteil</b> und <b>Hostanteil</b>. Wo die Grenze liegt, sagt die <b>Subnetzmaske</b>: Einsen gehören zum Netz, Nullen zum Host.</li>
+        <li>Die <b>Präfixlänge</b> zählt die Einsen der Maske: <code>/24</code> bedeutet <code>255.255.255.0</code>.</li>
+        <li><b>Netzadresse:</b> alle Hostbits 0. <b>Broadcastadresse:</b> alle Hostbits 1. Beide bekommt kein Gerät.</li>
+        <li>Nutzbare Hosts: <b>2<sup>h</sup> − 2</b>, dabei ist h die Zahl der Hostbits.</li>
+        <li>Geräte im selben Netz erreichen sich direkt. Alles andere schicken sie an ihr <b>Standardgateway</b> (den Router). Es muss deshalb im selben Netz liegen.</li>
+      </ul>
+      <table class="ausfuellen" style="--h:auto;margin-top:1.8mm;background:#FFFFFF">
+        <tr><th colspan="2">Beispiel: 192.168.10.77/26</th><th>Letztes Oktett dual</th></tr>
+        <tr><td style="padding:.8mm 1.6mm">Subnetzmaske</td><td class="geg" style="padding:.8mm 1.6mm">255.255.255.192</td><td class="geg" style="padding:.8mm 1.6mm"><b>11</b>|000000 <span class="leise">(26 Einsen, 6 Hostbits)</span></td></tr>
+        <tr><td style="padding:.8mm 1.6mm">Adresse</td><td class="geg" style="padding:.8mm 1.6mm">192.168.10.77</td><td class="geg" style="padding:.8mm 1.6mm"><b>01</b>|001101</td></tr>
+        <tr><td style="padding:.8mm 1.6mm">Netzadresse</td><td class="geg" style="padding:.8mm 1.6mm">192.168.10.64</td><td class="geg" style="padding:.8mm 1.6mm"><b>01</b>|000000</td></tr>
+        <tr><td style="padding:.8mm 1.6mm">Broadcastadresse</td><td class="geg" style="padding:.8mm 1.6mm">192.168.10.127</td><td class="geg" style="padding:.8mm 1.6mm"><b>01</b>|111111</td></tr>
+        <tr><td style="padding:.8mm 1.6mm">Hosts</td><td class="geg" style="padding:.8mm 1.6mm">.65 bis .126</td><td class="geg" style="padding:.8mm 1.6mm">2<sup>6</sup> − 2 = 62</td></tr>
+      </table>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">1</div>
+      <div>
+        <div class="a-kopf"><h3>Präfix und Maske</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <table class="ausfuellen" style="--h:6.8mm">
+            <tr><th style="width:22mm">Präfix</th><th>Subnetzmaske</th><th style="width:22mm">Präfix</th><th>Subnetzmaske</th></tr>
+            <tr><td class="geg">/8</td><td></td><td class="geg">/25</td><td></td></tr>
+            <tr><td class="geg">/16</td><td></td><td></td><td class="geg">255.255.255.224</td></tr>
+            <tr><td></td><td class="geg">255.255.255.0</td><td class="geg">/20</td><td></td></tr>
+            <tr><td></td><td class="geg">255.255.255.252</td><td></td><td class="geg">255.255.248.0</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">2</div>
+      <div>
+        <div class="a-kopf"><h3>Wo ist die Grenze?</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Zeichne einen senkrechten Strich zwischen Netz- und Hostanteil und umrande den Hostanteil.</p>
+          <table class="ausfuellen" style="--h:8.4mm">
+            <tr><td class="geg" style="width:42mm">a) 192.168.10.77/24</td><td class="dual">11000000.10101000.00001010.01001101</td></tr>
+            <tr><td class="geg">b) 192.168.10.77/26</td><td class="dual">11000000.10101000.00001010.01001101</td></tr>
+            <tr><td class="geg">c) 10.1.2.3/8</td><td class="dual">00001010.00000001.00000010.00000011</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 43 -->
+<section class="seite" data-nr="43">
+  <header class="kopf"><span class="wo"><b>3.2</b> Netzkennzahlen</span><span>Etappe 3 · Adressen vergeben</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">3</div>
+      <div>
+        <div class="a-kopf"><h3>Die Netzadresse mit UND berechnen</h3><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Berechne die Kennzahlen für <code>172.16.45.200/20</code>. Rechnen musst Du nur im Oktett, in dem die Grenze liegt; hier ist es das dritte. Davor übernimmst Du die Werte. Dahinter steht bei der Netzadresse 0, bei der Broadcastadresse 255.</p>
+          <div class="tipp"><span class="label">UND</span>1 und 1 ergibt 1. Jede andere Kombination ergibt 0.</div>
+          <table class="ausfuellen" style="--h:7.6mm">
+            <tr><th style="width:46mm">3. Oktett</th><th style="width:16mm">dezimal</th><th>dual</th></tr>
+            <tr><td>Adresse</td><td class="geg mitte">45</td><td><div class="bits"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></td></tr>
+            <tr><td>Maske (/20)</td><td></td><td><div class="bits"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></td></tr>
+            <tr><td><b>UND</b> ergibt</td><td></td><td><div class="bits"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></td></tr>
+          </table>
+          <div class="zwei-eng" style="line-height:2.4">
+            <div>Netzadresse: 172.16.<span class="luecke" style="--b:12mm"></span>.<span class="luecke" style="--b:12mm"></span></div>
+            <div>Broadcast: 172.16.<span class="luecke" style="--b:12mm"></span>.<span class="luecke" style="--b:12mm"></span></div>
+            <div>Hostbits: <span class="luecke" style="--b:12mm"></span></div>
+            <div>Hosts: 2<sup><span class="luecke" style="--b:6mm;height:3mm"></span></sup> − 2 = <span class="luecke" style="--b:18mm"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">4</div>
+      <div>
+        <div class="a-kopf"><h3>Netzkennzahlen bestimmen</h3><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Zeile d) ist Kür <span class="stufe s3"><i></i><i></i><i></i></span>. Nebenrechnungen machst Du im Kästchenfeld.</p>
+          <table class="ausfuellen" style="--h:8.6mm;font-size:8pt">
+            <tr><th style="width:43mm">Adresse/Präfix</th><th>Netzadresse</th><th>Broadcast</th><th>erster Host</th><th>letzter Host</th><th style="width:15mm">Hosts</th></tr>
+            <tr><td class="geg">a) 10.0.5.20/24</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="geg">b) 192.168.1.130/25</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="geg">c) 192.168.20.45/27</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="geg">d) 172.20.200.9/18</td><td></td><td></td><td></td><td></td><td></td></tr>
+          </table>
+          <div class="karo" style="--n:18"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 44 -->
+<section class="seite" data-nr="44">
+  <header class="kopf"><span class="wo"><b>3.2</b> Netzkennzahlen</span><span>Etappe 3 · Adressen vergeben</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">5</div>
+      <div>
+        <div class="a-kopf"><h3>Im selben Netz?</h3><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <div class="tipp"><span class="label">Tipp</span>Berechne für beide Geräte die Netzadresse. Sind sie gleich, liegen die Geräte im selben Netz.</div>
+          <table class="ausfuellen">
+            <tr><th>Gerät A</th><th>Gerät B</th><th class="mitte" style="width:12mm">ja</th><th class="mitte" style="width:12mm">nein</th><th style="width:52mm">Netzadressen</th></tr>
+            <tr><td class="geg">192.168.10.20/24</td><td class="geg">192.168.10.200/24</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td></tr>
+            <tr><td class="geg">192.168.10.20/26</td><td class="geg">192.168.10.70/26</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td></tr>
+            <tr><td class="geg">10.1.2.3/16</td><td class="geg">10.1.200.4/16</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td></tr>
+            <tr><td class="geg">172.16.5.1/24</td><td class="geg">172.16.6.1/24</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">6</div>
+      <div>
+        <div class="a-kopf"><h3>Das Netz der LIFestyle Architekten</h3><span class="chip buero">Am Büro</span><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Das Büro bekommt das Netz <code>192.168.10.0/24</code>.</p>
+          <div class="zwei-eng" style="line-height:2.4">
+            <div>Subnetzmaske: <span class="luecke" style="--b:36mm"></span></div>
+            <div>Broadcast: <span class="luecke" style="--b:40mm"></span></div>
+            <div>nutzbar von <span class="luecke" style="--b:28mm"></span> bis <span class="luecke" style="--b:28mm"></span></div>
+            <div>Anzahl nutzbarer Adressen: <span class="luecke" style="--b:18mm"></span></div>
+          </div>
+          <p>Ein Kollege schlägt <code>/28</code> vor, „damit keine Adressen verschwendet werden“. Wie viele Hosts passen in ein /28-Netz? Reicht das für das Büro? Begründe.</p>
+          <div class="linien" style="--n:3"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pruefung">
+      <span class="punkte">4 Punkte</span>
+      <span class="label">Wie in der Prüfung</span>
+      <p class="situation">Ein Client ist so eingestellt: IP-Adresse 192.168.50.100/27, Standardgateway 192.168.50.129. Er erreicht die Geräte in seiner Nähe, aber nicht das Internet.</p>
+      <p>a) Ermitteln Sie Netzadresse und Broadcastadresse des Clients. <span class="leise">(2 Punkte)</span></p>
+      <div class="karo" style="--n:4"></div>
+      <p>b) Erläutern Sie den Fehler. <span class="leise">(2 Punkte)</span></p>
+      <div class="linien" style="--n:2"></div>
+    </div>
+
+    <div class="zwei" style="margin-top:auto">
+      <div class="wortschatz">
+        <span class="label dunkel">Fachwortschatz</span>
+        <table>
+          <tr><td>Subnetzmaske</td><td>subnet mask</td></tr>
+          <tr><td>Präfixlänge</td><td>prefix length</td></tr>
+          <tr><td>Netzadresse</td><td>network address</td></tr>
+          <tr><td>Broadcastadresse</td><td>broadcast address</td></tr>
+          <tr><td>Standardgateway</td><td>default gateway</td></tr>
+          <tr><td>UND-Verknüpfung</td><td>bitwise AND</td></tr>
+        </table>
+      </div>
+      <div class="kann">
+        <span class="label dunkel">Das kann ich</span>
+        <table>
+          <tr><td>Netz- und Hostanteil bestimmen</td><td class="ref">2</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Maske und Präfix umrechnen</td><td class="ref">1</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Netz- und Broadcastadresse berechnen</td><td class="ref">3, 4</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Hostbereich und Zahl der Hosts angeben</td><td class="ref">4, 6</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>prüfen, ob zwei Geräte im selben Netz liegen</td><td class="ref">5, P</td><td class="hak"><span class="box"></span></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="weiter"><span class="leise" style="border:none;padding:0;background:none">Weiter</span><i>›</i><span>Lernpaket Netzkennzahlen</span><i>›</i><span>Selbstüberprüfung</span><i>›</i><span class="ziel">Kompetenznachweis</span></div>
+  </div>
+  <footer class="fuss"></footer>
+</section>

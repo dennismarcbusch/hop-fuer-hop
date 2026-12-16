@@ -1,0 +1,225 @@
+/* Arbeitsheft ITS 10 – Druckvorlage A4 im Design Bitflip.
+   Regeln aus Bitflip: weiß, Tinte, eine Akzentfarbe (Amber). Amber nie als Schrift auf Weiß
+   (dafür Text-Amber #A85F00). JetBrains Mono für Titel und Labels, Inter für Text.
+   Jede Seite ist ein festes A4-Blatt (.seite); bauen.py meldet, wenn Inhalt überläuft. */
+
+@font-face{font-family:"Inter";src:url(schrift/inter-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Inter";src:url(schrift/inter-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Inter";src:url(schrift/inter-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Inter";src:url(schrift/inter-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"JetBrains Mono";src:url(schrift/jetbrains-mono-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"JetBrains Mono";src:url(schrift/jetbrains-mono-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"JetBrains Mono";src:url(schrift/jetbrains-mono-latin-800-normal.woff2) format("woff2");font-weight:800}
+
+:root{
+  --paper:#FFFFFF; --panel:#F4F6F8; --ink:#0B0F14; --muted:#5B6573; --line:#E1E6EE; --line2:#CBD3DD;
+  --amber:#FFB020; --amber-light:#FFD470; --amber-dark:#E08A00; --amber-text:#A85F00;
+  --amber-soft:#FFF3DB;
+  --text:"Inter",Arial,sans-serif;
+  --mono:"JetBrains Mono",Consolas,monospace;
+  --zeile:7mm;   /* Abstand der Schreiblinien */
+  --karo:5mm;      /* Kästchen */
+}
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#8A939E}
+body{font-family:var(--text);font-size:9.4pt;line-height:1.42;color:var(--ink);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media screen{ .seite{margin:10mm auto;box-shadow:0 2px 12px rgba(0,0,0,.25)} }
+@media print{ html,body{background:#FFFFFF} }
+
+/* ---------- Seite ---------- */
+.seite{width:210mm;height:297mm;background:#FFFFFF;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;page-break-after:always;break-after:page}
+.seite.rechts{padding:11mm 14mm 9mm 20mm}
+.seite.links{padding:11mm 20mm 9mm 14mm}
+.kopf{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:7pt;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-bottom:2.2mm;border-bottom:1px solid var(--line);margin-bottom:5mm}
+.kopf .wo b{color:var(--ink);font-weight:700}
+.kopf .probe{border:1px dashed var(--amber-dark);color:var(--amber-text);padding:.4mm 2mm;border-radius:99px}
+.inhalt{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:3.6mm}
+.fuss{display:flex;align-items:center;gap:3mm;margin-top:3mm;font-family:var(--mono);font-size:6.8pt;color:var(--muted);letter-spacing:.06em}
+.fuss .nr{font-weight:800;font-size:10pt;color:var(--ink);min-width:9mm;text-align:center;border-bottom:2.2mm solid var(--amber);line-height:1.1}
+.links .fuss{flex-direction:row}
+.rechts .fuss{flex-direction:row-reverse}
+
+/* ---------- Schrift ---------- */
+h1,h2,h3,h4{font-family:var(--mono);margin:0;letter-spacing:-.04em;line-height:1.12}
+h1{font-size:21pt;font-weight:800}
+h2{font-size:13pt;font-weight:800}
+h3{font-size:10pt;font-weight:700;letter-spacing:-.02em}
+h4{font-size:8.6pt;font-weight:700;letter-spacing:0}
+p{margin:0}
+p + p{margin-top:1.6mm}
+ul,ol{margin:0;padding-left:4.6mm}
+li{margin:.4mm 0}
+.cursor{color:var(--amber)}
+code,.mono{font-family:var(--mono);font-size:.92em;letter-spacing:-.01em}
+.klein{font-size:8pt}
+.leise{color:var(--muted)}
+.label{font-family:var(--mono);font-size:6.8pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-text)}
+.label.dunkel{color:var(--ink)}
+b,strong{font-weight:650}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.zwei-eng{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.drei{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+.rechts-oben{display:flex;justify-content:space-between;align-items:baseline;gap:4mm}
+.wachsen{flex:1}
+
+/* ---------- Thema-Kopf ---------- */
+.thema-kopf{display:grid;grid-template-columns:1fr 56mm;gap:6mm;align-items:start}
+.thema-kopf .nr{font-family:var(--mono);font-weight:800;font-size:9pt;letter-spacing:.1em;color:var(--amber-text)}
+.thema-kopf h1{margin:1mm 0 2mm}
+.thema-kopf .kurz{font-size:9.6pt;color:#2A323C}
+.buffet{border:1.5px solid var(--ink);border-radius:3mm;padding:2.6mm 3mm;display:grid;grid-template-columns:1fr 15mm;gap:2mm;font-size:7.8pt;line-height:1.35}
+.buffet ul{list-style:none;padding:0;margin:1mm 0 0}
+.buffet li{margin:.5mm 0;padding-left:3.4mm;position:relative}
+.buffet li::before{content:"";position:absolute;left:0;top:1.25mm;width:1.6mm;height:1.6mm;background:var(--amber);border:.6px solid var(--ink)}
+.qr{width:15mm;height:15mm;border:1px dashed var(--muted);border-radius:1mm;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:5.5pt;color:var(--muted);text-align:center;line-height:1.1;align-self:end}
+
+/* ---------- Kästen ---------- */
+.blick{background:var(--panel);border-left:2mm solid var(--amber);border-radius:0 2.5mm 2.5mm 0;padding:3mm 4mm}
+.blick .label{display:block;margin-bottom:1.2mm}
+.blick ul{padding-left:4mm}
+.tipp{background:var(--amber-soft);border-radius:2mm;padding:2mm 3mm;font-size:8.4pt}
+.tipp .label{margin-right:1.5mm}
+.pruefung{border:1.5px solid var(--ink);border-radius:2.5mm;padding:2.8mm 3.5mm;position:relative}
+.pruefung .label{color:var(--ink)}
+.pruefung .punkte{float:right;font-family:var(--mono);font-size:7pt;font-weight:700;background:var(--ink);color:#FFFFFF;padding:.3mm 1.8mm;border-radius:99px}
+.pruefung .situation{font-style:italic;color:#2A323C;margin:1mm 0 1.4mm}
+.wortschatz{border:1px solid var(--line2);border-radius:2.5mm;padding:2.4mm 3mm}
+.wortschatz table{width:100%;border-collapse:collapse;font-size:8pt;margin-top:1mm}
+.wortschatz td{padding:.55mm 0;border-bottom:1px dotted var(--line2)}
+.wortschatz td:last-child{font-family:var(--mono);font-size:7.6pt;text-align:right}
+.kann{border:1.5px solid var(--ink);border-radius:2.5mm;padding:2.4mm 3mm;background:#FFFFFF}
+.kann table{width:100%;border-collapse:collapse;font-size:8.2pt;margin-top:1mm}
+.kann td{padding:1mm 0;border-bottom:1px solid var(--line);vertical-align:top}
+.kann td.ref{font-family:var(--mono);font-size:7pt;color:var(--muted);white-space:nowrap;padding-left:2mm;text-align:right}
+.kann td.hak{width:6mm;text-align:right}
+.weiter{display:flex;align-items:center;gap:1.6mm;font-family:var(--mono);font-size:6.8pt;font-weight:700;letter-spacing:.04em;flex-wrap:wrap}
+.weiter span{border:1.2px solid var(--ink);border-radius:99px;padding:.4mm 2mm;background:#FFFFFF;white-space:nowrap}
+.weiter span.ziel{background:var(--amber)}
+.weiter i{font-style:normal;color:var(--amber-dark);font-weight:800}
+
+/* ---------- Aufgaben ---------- */
+.aufgabe{display:grid;grid-template-columns:7mm 1fr;column-gap:2.6mm}
+.a-nr{width:6.4mm;height:6.4mm;background:var(--ink);color:#FFFFFF;font-family:var(--mono);font-weight:800;font-size:9pt;
+  display:flex;align-items:center;justify-content:center;border-radius:1.2mm;margin-top:.2mm}
+.a-kopf{display:flex;align-items:center;gap:2mm;flex-wrap:wrap;margin-bottom:1.2mm}
+.a-kopf h3{margin-right:auto}
+.a-text > * + *{margin-top:1.8mm}
+.stufe{display:inline-flex;gap:.6mm;vertical-align:middle}
+.stufe i{width:2.3mm;height:2.3mm;border:.7px solid var(--ink);background:#FFFFFF;display:block}
+.stufe.s1 i:nth-child(-n+1),.stufe.s2 i:nth-child(-n+2),.stufe.s3 i:nth-child(-n+3){background:var(--amber-dark)}
+.chip{font-family:var(--mono);font-size:6.2pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);
+  border-radius:99px;padding:.25mm 1.8mm;white-space:nowrap;background:#FFFFFF}
+.chip.buero{background:var(--amber)}
+.chip.sim{background:var(--panel)}
+.chip.praxis{background:var(--ink);color:#FFFFFF}
+
+/* ---------- Schreibflächen ---------- */
+.linien{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--zeile) - .25mm),#9AA3AE calc(var(--zeile) - .25mm),#9AA3AE var(--zeile));
+  height:calc(var(--zeile) * var(--n,2))}
+.karo{background-color:#FFFFFF;
+  background-image:linear-gradient(to right,#D5DBE3 .2mm,transparent .2mm),linear-gradient(to bottom,#D5DBE3 .2mm,transparent .2mm);
+  background-size:var(--karo) var(--karo);border:.2mm solid #D5DBE3;height:calc(var(--karo) * var(--n,6))}
+.luecke{display:inline-block;border-bottom:1px solid var(--ink);width:var(--b,26mm);height:4.2mm;vertical-align:-1.2mm;margin:0 .6mm}
+.box{display:inline-block;width:3.4mm;height:3.4mm;border:1px solid var(--ink);border-radius:.6mm;vertical-align:-.6mm;background:#FFFFFF}
+.ausfuellen{width:100%;border-collapse:collapse;font-size:8.4pt}
+.ausfuellen th{font-family:var(--mono);font-size:6.8pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-align:left;
+  background:var(--panel);padding:1.2mm 1.6mm;border:1px solid var(--line2)}
+.ausfuellen td{border:1px solid var(--line2);padding:0 1.6mm;height:var(--h,7.5mm);vertical-align:middle}
+.ausfuellen td.geg{font-family:var(--mono);font-size:8.2pt}
+.ausfuellen td.mitte,.ausfuellen th.mitte{text-align:center}
+.fachwortschatz{--h:4.9mm;font-size:7.8pt}
+.fachwortschatz td.geg{font-size:7.4pt}
+.bits{display:inline-grid;grid-template-columns:repeat(8,6mm);border:1px solid var(--ink)}
+.bits span{height:6.4mm;border-left:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9pt}
+.bits span:first-child{border-left:none}
+.bits.kopfzeile span{height:4.6mm;font-size:6.4pt;font-weight:700;background:var(--panel);color:var(--muted)}
+.dual{font-family:var(--mono);font-size:10.5pt;letter-spacing:.08em}
+.term{font-family:var(--mono);font-size:7.8pt;background:var(--ink);color:#E9EDF2;border-radius:2mm;padding:2.4mm 3.2mm;white-space:pre;line-height:1.45}
+.term b{color:var(--amber);font-weight:700}
+
+/* ---------- Kleine Bausteine ---------- */
+.karten{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm}
+.karte{border:1.2px solid var(--ink);border-radius:2mm;padding:2mm 2.4mm;font-size:8.2pt;position:relative;min-height:15mm}
+.karte .eck{position:absolute;right:1.6mm;top:1.6mm;width:6mm;height:6mm;border:1px solid var(--ink);border-radius:50%}
+.karte .label{display:block;margin-bottom:.8mm;color:var(--ink)}
+.ankreuz{display:grid;grid-template-columns:auto repeat(4,13mm);font-size:8.4pt;border:1px solid var(--line2)}
+.ankreuz > *{padding:1.1mm 1.6mm;border-bottom:1px solid var(--line2)}
+.ankreuz .k{text-align:center}
+.ankreuz .th{font-family:var(--mono);font-size:6.4pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--panel)}
+.skala{display:flex;gap:3mm;font-family:var(--mono);font-size:6.6pt;color:var(--muted)}
+
+/* ---------- Grafiken ---------- */
+svg text{font-family:var(--mono)}
+.topos{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm;text-align:center}
+.topos figure{margin:0}
+.topos figcaption{font-family:var(--mono);font-size:7pt;font-weight:700;margin-top:.6mm}
+.topos svg{width:100%;height:20mm}
+
+/* ---------- Umschlag ---------- */
+.umschlag{padding:16mm 16mm 14mm 20mm}
+.umschlag .marke{display:flex;align-items:center;gap:3mm;font-family:var(--mono);font-weight:800;font-size:11pt;letter-spacing:-.02em}
+.umschlag .marke img{width:11mm;height:11mm}
+.umschlag .titel{margin-top:22mm}
+.umschlag .titel .ueber{font-family:var(--mono);font-size:10pt;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-text)}
+.umschlag .titel h1{font-size:44pt;letter-spacing:-.06em;margin:2mm 0 3mm}
+.umschlag .titel .unter{font-family:var(--mono);font-size:14pt;font-weight:700;letter-spacing:-.03em}
+.umschlag .titel .lf{font-size:11pt;color:#2A323C;margin-top:2mm}
+.umschlag .szene{width:150mm;margin:12mm 0 0 18mm}
+.umschlag .felder{margin-top:auto;display:grid;grid-template-columns:2fr 1fr;gap:3mm 8mm}
+.umschlag .feld{border-bottom:1.2px solid var(--ink);height:11mm;font-family:var(--mono);font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.umschlag .feld.breit{grid-column:1 / -1}
+.stempel{position:absolute;right:16mm;top:16mm;border:1.5px dashed var(--amber-dark);color:var(--amber-text);font-family:var(--mono);
+  font-weight:800;font-size:8pt;letter-spacing:.14em;text-transform:uppercase;padding:2mm 3mm;border-radius:2mm;text-align:center;line-height:1.4;transform:rotate(3deg)}
+.amberbalken{height:3mm;background:var(--amber);margin:0 -16mm 0 -20mm}
+
+/* ---------- Inhaltsverzeichnis ---------- */
+.toc{width:100%;border-collapse:collapse;font-size:8.4pt}
+.toc td{padding:.42mm 0;border-bottom:1px dotted var(--line2)}
+.toc td.s{font-family:var(--mono);font-weight:700;text-align:right;width:12mm}
+.toc td.n{font-family:var(--mono);color:var(--muted);width:10mm;font-size:7.6pt}
+.toc tr.etappe td{border-bottom:1.5px solid var(--ink);padding-top:1.9mm;font-family:var(--mono);font-weight:800;font-size:9pt}
+.toc tr.etappe td.n{color:var(--amber-text)}
+.toc tr.extra td{color:#2A323C;font-style:italic}
+.toc .probe{display:inline-block;width:2.2mm;height:2.2mm;border-radius:50%;background:var(--amber);border:.6px solid var(--ink);margin-left:1.6mm;vertical-align:.2mm}
+
+/* ---------- Lernlandkarte ---------- */
+.karte-land{position:relative;height:212mm}
+.insel{position:absolute;border:1.5px solid var(--ink);border-radius:4mm;background:#FFFFFF;padding:2.6mm 3mm;width:80mm;font-size:8pt}
+.insel h4{font-size:8.6pt;margin-bottom:1.2mm;display:flex;gap:2mm;align-items:center}
+.insel h4 .e{background:var(--ink);color:#FFFFFF;border-radius:1mm;padding:0 1.4mm;font-size:7.6pt}
+.insel .zeile{display:grid;grid-template-columns:4.2mm 1fr 3.6mm;gap:1.6mm;align-items:center;padding:.6mm 0;border-bottom:1px dotted var(--line2)}
+.insel .kreis{width:4mm;height:4mm;border:1px solid var(--ink);border-radius:50%}
+.insel .quadrat{width:3.4mm;height:3.4mm;border:1px solid var(--ink);transform:rotate(45deg) scale(.85)}
+.insel .ende{margin-top:1.4mm;font-family:var(--mono);font-size:6.8pt;line-height:1.7}
+.insel.amber{background:var(--amber-soft)}
+
+/* ---------- Etappen-Start ---------- */
+.etappe-kopf{background:var(--panel);margin:-5mm -14mm 0 -20mm;padding:10mm 14mm 6mm 20mm;display:grid;grid-template-columns:1fr 62mm;gap:4mm;align-items:end}
+.links .etappe-kopf{margin:-5mm -20mm 0 -14mm;padding:10mm 20mm 6mm 14mm}
+.etappe-kopf .e-nr{font-family:var(--mono);font-weight:800;font-size:64pt;line-height:.9;letter-spacing:-.06em}
+.etappe-kopf .e-nr span{color:var(--amber)}
+.etappe-kopf img{width:62mm}
+.themenliste{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.themenliste > div{border:1.5px solid var(--ink);border-radius:2.5mm;padding:2.4mm 3mm}
+.themenliste .s{font-family:var(--mono);font-size:7pt;color:var(--muted)}
+
+/* ---------- Lösungen ---------- */
+.loesung{columns:2;column-gap:7mm;font-size:8pt;line-height:1.38}
+.loesung h3{font-size:9pt;margin:2.4mm 0 1mm;break-after:avoid;column-span:none}
+.loesung h3:first-child{margin-top:0}
+.loesung .l{break-inside:avoid;margin-bottom:1.6mm}
+.loesung .l b.n{display:inline-block;min-width:5mm;font-family:var(--mono)}
+.loesung table{border-collapse:collapse;font-size:7.6pt;margin:.6mm 0;width:100%}
+.loesung td,.loesung th{border:1px solid var(--line2);padding:.4mm 1.2mm;text-align:left}
+.loesung th{background:var(--panel);font-family:var(--mono);font-size:6.6pt}
+.loesung .dual{font-size:8.4pt}
+
+.bits.eng{grid-template-columns:repeat(8,4.6mm)}
+.bits.eng span{height:6mm}
+.umschlag .marke .wort{display:inline}

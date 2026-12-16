@@ -1,0 +1,179 @@
+<!-- ================================================================ 15 -->
+<section class="seite" data-nr="15">
+  <header class="kopf"><span class="wo"><b>1.4</b> Netzwerktopologien</span><span>Etappe 1 · Planen und verkabeln</span></header>
+  <div class="inhalt">
+    <div class="thema-kopf">
+      <div>
+        <div class="nr">THEMA 1.4</div>
+        <h1>Netzwerktopologien<span class="cursor">_</span></h1>
+        <p class="kurz">Wie Geräte in einem Netz miteinander verbunden sind, welche Form Du für welchen Zweck wählst und was passiert, wenn eine Verbindung ausfällt.</p>
+      </div>
+      <div class="buffet">
+        <div><span class="label dunkel">Im Lernbuffet</span>
+          <ul><li>Infoseite Netzwerktopologien</li><li>Simulation in Packet Tracer</li><li>Input (freiwillig)</li><li>Selbstüberprüfung</li></ul>
+        </div>
+        <div class="qr">QR<br>zum<br>Thema</div>
+      </div>
+    </div>
+
+    <div class="blick">
+      <span class="label">Auf einen Blick</span>
+      <div class="topos">
+        <figure><svg viewBox="0 0 100 56">
+          <path d="M6 28 H94 M6 23 V33 M94 23 V33 M18 15 V28 M62 15 V28 M40 28 V41 M84 28 V41" stroke="#0B0F14" stroke-width="1.5" fill="none"/>
+          <use href="#pc" x="12" y="6" width="12" height="9"/><use href="#pc" x="56" y="6" width="12" height="9"/><use href="#pc" x="34" y="41" width="12" height="9"/><use href="#pc" x="78" y="41" width="12" height="9"/>
+        </svg><figcaption>Bus</figcaption></figure>
+        <figure><svg viewBox="0 0 100 56">
+          <circle cx="50" cy="28" r="19" fill="none" stroke="#0B0F14" stroke-width="1.5"/>
+          <use href="#pc" x="44" y="4.5" width="12" height="9"/><use href="#pc" x="62" y="17.5" width="12" height="9"/><use href="#pc" x="55" y="38.5" width="12" height="9"/><use href="#pc" x="33" y="38.5" width="12" height="9"/><use href="#pc" x="26" y="17.5" width="12" height="9"/>
+        </svg><figcaption>Ring</figcaption></figure>
+        <figure><svg viewBox="0 0 100 56">
+          <path d="M50 28 L20 10 M50 28 L80 10 M50 28 L14 42 M50 28 L86 42 M50 28 L50 47" stroke="#0B0F14" stroke-width="1.5" fill="none"/>
+          <use href="#pc" x="14" y="5.5" width="12" height="9"/><use href="#pc" x="74" y="5.5" width="12" height="9"/><use href="#pc" x="8" y="37.5" width="12" height="9"/><use href="#pc" x="80" y="37.5" width="12" height="9"/><use href="#pc" x="44" y="45" width="12" height="9"/>
+          <use href="#sw" x="41" y="24" width="18" height="8"/>
+        </svg><figcaption>Stern</figcaption></figure>
+        <figure><svg viewBox="0 0 100 56">
+          <path d="M50 8 L25 26 M50 8 L75 26 M25 26 L13 46 M25 26 L37 46 M75 26 L63 46 M75 26 L87 46" stroke="#0B0F14" stroke-width="1.5" fill="none"/>
+          <use href="#sw" x="41" y="4" width="18" height="8"/><use href="#sw" x="16" y="22" width="18" height="8"/><use href="#sw" x="66" y="22" width="18" height="8"/>
+          <use href="#pc" x="7" y="42" width="12" height="9"/><use href="#pc" x="31" y="42" width="12" height="9"/><use href="#pc" x="57" y="42" width="12" height="9"/><use href="#pc" x="81" y="42" width="12" height="9"/>
+        </svg><figcaption>Erweiterter Stern</figcaption></figure>
+        <figure><svg viewBox="0 0 100 56">
+          <path d="M26 10 H74 M26 46 H74 M26 10 V46 M74 10 V46 M26 10 L74 46 M74 10 L26 46" stroke="#0B0F14" stroke-width="1.5" fill="none"/>
+          <use href="#pc" x="20" y="5.5" width="12" height="9"/><use href="#pc" x="68" y="5.5" width="12" height="9"/><use href="#pc" x="20" y="41.5" width="12" height="9"/><use href="#pc" x="68" y="41.5" width="12" height="9"/>
+        </svg><figcaption>Vollvermascht</figcaption></figure>
+      </div>
+      <ul style="margin-top:1.6mm">
+        <li>Die <b>physische Topologie</b> beschreibt, wie die Kabel liegen. Die <b>logische Topologie</b> beschreibt, wie die Daten fließen. Beide können sich unterscheiden.</li>
+        <li>Heutige Ethernet-Netze sind physisch fast immer ein <b>Stern</b> oder <b>erweiterter Stern</b> mit Switches in der Mitte.</li>
+      </ul>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">1</div>
+      <div>
+        <div class="a-kopf"><h3>Welche Topologie ist gemeint?</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <table class="ausfuellen">
+            <tr><td>a) Alle Geräte hängen an einem gemeinsamen Kabel, an den Enden sitzen Abschlusswiderstände.</td><td style="width:40mm"></td></tr>
+            <tr><td>b) Jedes Gerät ist mit jedem anderen Gerät direkt verbunden.</td><td></td></tr>
+            <tr><td>c) Alle Geräte sind mit einem zentralen Switch verbunden.</td><td></td></tr>
+            <tr><td>d) Mehrere Switches sind sternförmig an einen zentralen Switch angeschlossen.</td><td></td></tr>
+            <tr><td>e) Die Daten laufen von Gerät zu Gerät im Kreis, bis sie ihr Ziel erreichen.</td><td></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">2</div>
+      <div>
+        <div class="a-kopf"><h3>Der Stern im Alltag</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text" style="line-height:2.2">
+          Im Stern ist jedes Gerät über ein eigenes Kabel mit dem <span class="luecke" style="--b:34mm"></span> verbunden.
+          Fällt ein einzelnes Kabel aus, ist nur <span class="luecke" style="--b:34mm"></span> betroffen.
+          Fällt die Zentrale aus, <span class="luecke" style="--b:52mm"></span>.
+          Heutige Ethernet-Netze sind fast immer als Stern oder als <span class="luecke" style="--b:36mm"></span> aufgebaut.
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">3</div>
+      <div>
+        <div class="a-kopf"><h3>Wie viele Leitungen braucht die Masche?</h3><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>In einem vollvermaschten Netz mit <i>n</i> Geräten braucht man <span class="mono">n · (n − 1) : 2</span> Verbindungen. Ergänze die Tabelle.</p>
+          <div class="zwei" style="grid-template-columns:76mm 1fr;align-items:start">
+            <table class="ausfuellen">
+              <tr><th>Geräte n</th><th class="mitte">4</th><th class="mitte">6</th><th class="mitte">10</th><th class="mitte">15</th></tr>
+              <tr><td class="geg">Verbindungen</td><td></td><td></td><td></td><td></td></tr>
+            </table>
+            <div>
+              <p class="klein">Warum vermascht man die 15 Arbeitsplätze im Büro nicht vollständig? Nenne zwei Gründe.</p>
+              <div class="linien" style="--n:2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 16 -->
+<section class="seite" data-nr="16">
+  <header class="kopf"><span class="wo"><b>1.4</b> Netzwerktopologien</span><span>Etappe 1 · Planen und verkabeln</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">4</div>
+      <div>
+        <div class="a-kopf"><h3>Topologien vergleichen</h3><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Bewerte mit <b>+</b> (gut), <b>o</b> (mittel) oder <b>−</b> (schlecht).</p>
+          <table class="ausfuellen">
+            <tr><th style="width:34mm"></th><th class="mitte">Ein Kabel fällt aus</th><th class="mitte">Die Zentrale fällt aus</th><th class="mitte">Kabelaufwand</th><th class="mitte">Erweiterbarkeit</th></tr>
+            <tr><td class="geg">Bus</td><td></td><td class="mitte leise klein">gibt es nicht</td><td></td><td></td></tr>
+            <tr><td class="geg">Ring</td><td></td><td class="mitte leise klein">gibt es nicht</td><td></td><td></td></tr>
+            <tr><td class="geg">Stern</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="geg">Vollvermascht</td><td></td><td class="mitte leise klein">gibt es nicht</td><td></td><td></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">5</div>
+      <div>
+        <div class="a-kopf"><h3>Eine Topologie für das Büro</h3><span class="chip buero">Am Büro</span><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Skizziere das Netz der LIFestyle Architekten (Grundriss auf Seite 4): 15 Arbeitsplätze, 2 Anschlüsse im Besprechungsraum, ein WLAN-Access-Point, der Drucker am Empfang, Server und Router im Technikraum. Ein Switch hat 24 Anschlüsse. Benenne die Topologie und begründe Deine Wahl.</p>
+          <div class="karo" style="--n:8"></div>
+          <div class="linien" style="--n:1"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">6</div>
+      <div>
+        <div class="a-kopf"><h3>Physisch Stern, logisch Bus</h3><span class="stufe s3"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Vier PCs sind sternförmig an einen alten <b>Hub</b> angeschlossen. Ein Hub gibt jedes Signal an alle Anschlüsse weiter. Erkläre, warum man hier logisch von einem Bus spricht.</p>
+          <div class="linien" style="--n:2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pruefung">
+      <span class="punkte">4 Punkte</span>
+      <span class="label">Wie in der Prüfung</span>
+      <p class="situation">Ihr Kunde fragt, warum Sie die Arbeitsplätze nicht einfach an ein gemeinsames Kabel anschließen, das spare doch Material.</p>
+      <p>Erläutern Sie zwei Gründe, warum in Ethernet-Netzen heute die Stern-Topologie eingesetzt wird.</p>
+      <div class="linien" style="--n:3"></div>
+    </div>
+
+    <div class="zwei" style="margin-top:auto">
+      <div class="wortschatz">
+        <span class="label dunkel">Fachwortschatz</span>
+        <table>
+          <tr><td>Topologie</td><td>topology</td></tr>
+          <tr><td>Stern, erweiterter Stern</td><td>star, extended star</td></tr>
+          <tr><td>vermascht</td><td>mesh</td></tr>
+          <tr><td>Knoten</td><td>node</td></tr>
+          <tr><td>Ausfallsicherheit</td><td>fault tolerance</td></tr>
+        </table>
+      </div>
+      <div class="kann">
+        <span class="label dunkel">Das kann ich</span>
+        <table>
+          <tr><td>Topologien erkennen und skizzieren</td><td class="ref">1, 5</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Vor- und Nachteile vergleichen</td><td class="ref">2, 4</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Verbindungen in der Masche berechnen</td><td class="ref">3</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>eine Topologie begründet auswählen</td><td class="ref">5, P</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Kür: physisch und logisch unterscheiden</td><td class="ref">6</td><td class="hak"><span class="box"></span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
