@@ -1,0 +1,183 @@
+<!-- ================================================================ 60 -->
+<section class="seite" data-nr="60">
+  <header class="kopf"><span class="wo"><b>4.4</b> TCP und UDP</span><span>Etappe 4 · Netze trennen und anbinden</span></header>
+  <div class="inhalt">
+    <div class="thema-kopf">
+      <div>
+        <div class="nr">THEMA 4.4</div>
+        <h1>TCP und UDP<span class="cursor">_</span></h1>
+        <p class="kurz">Wie Ports die Daten zum richtigen Programm bringen, wie TCP eine Verbindung aufbaut und wann UDP die bessere Wahl ist.</p>
+      </div>
+      <div class="buffet">
+        <div><span class="label dunkel">Im Lernbuffet</span>
+          <ul><li>Infoseite TCP und UDP</li><li>Input (freiwillig)</li><li>Simulation in Packet Tracer</li><li>Praxis im Übungsbüro</li><li>Selbstüberprüfung</li></ul>
+        </div>
+        <div class="qr">QR<br>zum<br>Thema</div>
+      </div>
+    </div>
+
+    <div class="blick">
+      <span class="label">Auf einen Blick</span>
+      <ul>
+        <li>Die <b>Transportschicht</b> (Schicht 4) bringt Daten zum richtigen Programm. Das Programm erkennt man an der <b>Portnummer</b> (16 Bit, 0 bis 65535).</li>
+        <li><b>Bekannte Ports</b> 0–1023 nutzen Serverdienste, <b>registrierte Ports</b> 1024–49151 weitere Anwendungen. <b>Dynamische Ports</b> 49152–65535 wählt der Client für seine Seite der Verbindung.</li>
+        <li>Ein <b>Socket</b> ist IP-Adresse plus Port, z. B. <code>192.168.10.23:50123</code>. Zwei Sockets und das Protokoll beschreiben eine Verbindung eindeutig.</li>
+      </ul>
+      <div class="zwei" style="grid-template-columns:52mm 1fr;align-items:center;margin-top:1.6mm">
+        <svg viewBox="0 0 60 46" style="width:52mm;height:auto;display:block">
+          <g font-size="3.2" font-weight="700" text-anchor="middle"><text x="8" y="4">Client</text><text x="52" y="4">Server</text></g>
+          <path d="M8 6 V45 M52 6 V45" stroke="#0B0F14" stroke-width=".8"/>
+          <g stroke="#0B0F14" stroke-width=".7" fill="none" marker-end="url(#spitze)">
+            <path d="M8 9 L51.5 16"/><path d="M52 19 L8.5 26"/><path d="M8 29 L51.5 36"/>
+          </g>
+          <path d="M8 41.5 H52" stroke="#5B6573" stroke-width=".6" stroke-dasharray="1.6 1.2"/>
+          <g font-size="3" text-anchor="middle" font-weight="700">
+            <text x="30" y="11.2">1 SYN</text><text x="30" y="19.9">2 SYN-ACK</text><text x="30" y="31.2">3 ACK</text>
+          </g>
+          <text x="30" y="40.2" font-size="2.7" text-anchor="middle" fill="#5B6573">danach Daten</text>
+        </svg>
+        <table class="ausfuellen" style="--h:auto;background:#FFFFFF;font-size:7.8pt">
+          <tr><th></th><th>TCP</th><th>UDP</th></tr>
+          <tr><td style="padding:.5mm 1.4mm">Verbindung</td><td style="padding:.5mm 1.4mm">verbindungsorientiert, Aufbau mit Drei-Wege-Handshake</td><td style="padding:.5mm 1.4mm">verbindungslos, kein Aufbau</td></tr>
+          <tr><td style="padding:.5mm 1.4mm">Zuverlässigkeit</td><td style="padding:.5mm 1.4mm">Bestätigung, Neusenden, Reihenfolge über Sequenznummern</td><td style="padding:.5mm 1.4mm">nichts davon</td></tr>
+          <tr><td style="padding:.5mm 1.4mm">Kopf (Header)</td><td style="padding:.5mm 1.4mm">mindestens 20 Byte</td><td style="padding:.5mm 1.4mm">8 Byte</td></tr>
+          <tr><td style="padding:.5mm 1.4mm">Beispiele</td><td style="padding:.5mm 1.4mm">HTTPS, SSH, E-Mail</td><td style="padding:.5mm 1.4mm">DNS, DHCP, Telefonie</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">1</div>
+      <div>
+        <div class="a-kopf"><h3>Dienste, Ports, Protokolle</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Ergänze den Port und kreuze an, welches Transportprotokoll der Dienst hauptsächlich nutzt.</p>
+          <table class="ausfuellen" style="--h:6.8mm;font-size:8.2pt">
+            <tr><th>Dienst</th><th class="mitte" style="width:15mm">Port</th><th class="mitte" style="width:11mm">TCP</th><th class="mitte" style="width:11mm">UDP</th><th>Dienst</th><th class="mitte" style="width:15mm">Port</th><th class="mitte" style="width:11mm">TCP</th><th class="mitte" style="width:11mm">UDP</th></tr>
+            <tr><td>HTTPS</td><td></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td>SSH</td><td></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>DNS</td><td></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td>SMTP</td><td></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>DHCP</td><td></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td>RDP (Remotedesktop)</td><td></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">2</div>
+      <div>
+        <div class="a-kopf"><h3>Welcher Portbereich?</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Schreibe <b>b</b> (bekannt), <b>r</b> (registriert) oder <b>d</b> (dynamisch) unter den Port.</p>
+          <table class="ausfuellen" style="--h:6.8mm">
+            <tr><th>Port</th><th class="mitte">22</th><th class="mitte">443</th><th class="mitte">3389</th><th class="mitte">8080</th><th class="mitte">50123</th><th class="mitte">61001</th></tr>
+            <tr><td>Bereich</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">3</div>
+      <div>
+        <div class="a-kopf"><h3>Drei-Wege-Handshake</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Der Client beginnt mit der Sequenznummer 100, der Server mit 300. Die Bestätigungsnummer (Ack) ist die empfangene Sequenznummer plus 1.</p>
+          <table class="ausfuellen" style="--h:6.8mm">
+            <tr><th class="mitte" style="width:12mm">Schritt</th><th style="width:42mm">Richtung</th><th>Flags</th><th class="mitte" style="width:22mm">Seq</th><th class="mitte" style="width:22mm">Ack</th></tr>
+            <tr><td class="geg mitte">1</td><td>Client → Server</td><td></td><td></td><td class="leise mitte">–</td></tr>
+            <tr><td class="geg mitte">2</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="geg mitte">3</td><td></td><td></td><td></td><td></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 61 -->
+<section class="seite" data-nr="61">
+  <header class="kopf"><span class="wo"><b>4.4</b> TCP und UDP</span><span>Etappe 4 · Netze trennen und anbinden</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">4</div>
+      <div>
+        <div class="a-kopf"><h3>TCP oder UDP?</h3><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <table class="ausfuellen" style="--h:6.3mm;font-size:8.2pt">
+            <tr><th style="width:52mm">Anwendung</th><th class="mitte" style="width:11mm">TCP</th><th class="mitte" style="width:11mm">UDP</th><th>Begründung</th></tr>
+            <tr><td>Projektplan vom Server laden</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td></tr>
+            <tr><td>Videokonferenz mit einer Kundin</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td></tr>
+            <tr><td>Namensauflösung (DNS-Anfrage)</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td></tr>
+            <tr><td>E-Mail an den Mailserver senden</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">5</div>
+      <div>
+        <div class="a-kopf"><h3>Verbindungen ansehen</h3><span class="chip buero">Am Büro</span><span class="chip praxis">Praxis</span><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Ein PC im Büro zeigt seine TCP-Verbindungen (gekürzt). Port 445 ist die Dateifreigabe (SMB).</p>
+<div class="term">C:\&gt; netstat -an -p tcp
+  Proto  Lokale Adresse         Remoteadresse          Status
+  TCP    0.0.0.0:3389           0.0.0.0:0              ABHÖREN
+  TCP    192.168.10.23:50311    192.168.10.66:445      HERGESTELLT
+  TCP    192.168.10.23:50320    203.0.113.50:443       HERGESTELLT
+  TCP    192.168.10.23:50321    203.0.113.50:443       HERGESTELLT</div>
+          <p style="line-height:2.3">a) Auf Port <span class="luecke" style="--b:14mm"></span> wartet der PC selbst auf Verbindungen; der Dienst heißt <span class="luecke" style="--b:40mm"></span>.<br>
+          b) Der PC nutzt eine Freigabe auf dem Gerät <span class="luecke" style="--b:34mm"></span>, also dem <span class="luecke" style="--b:30mm"></span>.<br>
+          c) Der Server zeigt sie mit <code>ss -tn</code>. Lokal <span class="luecke" style="--b:36mm"></span> Gegenstelle <span class="luecke" style="--b:36mm"></span><br>d) Die beiden Verbindungen zum Webserver unterscheiden sich durch <span class="luecke" style="--b:52mm"></span></p>
+          <p style="line-height:2.3">e) Zeige Deine Verbindungen mit <code>netstat -an</code> oder <code>ss -tuna</code>. Ein Socket: <span class="luecke" style="--b:40mm"></span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">6</div>
+      <div>
+        <div class="a-kopf"><h3>Webseiten über UDP?</h3><span class="stufe s3"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Viele Webseiten kommen heute über HTTP/3. Es nutzt UDP-Port 443 mit dem Protokoll QUIC. Eine Webseite muss aber vollständig ankommen. Erkläre, wie das zusammenpasst, und nenne einen Vorteil.</p>
+          <div class="linien" style="--n:2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pruefung">
+      <span class="punkte">5 Punkte</span>
+      <span class="label">Wie in der Prüfung</span>
+      <p class="situation">Sie dokumentieren für die Firewall Ihres Kunden die erlaubten Verbindungen ins Internet.</p>
+      <p style="line-height:2.3">a) Ergänzen Sie Port und Protokoll. <span class="leise">(3 Punkte)</span> HTTPS <span class="luecke" style="--b:20mm"></span> DNS <span class="luecke" style="--b:20mm"></span> SSH <span class="luecke" style="--b:20mm"></span></p>
+      <p>b) Erläutern Sie, warum für das Laden einer Projektdatei TCP statt UDP verwendet wird. <span class="leise">(2 Punkte)</span></p>
+      <div class="linien" style="--n:2"></div>
+    </div>
+
+    <div class="zwei" style="margin-top:auto">
+      <div class="wortschatz">
+        <span class="label dunkel">Fachwortschatz</span>
+        <table>
+          <tr><td>Transportschicht</td><td>transport layer</td></tr>
+          <tr><td>Portnummer</td><td>port number</td></tr>
+          <tr><td>verbindungsorientiert</td><td>connection-oriented</td></tr>
+          <tr><td>verbindungslos</td><td>connectionless</td></tr>
+          <tr><td>Drei-Wege-Handshake</td><td>three-way handshake</td></tr>
+          <tr><td>Sequenznummer</td><td>sequence number</td></tr>
+        </table>
+      </div>
+      <div class="kann">
+        <span class="label dunkel">Das kann ich</span>
+        <table>
+          <tr><td>Dienste, Ports und Portbereiche zuordnen</td><td class="ref">1, 2, P</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>den Drei-Wege-Handshake beschreiben</td><td class="ref">3</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>TCP und UDP vergleichen und begründet wählen</td><td class="ref">4, P</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Sockets mit netstat oder ss deuten</td><td class="ref">5</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Kür: erklären, warum HTTP/3 UDP nutzt</td><td class="ref">6</td><td class="hak"><span class="box"></span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>

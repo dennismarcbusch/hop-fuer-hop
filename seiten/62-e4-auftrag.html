@@ -1,0 +1,64 @@
+<!-- ================================================================ 62 -->
+<section class="seite" data-nr="62">
+  <header class="kopf"><span class="wo"><b>Auftrag am Büro</b> Etappe 4</span><span>Etappe 4 · Netze trennen und anbinden</span></header>
+  <div class="inhalt">
+    <div>
+      <div class="rechts-oben"><span class="label">Auftrag am Büro · Etappe 4</span><span><span class="chip">Zu zweit</span> <span class="chip praxis">Praxis</span></span></div>
+      <h1 style="margin-top:1mm">Testprotokoll und Übergabe<span class="cursor">_</span></h1>
+    </div>
+    <p>Richtet Teilnetze, Router und Internetzugang im Übungsbüro ein, prüft jede Funktion nach Plan und übergebt das Büro an die Geschäftsführung (im Rollenspiel). Abgabe als Foto in ByCS (Aufgabe „Testprotokoll und Übergabe“).</p>
+
+    <div>
+      <h3 style="margin-bottom:1.4mm">1 · Teilnetze und Router</h3>
+      <table class="ausfuellen" style="--h:7mm;font-size:8.2pt">
+        <tr><th style="width:34mm">Teilnetz</th><th>Netzadresse/Präfix</th><th>Router-Schnittstelle, Adresse</th><th>DHCP-Bereich</th><th style="width:30mm">Anschluss</th></tr>
+        <tr><td>Arbeitsplätze</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Server und Drucker</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Gäste-WLAN</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Reserve</td><td></td><td></td><td class="leise klein mitte">–</td><td class="leise klein">noch keiner</td></tr>
+      </table>
+      <p class="klein" style="line-height:2.3;margin-top:.6mm">Standardroute über <span class="luecke" style="--b:30mm"></span> · NAT an <span class="luecke" style="--b:14mm"></span> · Gäste dürfen nur <span class="luecke" style="--b:40mm"></span></p>
+    </div>
+
+    <div>
+      <h3 style="margin-bottom:1.4mm">2 · Testprotokoll</h3>
+      <p class="klein">Tragt die Erwartung vor dem Test ein. Bestanden heißt: Ergebnis wie erwartet, auch bei „keine Antwort“.</p>
+      <table class="ausfuellen" style="--h:6.6mm;font-size:8.2pt;margin-top:1.2mm">
+        <tr><th class="mitte" style="width:7mm">Nr</th><th style="width:52mm">Testfall</th><th style="width:36mm">Befehl, Vorgehen</th><th>erwartetes Ergebnis</th><th class="mitte" style="width:10mm">ok</th><th class="mitte" style="width:12mm">nein</th></tr>
+        <tr><td class="geg mitte">1</td><td>PC erhält Adresse und Gateway</td><td class="geg">ipconfig /all</td><td>Adresse aus 192.168.10.0/26, Gateway .1</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+        <tr><td class="geg mitte">2</td><td>PC erreicht sein Gateway</td><td></td><td></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+        <tr><td class="geg mitte">3</td><td>PC erreicht den Server</td><td></td><td></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+        <tr><td class="geg mitte">4</td><td>PC druckt eine Testseite</td><td></td><td></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+        <tr><td class="geg mitte">5</td><td>PC erreicht das Internet</td><td></td><td></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+        <tr><td class="geg mitte">6</td><td>Gast-Laptop kommt ins Internet</td><td></td><td></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+        <tr><td class="geg mitte">7</td><td>Gast erreicht den Server nicht</td><td></td><td></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+        <tr><td class="geg mitte">8</td><td></td><td></td><td></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+      </table>
+      <p class="klein" style="line-height:2.3;margin-top:.6mm">Fehler gefunden und behoben (Nr, Ursache, Lösung): <span class="luecke" style="--b:96mm"></span></p>
+    </div>
+
+    <div>
+      <h3 style="margin-bottom:1.4mm">3 · Übergabe</h3>
+      <div class="zwei" style="grid-template-columns:1fr 1fr;gap:4mm">
+        <div class="klein" style="line-height:1.85">
+          <span class="box"></span> Netz- und Adressplan mit Teilnetzen<br>
+          <span class="box"></span> Testprotokoll (diese Seite)<br>
+          <span class="box"></span> Zugangsdaten sicher übergeben (nicht ins Heft)<br>
+          <span class="box"></span> Einweisung: Gäste-WLAN, Drucker, Störungen
+        </div>
+        <div class="klein" style="line-height:2.4">
+          Übergeben an <span class="luecke" style="--b:52mm"></span><br>
+          am <span class="luecke" style="--b:24mm"></span> Unterschrift <span class="luecke" style="--b:36mm"></span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="margin-bottom:1.4mm">4 · Rückblick</h3>
+      <p class="klein" style="line-height:2.3">Für Server und Drucker braucht Ihr einen zweiten, kleinen Switch. Er nimmt im Dauerbetrieb etwa 5 W auf. Im Jahr sind das <span class="luecke" style="--b:16mm"></span> kWh und bei 0,30 € je kWh <span class="luecke" style="--b:16mm"></span> €. Wie ließen sich Geräte oder Energie sparen? Was lief gut, was macht Ihr beim nächsten Mal anders?</p>
+      <div class="linien" style="--n:2"></div>
+    </div>
+    <p class="klein leise" style="margin-top:auto">Lehrplan Lernfeld 3: Kompetenzen K3 (Konzept nach Wirtschaftlichkeit und Energiebedarf), K4 (Komponenten einbinden und konfigurieren), K5 (systematisch prüfen und protokollieren), K6 (reflektieren und Ergebnis beurteilen).</p>
+  </div>
+  <footer class="fuss"></footer>
+</section>

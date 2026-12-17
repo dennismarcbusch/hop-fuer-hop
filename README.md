@@ -2,7 +2,7 @@
 
 Ein freies Arbeitsheft zum Hineinschreiben für **IT-Systeme, Jahrgangsstufe 10**, Lernfeld 3 „Clients in Netzwerke einbinden“, im ersten Ausbildungsjahr der IT-Berufe an der Berufsschule.
 
-Stand 16.12.2026 · **Entwurf**, geschrieben von Claude, fachlich noch nicht von einer Lehrkraft geprüft. Der vollständige Entwurf mit allen 72 Seiten entsteht gerade; danach teilen die Kolleginnen und Kollegen das Heft zur Durchsicht unter sich auf.
+Stand 17.12.2026 · **Entwurf**, geschrieben von Claude, fachlich noch nicht von einer Lehrkraft geprüft. Der Entwurf ist vollständig: 72 Seiten mit Lösungen. Jetzt teilen die Kolleginnen und Kollegen das Heft zur Durchsicht unter sich auf (siehe [Durchsicht](#durchsicht)).
 
 ## Idee
 
@@ -29,8 +29,9 @@ Ergebnis: `heft.html`, `Hop-fuer-Hop-ITS10-Entwurf.pdf` und mit `--png` Vorschau
 Was der Bau selbst erledigt, damit niemand es von Hand pflegen muss:
 
 - links/rechts und die Fußzeile jeder Seite, mit dem Baudatum als Stand (`{{STAND}}` im Text wird ebenfalls ersetzt),
+- die Schreiblinien: `heft.js` zieht in jedem Block `<div class="linien" style="--n:3">` so viele Zeilen, wie `--n` angibt,
 - die Lösungsseiten: `heft.js` füllt Seite für Seite mit den Blöcken aus `loesungen/`,
-- den Fachwortschatz im Anhang (Seite 69–70): alphabetisch aus den Wortschatz-Kästen aller Themen,
+- den Fachwortschatz im Anhang (Seite 69–70): alphabetisch aus den Wortschatz-Kästen aller Themen; wie viel davon auf Seite 69 steht, legt `WORTSCHATZ_ANTEIL_SEITE_1` in `bauen.py` fest,
 - Hinweise auf fehlende Heftseiten (Soll: 1–72) und Fehler bei Seitenzahlen.
 
 ## Dateien
@@ -41,7 +42,7 @@ Was der Bau selbst erledigt, damit niemand es von Hand pflegen muss:
 | `loesungen/NN-name.html` | die Lösungen zur gleichnamigen Seitendatei (nur Überschrift und Lösungsblöcke) |
 | `rahmen.html` | Kopf des Dokuments und gemeinsame Zeichen für Grafiken (PC, Switch, Router, Server, Access Point, Internet, Drucker) |
 | `heft.css` | Druck-Layout im Design Bitflip |
-| `heft.js` | verteilt die Lösungen beim Bauen auf die Seiten L1, L2 … |
+| `heft.js` | zieht die Schreiblinien und verteilt die Lösungen beim Bauen auf die Seiten L1, L2 … |
 | `bauen.py` | setzt das Heft zusammen, baut das PDF und meldet Seiten, deren Inhalt überläuft |
 | `bilder/` | Würfel und Inselszene im Design Bitflip |
 | `schrift/` | Inter und JetBrains Mono (SIL Open Font License, Lizenztexte liegen bei) |
@@ -132,6 +133,25 @@ Annahmen und Vereinfachungen, die beim Schreiben getroffen wurden:
 - **Erfundenes Switch-Datenblatt** in 2.3, A5 (PoE+ auf Port 1–8, 130 W, idle 9 W, max. 21 W).
 - Den genauen Inhalt des Leistungsnachweises „Schichtenmodelle“ in ByCS kennt das Heft nicht.
 
+**Etappe 4**
+
+- **Teilnetze im Büro:** 192.168.10.0/24 wird in vier gleich große /26 geteilt (gleich große Teilnetze sind in Klasse 10 leichter zu rechnen als VLSM):
+
+  | Teilnetz | Netz | Router | feste Adressen |
+  | --- | --- | --- | --- |
+  | Arbeitsplätze (mit zwei Dosen im Besprechungsraum) | 192.168.10.0/26 | .1 | – |
+  | Server und Drucker | 192.168.10.64/26 | .65 | Server .66, Drucker .67 |
+  | Gäste-WLAN (Access Point direkt am Router) | 192.168.10.128/26 | .129 | – |
+  | Reserve, nicht angeschlossen | 192.168.10.192/26 | – | – |
+
+  In Etappe 2 und 3 liegt alles noch in einem /24, dort hat der Server .10 und der Drucker .30. Ohne VLANs braucht das Servernetz einen zweiten kleinen Switch (im Auftrag mit 5 W angesetzt).
+- **Gäste nur ins Internet:** Dafür nennt das Heft ausdrücklich eine Filterregel, weil Routing allein alle Teilnetze verbindet.
+- **WAN:** Standardroute zum „Router des Providers“ ohne Next-Hop-Adresse, NAT an der WAN-Schnittstelle 84.150.23.7. In den NAT-Beispielen vergibt der Router außen Ports ab 61001, statt den Port zu behalten.
+- **Zählweise:** Teilnetze 2ⁿ, nicht 2ⁿ − 2. Schnittstellen heißen G0/x wie in Packet Tracer.
+- **Windows-Ausgaben auf Deutsch** (`route print`, `tracert`, `netstat`): bitte an einem deutschen Windows abgleichen.
+- **Teste Dich, T4b:** 3 Hops bei `tracert`; das setzt voraus, dass der zweite Router mit der Adresse seiner Eingangsschnittstelle antwortet.
+- Dass HTTPS mit HTTP/3, RDP und DNS auch das jeweils andere Transportprotokoll nutzen, steht nur in den Lösungen.
+
 **Quer und Kür**
 
 - **Linux:** Ausgaben auf Englisch; Rechnernamen `srv-plaene` (Server unter Linux) und `pi-technik` (Raspberry Pi im Technikraum) sind angenommen. Unter Ubuntu steht in `/etc/resolv.conf` `127.0.0.53` (systemd-resolved), das sagt nur die Lösung. `traceroute` muss unter Debian und Ubuntu oft erst installiert werden.
@@ -142,6 +162,8 @@ Annahmen und Vereinfachungen, die beim Schreiben getroffen wurden:
 
 - Tausender sind mit normalem Leerzeichen getrennt („1 048 574“).
 - QR-Codes und Videotitel im Lernbuffet-Kasten sind noch leer.
+- Die Simulationsaufgaben setzen Packet-Tracer-Dateien im Lernbuffet voraus; die gibt es noch nicht.
+- Auf einigen Themenseiten fehlt aus Platzgründen die Leiste „Weiter“ (4.3, 4.4, Q.1, Q.2).
 
 ## Offene Fragen
 

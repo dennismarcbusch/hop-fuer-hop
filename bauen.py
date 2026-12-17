@@ -53,7 +53,7 @@ WORTSCHATZ_KASTEN = re.compile(r'<div class="wortschatz">.*?<table>(.*?)</table>
 WORTSCHATZ_ZEILE = re.compile(r"<tr><td>(.*?)</td><td>(.*?)</td></tr>", re.S)
 THEMA_IM_KOPF = re.compile(r'<span class="wo"><b>([^<]+)</b>')
 WORTSCHATZ_PLATZ = re.compile(r"<!-- FACHWORTSCHATZ (\d) -->")
-WORTSCHATZ_ANTEIL_SEITE_1 = 0.56  # Seite 70 hat zusätzlich „Meine eigenen Funde“ und eine Aufgabe
+WORTSCHATZ_ANTEIL_SEITE_1 = 0.72  # Rest auf Seite 70, dort stehen noch „Meine eigenen Funde“ und eine Aufgabe; läuft Seite 69 über, kleiner wählen
 
 
 def sortierschluessel(wort: str) -> str:

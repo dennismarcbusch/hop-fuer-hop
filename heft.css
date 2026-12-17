@@ -120,8 +120,8 @@ b,strong{font-weight:650}
 .chip.praxis{background:var(--ink);color:#FFFFFF}
 
 /* ---------- Schreibflächen ---------- */
-.linien{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--zeile) - .25mm),#9AA3AE calc(var(--zeile) - .25mm),#9AA3AE var(--zeile));
-  height:calc(var(--zeile) * var(--n,2))}
+.linien{height:calc(var(--zeile) * var(--n,2))}
+.linien > i{display:block;box-sizing:border-box;height:var(--zeile);border-bottom:.25mm solid #9AA3AE}
 .karo{background-color:#FFFFFF;
   background-image:linear-gradient(to right,#D5DBE3 .2mm,transparent .2mm),linear-gradient(to bottom,#D5DBE3 .2mm,transparent .2mm);
   background-size:var(--karo) var(--karo);border:.2mm solid #D5DBE3;height:calc(var(--karo) * var(--n,6))}

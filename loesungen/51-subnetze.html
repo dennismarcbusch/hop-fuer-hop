@@ -1,0 +1,28 @@
+<h3>4.1 Subnetze und Subnetzmasken (S. 51–54)</h3>
+<div class="l"><b class="n">1</b> a) richtig · b) richtig · c) falsch: Es werden weniger, weil jedes Teilnetz eine Netz- und eine Broadcastadresse verliert (4 × 62 = 248 statt 254 nutzbare Adressen). · d) richtig · e) richtig: DHCP-Anfragen sind Broadcasts, der Router leitet sie nicht in andere Teilnetze weiter.</div>
+<div class="l"><b class="n">2</b> a) nein. b) PC1 rechnet mit seiner Maske: Er selbst liegt in 192.168.10.0/26, das Ziel .70 in 192.168.10.64/26. Pakete in fremde Netze schickt er an das Standardgateway. Es fehlt, also findet er keinen Weg, obwohl beide am selben Switch hängen; der Ping scheitert. Abhilfe: einen Router mit einer Schnittstelle in jedem Teilnetz einsetzen und als Gateway eintragen (.1 und .65), oder beide PCs ins selbe Netz setzen (z. B. PC2 auf 192.168.10.30/26 oder beide mit /24).</div>
+<div class="l"><b class="n">3</b>
+  <table>
+    <tr><th>Bits</th><th>Präfix</th><th>Maske</th><th>Teilnetze</th><th>Hosts</th><th>Schritt</th></tr>
+    <tr><td>2</td><td>/26</td><td>255.255.255.192</td><td>4</td><td>62</td><td>64</td></tr>
+    <tr><td>3</td><td>/27</td><td>255.255.255.224</td><td>8</td><td>30</td><td>32</td></tr>
+    <tr><td>4</td><td>/28</td><td>255.255.255.240</td><td>16</td><td>14</td><td>16</td></tr>
+    <tr><td>5</td><td>/29</td><td>255.255.255.248</td><td>32</td><td>6</td><td>8</td></tr>
+    <tr><td>6</td><td>/30</td><td>255.255.255.252</td><td>64</td><td>2</td><td>4</td></tr>
+  </table>
+  Mit jedem weiteren Bit verdoppelt sich die Zahl der Teilnetze, die Schrittweite halbiert sich.</div>
+<div class="l"><b class="n">4</b> a) 2 → 1 Bit (2) · 3 → 2 Bits (4) · 6 → 3 Bits (8) · 9 → 4 Bits (16) · 16 → 4 Bits (16) · 20 → 5 Bits (32). b) 10 → 4 Hostbits, /28, 14 · 14 → 4, /28, 14 · 15 → 5, /27, 30 · 30 → 5, /27, 30 · 31 → 6, /26, 62 · 100 → 7, /25, 126</div>
+<div class="l"><b class="n">5</b> a) 2 Bits · /26 · 255.255.255.192 · 62 Hosts. b)
+  <table>
+    <tr><th>Nr</th><th>Netz</th><th>Router</th><th>letzter Host</th><th>Broadcast</th></tr>
+    <tr><td>1</td><td>192.168.10.0/26</td><td>.1</td><td>.62</td><td>.63</td></tr>
+    <tr><td>2</td><td>192.168.10.64/26</td><td>.65</td><td>.126</td><td>.127</td></tr>
+    <tr><td>3</td><td>192.168.10.128/26</td><td>.129</td><td>.190</td><td>.191</td></tr>
+    <tr><td>4</td><td>192.168.10.192/26</td><td>–</td><td>.254</td><td>.255</td></tr>
+  </table>
+  c) Ja: 15 Arbeitsplätze + 2 Dosen im Besprechungsraum + Router = 18 Adressen; 62 sind nutzbar, 44 bleiben frei.</div>
+<div class="l"><b class="n">6</b> a) /19 · 255.255.224.0 · 2<sup>13</sup> − 2 = 8190 · im dritten Oktett. b) Schrittweite 32 im dritten Oktett: 1: 172.16.0.0 bis 172.16.31.255 · 2: 172.16.32.0 bis 172.16.63.255 · 3: 172.16.64.0 bis 172.16.95.255 · 8: 172.16.224.0 bis 172.16.255.255</div>
+<div class="l"><b class="n">7</b> a) 64 · 192.168.10.64 · 192.168.10.127 b) 64 · 192.168.10.128 · 192.168.10.191 c) 32 · 192.168.50.64 · 192.168.50.95 d) 16 · 10.20.30.192 · 10.20.30.207 e) 32 im dritten Oktett · 172.16.64.0 · 172.16.95.255 f) 128 im dritten Oktett · 10.1.128.0 · 10.1.255.255. Büro: a) Server und Drucker (Teilnetz 2), b) Gäste-WLAN (Teilnetz 3).</div>
+<div class="l"><b class="n">8</b> a) /27 · 255.255.255.224 · 8 · 30 b) /26 · 255.255.255.192 · 4 · 62 c) /30 · 255.255.255.252 · 64 · 2 d) /23 · 255.255.254.0 · 128 · 510. e) Nein. 10 Teilnetze brauchen 4 Bits (/28), dann bleiben 14 Hosts je Teilnetz. 20 Hosts brauchen 5 Hostbits (/27), dann gibt es nur 8 Teilnetze. Auch mit Teilnetzen verschiedener Größe reicht es nicht: 10 × 32 = 320 Adressen &gt; 256. Nötig ist ein größeres Netz, z. B. ein /23.</div>
+<div class="l"><b class="n">9</b> Behandlung /26: 192.168.20.0 bis .63 · Gäste /27: .64 bis .95 · Verwaltung /28: .96 bis .111 · Router /30: .112 bis .115. Frei: 192.168.20.116 bis 192.168.20.255 (als Teilnetze .116/30, .120/29, .128/25). Ausblick: Ein VLAN teilt einen Switch logisch in mehrere getrennte Netze. Vorteil: ein Switch statt mehrerer (weniger Geräte, weniger Strom), und ein Access Point kann ein WLAN für Mitarbeitende und eines für Gäste in getrennte Teilnetze bringen. Richtig ist jeder zutreffende Vorteil.</div>
+<div class="l"><b class="n">P</b> a) 5 Teilnetze brauchen 3 Bits (2<sup>3</sup> = 8): /27, 255.255.255.224. b) drittes Teilnetz: 192.168.30.64 · erster Host .65 · letzter Host .94 · Broadcast 192.168.30.95. c) 2<sup>5</sup> − 2 = 30 Hosts.</div>

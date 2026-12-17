@@ -1,0 +1,301 @@
+<!-- ================================================================ 51 -->
+<section class="seite" data-nr="51">
+  <header class="kopf"><span class="wo"><b>4.1</b> Subnetze und Subnetzmasken</span><span>Etappe 4 · Netze trennen und anbinden</span></header>
+  <div class="inhalt">
+    <div class="thema-kopf">
+      <div>
+        <div class="nr">THEMA 4.1</div>
+        <h1>Subnetze und Subnetzmasken<span class="cursor">_</span></h1>
+        <p class="kurz">Wie Du ein Netz in Teilnetze teilst, wie viele Teilnetze und Hosts dabei entstehen und welche Maske zu einer Anforderung passt.</p>
+      </div>
+      <div class="buffet">
+        <div><span class="label dunkel">Im Lernbuffet</span>
+          <ul><li>Infoseite Subnetze</li><li>Lernpaket Subnetze</li><li>Input (freiwillig)</li><li>Simulation in Packet Tracer</li><li>Selbstüberprüfung</li></ul>
+        </div>
+        <div class="qr">QR<br>zum<br>Thema</div>
+      </div>
+    </div>
+
+    <div class="blick">
+      <span class="label">Auf einen Blick</span>
+      <ul>
+        <li><b>Subnetting</b> heißt: Du teilst ein Netz in mehrere kleinere <b>Teilnetze</b> (Subnetze). Dafür <b>leihst</b> Du Dir Bits aus dem Hostanteil. Die Präfixlänge wird um diese Bits länger.</li>
+        <li>Mit <b>n</b> geliehenen Bits entstehen <b>2<sup>n</sup> Teilnetze</b>. Mit <b>h</b> übrigen Hostbits hat jedes Teilnetz <b>2<sup>h</sup> − 2</b> nutzbare Adressen.</li>
+        <li>Die Teilnetze liegen im Abstand der <b>Schrittweite</b> hintereinander. Im Oktett, in dem die Grenze liegt, gilt: Schrittweite = 256 − Maskenwert.</li>
+        <li>Zwischen Teilnetzen vermittelt ein <b>Router</b>. Jedes Teilnetz braucht deshalb eine eigene Router-Adresse als Standardgateway. Broadcasts bleiben im eigenen Teilnetz.</li>
+      </ul>
+      <svg viewBox="0 0 170 52" style="width:154mm;height:auto;display:block;margin:2mm auto 0">
+        <text x="2" y="4" font-size="3.3" font-weight="700">Beispiel: 192.168.50.0/24 in 8 Teilnetze teilen</text>
+        <text x="124" y="9" font-size="2.9" text-anchor="middle" fill="#5B6573">Maske im 4. Oktett: 11100000 = 224, also /27</text>
+        <rect x="2" y="11" width="74" height="9" rx="1" fill="#F4F6F8" stroke="#0B0F14" stroke-width=".6"/>
+        <text x="39" y="16.8" font-size="3.2" text-anchor="middle">Netzanteil · 24 Bit</text>
+        <text x="80" y="17" font-size="3.6" text-anchor="middle" font-weight="700">.</text>
+        <g stroke="#0B0F14" stroke-width=".6">
+          <rect x="84" y="11" width="10" height="9" fill="#FFD470"/><rect x="94" y="11" width="10" height="9" fill="#FFD470"/><rect x="104" y="11" width="10" height="9" fill="#FFD470"/>
+          <rect x="114" y="11" width="10" height="9" fill="#FFFFFF"/><rect x="124" y="11" width="10" height="9" fill="#FFFFFF"/><rect x="134" y="11" width="10" height="9" fill="#FFFFFF"/><rect x="144" y="11" width="10" height="9" fill="#FFFFFF"/><rect x="154" y="11" width="10" height="9" fill="#FFFFFF"/>
+        </g>
+        <g font-size="3.6" text-anchor="middle" font-weight="700"><text x="89" y="17">1</text><text x="99" y="17">1</text><text x="109" y="17">1</text><text x="119" y="17">0</text><text x="129" y="17">0</text><text x="139" y="17">0</text><text x="149" y="17">0</text><text x="159" y="17">0</text></g>
+        <path d="M84.5 22 v1.6 H113.5 v-1.6 M114.5 22 v1.6 H163.5 v-1.6" fill="none" stroke="#0B0F14" stroke-width=".5"/>
+        <text x="99" y="27" font-size="2.9" text-anchor="middle">3 Bit geliehen</text>
+        <text x="99" y="30.6" font-size="2.9" text-anchor="middle" fill="#5B6573">2³ = 8 Teilnetze</text>
+        <text x="139" y="27" font-size="2.9" text-anchor="middle">5 Hostbits</text>
+        <text x="139" y="30.6" font-size="2.9" text-anchor="middle" fill="#5B6573">2⁵ − 2 = 30 Hosts</text>
+        <g stroke="#0B0F14" stroke-width=".6">
+          <rect x="5" y="34" width="20" height="8" fill="#FFD470"/><rect x="25" y="34" width="20" height="8" fill="#FFFFFF"/><rect x="45" y="34" width="20" height="8" fill="#FFFFFF"/><rect x="65" y="34" width="20" height="8" fill="#FFFFFF"/>
+          <rect x="85" y="34" width="20" height="8" fill="#FFFFFF"/><rect x="105" y="34" width="20" height="8" fill="#FFFFFF"/><rect x="125" y="34" width="20" height="8" fill="#FFFFFF"/><rect x="145" y="34" width="20" height="8" fill="#FFFFFF"/>
+        </g>
+        <g font-size="3.1" text-anchor="middle"><text x="15" y="39.3">.0</text><text x="35" y="39.3">.32</text><text x="55" y="39.3">.64</text><text x="75" y="39.3">.96</text><text x="95" y="39.3">.128</text><text x="115" y="39.3">.160</text><text x="135" y="39.3">.192</text><text x="155" y="39.3">.224</text></g>
+        <text x="5" y="46.6" font-size="2.9" fill="#5B6573">Schrittweite 256 − 224 = 32: Die Teilnetze beginnen bei .0, .32, .64 und so weiter.</text>
+        <text x="5" y="50.6" font-size="2.9" fill="#5B6573">Teilnetz 1: Netzadresse .0, Hosts .1 bis .30, Broadcast .31. Teilnetz 2 beginnt bei .32.</text>
+      </svg>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">1</div>
+      <div>
+        <div class="a-kopf"><h3>Warum Teilnetze?</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Kreuze an, ob die Aussage richtig oder falsch ist. Berichtige die falschen Aussagen in der letzten Spalte.</p>
+          <table class="ausfuellen" style="--h:8mm">
+            <tr><th>Aussage</th><th class="mitte" style="width:14mm">richtig</th><th class="mitte" style="width:14mm">falsch</th><th style="width:48mm">Berichtigung</th></tr>
+            <tr><td>a) Zwischen zwei Teilnetzen muss jedes Paket über den Router. Dort lässt sich festlegen, wer wen erreichen darf.</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td></tr>
+            <tr><td>b) Ein Broadcast erreicht nur die Geräte im eigenen Teilnetz.</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td></tr>
+            <tr><td>c) Durch Teilnetze bekommt das Büro mehr nutzbare Adressen.</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td></tr>
+            <tr><td>d) Jedes Teilnetz braucht eine eigene Router-Adresse als Standardgateway.</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td></tr>
+            <tr><td>e) Ein fremder DHCP-Server stört nur die Geräte in seinem eigenen Teilnetz.</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">2</div>
+      <div>
+        <div class="a-kopf"><h3>Gleicher Switch, anderes Teilnetz</h3><span class="chip sim">Simulation</span><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Baue in Packet Tracer zwei PCs an einem Switch auf, ohne Router: PC1 bekommt <code>192.168.10.20/26</code>, PC2 <code>192.168.10.70/26</code>, ein Standardgateway trägst Du nicht ein.</p>
+          <p>a) Vermute vor dem Test: Antwortet PC2 auf <code>ping 192.168.10.70</code> von PC1? <span class="box"></span> ja <span class="box"></span> nein</p>
+          <p>b) Teste und erkläre das Ergebnis. Was müsste sich ändern, damit sich die PCs erreichen?</p>
+          <div class="linien" style="--n:3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 52 -->
+<section class="seite" data-nr="52">
+  <header class="kopf"><span class="wo"><b>4.1</b> Subnetze und Subnetzmasken</span><span>Etappe 4 · Netze trennen und anbinden</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">3</div>
+      <div>
+        <div class="a-kopf"><h3>Bits leihen</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Das Netz <code>192.168.50.0/24</code> wird geteilt. Ergänze die Tabelle. Die erste Zeile ist ein Beispiel.</p>
+          <table class="ausfuellen" style="--h:7mm">
+            <tr><th class="mitte">geliehene Bits</th><th class="mitte">Präfix</th><th>Subnetzmaske</th><th class="mitte">Teilnetze</th><th class="mitte">Hosts je Teilnetz</th><th class="mitte">Schrittweite</th></tr>
+            <tr><td class="geg mitte">1</td><td class="geg mitte">/25</td><td class="geg">255.255.255.128</td><td class="geg mitte">2</td><td class="geg mitte">126</td><td class="geg mitte">128</td></tr>
+            <tr><td class="geg mitte">2</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="geg mitte">3</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="geg mitte">4</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="geg mitte">5</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="geg mitte">6</td><td></td><td></td><td></td><td></td><td></td></tr>
+          </table>
+          <p class="klein">Was fällt Dir auf? Ergänze: Mit jedem weiteren geliehenen Bit <span class="luecke" style="--b:34mm"></span> sich die Zahl der Teilnetze, und die Schrittweite <span class="luecke" style="--b:34mm"></span> sich.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">4</div>
+      <div>
+        <div class="a-kopf"><h3>Wie viele Bits brauchst Du?</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <div class="zwei" style="align-items:start">
+            <div>
+              <p class="klein">a) Du brauchst mindestens so viele Teilnetze:</p>
+              <table class="ausfuellen" style="--h:6.6mm;margin-top:1mm">
+                <tr><th class="mitte">Teilnetze</th><th class="mitte">geliehene Bits</th><th class="mitte">es entstehen</th></tr>
+                <tr><td class="geg mitte">2</td><td></td><td></td></tr>
+                <tr><td class="geg mitte">3</td><td></td><td></td></tr>
+                <tr><td class="geg mitte">6</td><td></td><td></td></tr>
+                <tr><td class="geg mitte">9</td><td></td><td></td></tr>
+                <tr><td class="geg mitte">16</td><td></td><td></td></tr>
+                <tr><td class="geg mitte">20</td><td></td><td></td></tr>
+              </table>
+            </div>
+            <div>
+              <p class="klein">b) Jedes Teilnetz braucht mindestens so viele Hosts:</p>
+              <table class="ausfuellen" style="--h:6.6mm;margin-top:1mm">
+                <tr><th class="mitte">Hosts</th><th class="mitte">Hostbits</th><th class="mitte">Präfix</th><th class="mitte">nutzbar</th></tr>
+                <tr><td class="geg mitte">10</td><td></td><td></td><td></td></tr>
+                <tr><td class="geg mitte">14</td><td></td><td></td><td></td></tr>
+                <tr><td class="geg mitte">15</td><td></td><td></td><td></td></tr>
+                <tr><td class="geg mitte">30</td><td></td><td></td><td></td></tr>
+                <tr><td class="geg mitte">31</td><td></td><td></td><td></td></tr>
+                <tr><td class="geg mitte">100</td><td></td><td></td><td></td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="tipp"><span class="label">Tipp</span>Suche die kleinste Zweierpotenz, die reicht: 2<sup>n</sup> ≥ Zahl der Teilnetze, 2<sup>h</sup> − 2 ≥ Zahl der Hosts. Bei den Hosts zählen Router, Server und Drucker mit.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">5</div>
+      <div>
+        <div class="a-kopf"><h3>Das Büro in vier Teilnetzen</h3><span class="chip buero">Am Büro</span><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Das Büronetz <code>192.168.10.0/24</code> bekommt vier gleich große Teilnetze: für die Arbeitsplätze (mit den zwei Dosen im Besprechungsraum), für Server und Drucker, für das Gäste-WLAN im Besprechungsraum und eine Reserve. Der Router bekommt in jedem Teilnetz die erste nutzbare Adresse. So bleibt er für die Arbeitsplätze bei <code>192.168.10.1</code>.</p>
+          <p style="line-height:2.3">a) geliehene Bits <span class="luecke" style="--b:10mm"></span> · Präfix <span class="luecke" style="--b:10mm"></span> · Maske <span class="luecke" style="--b:34mm"></span> · Hosts je Teilnetz <span class="luecke" style="--b:10mm"></span></p>
+          <p>b) Ergänze den Plan. Ihn brauchst Du für das Routing, für NAT und für den Auftrag am Ende der Etappe.</p>
+          <table class="ausfuellen" style="--h:7.6mm;font-size:8.2pt">
+            <tr><th style="width:8mm" class="mitte">Nr</th><th style="width:38mm">Verwendung</th><th>Netzadresse/Präfix</th><th>Router (Gateway)</th><th>letzter Host</th><th>Broadcast</th></tr>
+            <tr><td class="geg mitte">1</td><td>Arbeitsplätze</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="geg mitte">2</td><td>Server und Drucker</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="geg mitte">3</td><td>Gäste-WLAN</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="geg mitte">4</td><td>Reserve</td><td></td><td class="leise klein mitte">noch keiner</td><td></td><td></td></tr>
+          </table>
+          <p>c) Reicht Teilnetz 1 für die Arbeitsplätze? Begründe mit einer kurzen Rechnung.</p>
+          <div class="linien" style="--n:2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 53 -->
+<section class="seite" data-nr="53">
+  <header class="kopf"><span class="wo"><b>4.1</b> Subnetze und Subnetzmasken</span><span>Etappe 4 · Netze trennen und anbinden</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">6</div>
+      <div>
+        <div class="a-kopf"><h3>Ein großes Netz teilen</h3><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Eine Berufsschule nutzt <code>172.16.0.0/16</code> und teilt es in 8 gleich große Teilnetze, eines je Gebäudeteil.</p>
+          <p style="line-height:2.3">a) Präfix <span class="luecke" style="--b:12mm"></span> · Subnetzmaske <span class="luecke" style="--b:36mm"></span> · Hosts je Teilnetz <span class="luecke" style="--b:18mm"></span> · Die Grenze liegt im <span class="luecke" style="--b:14mm"></span> Oktett.</p>
+          <div class="zwei" style="grid-template-columns:1fr 62mm;align-items:start">
+            <table class="ausfuellen" style="--h:7mm">
+              <tr><th style="width:18mm" class="mitte">Teilnetz</th><th>Netzadresse</th><th>Broadcast</th></tr>
+              <tr><td class="geg mitte">1</td><td></td><td></td></tr>
+              <tr><td class="geg mitte">2</td><td></td><td></td></tr>
+              <tr><td class="geg mitte">3</td><td></td><td></td></tr>
+              <tr style="--h:5mm"><td class="geg mitte leise">…</td><td class="leise mitte">…</td><td class="leise mitte">…</td></tr>
+              <tr><td class="geg mitte">8</td><td></td><td></td></tr>
+            </table>
+            <div>
+              <p class="klein">Nebenrechnung</p>
+              <div class="karo" style="--n:7"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">7</div>
+      <div>
+        <div class="a-kopf"><h3>In welchem Teilnetz liegt die Adresse?</h3><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <div class="tipp"><span class="label">So geht's</span>Bestimme die Schrittweite im Grenzoktett. Suche dann das größte Vielfache der Schrittweite, das nicht größer ist als der Wert der Adresse in diesem Oktett. Das ist die Netzadresse. Die Broadcastadresse liegt eins vor dem nächsten Teilnetz.</div>
+          <table class="ausfuellen" style="--h:7.4mm;font-size:8.2pt">
+            <tr><th style="width:44mm">Adresse/Präfix</th><th class="mitte" style="width:22mm">Schrittweite</th><th>Netzadresse</th><th>Broadcast</th></tr>
+            <tr><td class="geg">a) 192.168.10.100/26</td><td></td><td></td><td></td></tr>
+            <tr><td class="geg">b) 192.168.10.140/26</td><td></td><td></td><td></td></tr>
+            <tr><td class="geg">c) 192.168.50.77/27</td><td></td><td></td><td></td></tr>
+            <tr><td class="geg">d) 10.20.30.200/28</td><td></td><td></td><td></td></tr>
+            <tr><td class="geg">e) 172.16.75.3/19</td><td></td><td></td><td></td></tr>
+            <tr><td class="geg">f) 10.1.130.9/17</td><td></td><td></td><td></td></tr>
+          </table>
+          <p style="line-height:2.3">Teilnetz im Büro (Aufgabe 5): Gerät a) <span class="luecke" style="--b:42mm"></span> Gerät b) <span class="luecke" style="--b:42mm"></span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">8</div>
+      <div>
+        <div class="a-kopf"><h3>Die passende Maske wählen</h3><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <table class="ausfuellen" style="--h:8mm;font-size:8.2pt">
+            <tr><th>Anforderung</th><th class="mitte" style="width:14mm">Präfix</th><th style="width:34mm">Subnetzmaske</th><th class="mitte" style="width:17mm">Teilnetze</th><th class="mitte" style="width:17mm">Hosts je Teilnetz</th></tr>
+            <tr><td>a) aus <code>192.168.50.0/24</code> mindestens 6 gleich große Teilnetze, je möglichst viele Hosts</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>b) aus <code>192.168.50.0/24</code> Teilnetze mit je mindestens 50 Hosts, möglichst viele Teilnetze</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>c) aus <code>192.168.50.0/24</code> Teilnetze für Verbindungen zwischen zwei Routern (genau 2 Hosts)</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>d) aus <code>10.0.0.0/16</code> mindestens 100 gleich große Teilnetze</td><td></td><td></td><td></td><td></td></tr>
+          </table>
+          <p>e) Aus <code>192.168.50.0/24</code> sollen 10 Teilnetze mit je 20 Hosts entstehen. Geht das? Begründe.</p>
+          <div class="linien" style="--n:3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 54 -->
+<section class="seite" data-nr="54">
+  <header class="kopf"><span class="wo"><b>4.1</b> Subnetze und Subnetzmasken</span><span>Etappe 4 · Netze trennen und anbinden</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">9</div>
+      <div>
+        <div class="a-kopf"><h3>Teilnetze nach Bedarf (VLSM)</h3><span class="stufe s3"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Eine Physiotherapiepraxis hat <code>192.168.20.0/24</code>. Gleich große Teilnetze würden viele Adressen verschenken. Plane deshalb Teilnetze unterschiedlicher Größe: Beginne mit dem größten Bedarf und setze jedes Teilnetz direkt hinter das vorige.</p>
+          <table class="ausfuellen" style="--h:7mm;font-size:8.2pt">
+            <tr><th style="width:56mm">Bereich</th><th class="mitte" style="width:17mm">Hosts</th><th class="mitte" style="width:14mm">Präfix</th><th>Netzadresse</th><th>Broadcast</th></tr>
+            <tr><td>Behandlung und Empfang</td><td class="geg mitte">50</td><td></td><td></td><td></td></tr>
+            <tr><td>Gäste-WLAN</td><td class="geg mitte">25</td><td></td><td></td><td></td></tr>
+            <tr><td>Verwaltung</td><td class="geg mitte">10</td><td></td><td></td><td></td></tr>
+            <tr><td>Verbindung zu einem zweiten Router</td><td class="geg mitte">2</td><td></td><td></td><td></td></tr>
+          </table>
+          <p style="line-height:2.3">Frei bleiben die Adressen von <span class="luecke" style="--b:34mm"></span> bis <span class="luecke" style="--b:34mm"></span>.</p>
+          <p>Ausblick: Ohne VLANs braucht jedes Teilnetz einen eigenen Router-Anschluss und meist einen eigenen Switch. Informiere Dich, was ein VLAN ist, und nenne einen Vorteil für das Büro.</p>
+          <div class="linien" style="--n:2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pruefung">
+      <span class="punkte">5 Punkte</span>
+      <span class="label">Wie in der Prüfung</span>
+      <p class="situation">Ihr Kunde, ein Steuerbüro, nutzt das Netz 192.168.30.0/24. Er möchte fünf Abteilungen in gleich große Teilnetze trennen.</p>
+      <p>a) Ermitteln Sie Präfixlänge und Subnetzmaske, bei denen jedes Teilnetz möglichst viele Hosts hat. <span class="leise">(2 Punkte)</span></p>
+      <p>b) Geben Sie für das dritte Teilnetz Netzadresse, ersten und letzten Host sowie die Broadcastadresse an. <span class="leise">(2 Punkte)</span></p>
+      <p>c) Berechnen Sie die Zahl der nutzbaren Hosts je Teilnetz. <span class="leise">(1 Punkt)</span></p>
+      <div class="karo" style="--n:9"></div>
+    </div>
+
+    <div class="zwei" style="margin-top:auto">
+      <div class="wortschatz">
+        <span class="label dunkel">Fachwortschatz</span>
+        <table>
+          <tr><td>Teilnetz</td><td>subnet</td></tr>
+          <tr><td>Subnetzbildung</td><td>subnetting</td></tr>
+          <tr><td>geliehenes Bit</td><td>borrowed bit</td></tr>
+          <tr><td>Schrittweite</td><td>block size</td></tr>
+          <tr><td>Broadcastdomäne</td><td>broadcast domain</td></tr>
+          <tr><td>Teilnetze variabler Länge</td><td>VLSM</td></tr>
+        </table>
+      </div>
+      <div class="kann">
+        <span class="label dunkel">Das kann ich</span>
+        <table>
+          <tr><td>Gründe für Teilnetze nennen</td><td class="ref">1, 2</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Teilnetze und Hosts berechnen</td><td class="ref">3, 4</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>ein Netz in gleich große Teilnetze teilen</td><td class="ref">5, 6, P</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Teilnetz zu einer Adresse bestimmen und passende Maske wählen</td><td class="ref">7, 8</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Kür: Teilnetze nach Bedarf planen</td><td class="ref">9</td><td class="hak"><span class="box"></span></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="weiter"><span class="leise" style="border:none;padding:0;background:none">Weiter</span><i>›</i><span>Lernpaket Subnetze</span><i>›</i><span>Selbstüberprüfung</span><i>›</i><span class="ziel">Kompetenznachweis</span></div>
+  </div>
+  <footer class="fuss"></footer>
+</section>

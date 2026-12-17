@@ -73,6 +73,20 @@
         </table>
       </div>
     </div>
+
+    <div style="margin-top:5mm">
+      <h3 style="margin-bottom:1.2mm">Netzbefehle <span class="leise klein">(ab Etappe 2, Linux in Thema Q.1)</span></h3>
+      <table class="ausfuellen" style="--h:6mm;font-size:8pt">
+        <tr><th>Was willst Du wissen?</th><th>Windows</th><th>Linux</th></tr>
+        <tr><td>Adresse, Maske und MAC-Adresse der Schnittstellen</td><td class="geg">ipconfig /all</td><td class="geg">ip a</td></tr>
+        <tr><td>Antwortet das Ziel?</td><td class="geg">ping ziel</td><td class="geg">ping -c 4 ziel</td></tr>
+        <tr><td>Über welche Router läuft ein Paket?</td><td class="geg">tracert ziel</td><td class="geg">tracepath ziel</td></tr>
+        <tr><td>Nachbarn mit MAC-Adresse (ARP-Cache)</td><td class="geg">arp -a</td><td class="geg">ip neigh</td></tr>
+        <tr><td>Routingtabelle und Standardgateway</td><td class="geg">route print -4</td><td class="geg">ip route</td></tr>
+        <tr><td>Verbindungen und offene Ports</td><td class="geg">netstat -an</td><td class="geg">ss -tuna</td></tr>
+        <tr><td>Welche IP-Adresse hat ein Name (DNS)?</td><td class="geg">nslookup name</td><td class="geg">nslookup name</td></tr>
+      </table>
+    </div>
   </div>
   <footer class="fuss"></footer>
 </section>

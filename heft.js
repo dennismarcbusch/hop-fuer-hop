@@ -1,8 +1,20 @@
-/* Hop für Hop – verteilt die Lösungen auf Seiten.
+/* Hop für Hop – zieht die Schreiblinien und verteilt die Lösungen auf Seiten.
+   Jeder Block <div class="linien" style="--n:3"> bekommt n Zeilen als eigene
+   Elemente mit Unterkante; ein wiederholter Farbverlauf zeigt im PDF eine
+   zusätzliche Linie an der Oberkante.
    bauen.py legt alle Lösungsblöcke (h3 und .l) in #loesungs-vorrat. Dieses Skript
    füllt daraus Seite für Seite (L1, L2 …), bis eine Seite voll ist. Ist es fertig,
    steht window.heftFertig auf true; darauf wartet bauen.py. */
 (function () {
+  function linienZiehen() {
+    for (const block of document.querySelectorAll(".linien")) {
+      if (block.children.length) continue;
+      const n = parseInt(getComputedStyle(block).getPropertyValue("--n"), 10) || 2;
+      for (let i = 0; i < n; i++) block.appendChild(document.createElement("i"));
+    }
+  }
+  linienZiehen();
+
   function neueSeite(n, fuss) {
     const s = document.createElement("section");
     s.className = "seite " + (n % 2 ? "rechts" : "links");
