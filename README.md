@@ -116,7 +116,7 @@ Annahmen und Vereinfachungen, die beim Schreiben getroffen wurden:
 
 **Etappe 1**
 
-- **OM4:** Das Heft nennt für 10GBASE-SR über OM4 400 m (IEEE 802.3). Die Inputs und das Lernpaket „ping-medien“ im Repo fachinformatiker.schule nennen 550 m; das gilt nur für 1 Gbit/s.
+- **OM4:** Das Heft nennt für 10 Gbit/s über OM4 400 m, wie die Norm für 10GBASE-SR (IEEE 802.3). Die Inputs und das Lernpaket „ping-medien“ im Repo fachinformatiker.schule nennen 550 m; das ist eine erweiterte Angabe mancher Hersteller.
 - **Längen:** vereinfacht auf Permanent Link höchstens 90 m, Channel höchstens 100 m, Patch- und Anschlusskabel zusammen höchstens 10 m.
 - **Atelier:** im Heft ein späterer Ausbau (S. 10, 14, 18); die Inputs nennen „Haupthaus/Atelier“ von Anfang an.
 - **Erfundene Werte:** Switch-Datenblatt auf S. 8 (Preise, Leistung), Strompreis 0,30 €/kWh, Maßstab im Grundriss auf S. 19 (entferntester Platz etwa 20 m vom Rack).
