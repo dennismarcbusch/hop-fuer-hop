@@ -1,0 +1,216 @@
+<!-- ================================================================ 65 -->
+<section class="seite" data-nr="65">
+  <header class="kopf"><span class="wo"><b>Q.1</b> Linux-Grundlagen</span><span>Quer und Kür · jederzeit</span></header>
+  <div class="inhalt">
+    <div class="thema-kopf">
+      <div>
+        <div class="nr">THEMA Q.1</div>
+        <h1>Linux-Grundlagen<span class="cursor">_</span></h1>
+        <p class="kurz">Wie Du im Terminal arbeitest und prüfst, ob ein Linux-Rechner richtig im Netz hängt. Jederzeit; die Netzbefehle helfen schon ab Etappe 2.</p>
+      </div>
+      <div class="buffet">
+        <div><span class="label dunkel">Im Lernbuffet</span>
+          <ul><li>Infoseite Linux-Grundlagen</li><li>Video</li><li>Input (freiwillig)</li><li>Praxis an VM oder<br>Raspberry Pi</li><li>Selbstüberprüfung</li></ul>
+        </div>
+        <div class="qr">QR<br>zum<br>Thema</div>
+      </div>
+    </div>
+
+    <div class="blick">
+      <span class="label">Auf einen Blick</span>
+      <div style="display:grid;grid-template-columns:1fr 70mm;gap:4mm;align-items:center">
+        <ul>
+          <li>Im <b>Terminal</b> zeigt der <b>Prompt</b> Benutzer, Rechner und Verzeichnis (<code>~</code> = Home-Verzeichnis).</li>
+          <li><b>Optionen</b> beginnen meist mit <code>-</code>. Groß- und Kleinschreibung zählt. Strg + C bricht ab.</li>
+        </ul>
+        <svg viewBox="0 0 102 30" style="width:70mm;height:auto;display:block">
+          <rect x="0" y="0" width="102" height="10" rx="1.6" fill="#0B0F14"/>
+          <text x="3" y="6.6" font-size="4.4" style="white-space:pre"><tspan fill="#FFB020">azubi@pc07:~$</tspan><tspan fill="#E9EDF2"> ping -c 4 192.168.10.1</tspan></text>
+          <g transform="translate(.8 0)">
+          <g fill="none" stroke="#5B6573" stroke-width=".45">
+            <path d="M3.3 11.2V12.4H16V11.2M19.35 11.2V12.4H29.4V11.2M32.7 11.2V12.4H34.8V11.2M35.35 11.2V12.4H37.45V11.2M40.7 11.2V12.4H50.8V11.2M54.1 11.2V12.4H64.15V11.2M67.45 11.2V12.4H98.9V11.2"/>
+            <path d="M9.68 12.4V13.8M45.76 12.4V13.8M83.18 12.4V13.8M24.38 12.4V19.6M59.12 12.4V19.6M33.74 12.4V27.4M36.4 12.4V27.4"/>
+          </g>
+          <g font-size="3.4" fill="#0B0F14" text-anchor="middle">
+            <text x="9.68" y="16.6">Benutzer</text>
+            <text x="45.76" y="16.6">Befehl</text>
+            <text x="83.18" y="16.6">Argument (Ziel)</text>
+            <text x="24.38" y="22.4">Rechner</text>
+            <text x="59.12" y="22.4">Option</text>
+            <text x="33" y="29.2" text-anchor="end">Verzeichnis</text>
+            <text x="37.2" y="29.2" text-anchor="start">$ normaler Benutzer, # root</text>
+          </g>
+          </g>
+        </svg>
+      </div>
+      <div class="zwei" style="margin-top:2mm;gap:5mm;font-size:8pt;line-height:1.3;grid-template-columns:1fr 1fr">
+        <div>
+          <div class="label dunkel" style="margin-bottom:.8mm">Grundbefehle</div>
+          <div style="display:grid;grid-template-columns:22mm 1fr;column-gap:2mm;row-gap:.4mm">
+            <code>pwd</code><span>zeigt das aktuelle Verzeichnis</span>
+            <code>ls -l</code><span>listet den Inhalt ausführlich auf</span>
+            <code>cd /etc</code><span>wechselt nach /etc; <code>cd ..</code> geht höher</span>
+            <code>cat datei</code><span>zeigt eine Textdatei an</span>
+            <code>nano datei</code><span>bearbeitet eine Datei im Terminal</span>
+            <code>sudo befehl</code><span>führt ihn mit root-Rechten aus</span>
+            <code>man befehl</code><span>zeigt die Handbuchseite, Ende mit <code>q</code></span>
+          </div>
+        </div>
+        <div>
+          <div class="label dunkel" style="margin-bottom:.8mm">Netzbefehle und Dateien</div>
+          <div style="display:grid;grid-template-columns:29mm 1fr;column-gap:2mm;row-gap:.4mm">
+            <code>ip a</code><span>Adressen der Schnittstellen</span>
+            <code>ip route</code><span>Routen, Standardgateway</span>
+            <code>ping -c 4 ziel</code><span>4 Pings; ohne <code>-c</code> endlos</span>
+            <code>ip neigh</code><span>Nachbarn mit MAC-Adresse (ARP)</span>
+            <code>tracepath ziel</code><span>Weg über die Router (<code>traceroute</code>)</span>
+            <code>ss -tuln</code><span>lauschende TCP- und UDP-Ports</span>
+            <code>/etc/hosts</code><span>lokal eingetragene Namen</span>
+            <code>/etc/resolv.conf</code><span>eingetragener DNS-Server</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">1</div>
+      <div>
+        <div class="a-kopf"><h3>Den Prompt lesen</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <table class="ausfuellen" style="--h:6.4mm">
+            <tr><th style="width:52mm">Prompt</th><th>Benutzer</th><th>Rechner</th><th>Verzeichnis</th><th class="mitte" style="width:28mm">Administrator?</th></tr>
+            <tr><td class="geg">azubi@pc07:~$</td><td></td><td></td><td></td><td class="mitte"><span class="box"></span> ja  <span class="box"></span> nein</td></tr>
+            <tr><td class="geg">root@srv-plaene:/etc#</td><td></td><td></td><td></td><td class="mitte"><span class="box"></span> ja  <span class="box"></span> nein</td></tr>
+            <tr><td class="geg">admin@pi-technik:/var/log$</td><td></td><td></td><td></td><td class="mitte"><span class="box"></span> ja  <span class="box"></span> nein</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">2</div>
+      <div>
+        <div class="a-kopf"><h3>Verzeichnis wechseln, Datei ändern</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text" style="line-height:2.2">
+          Mit <span class="luecke" style="--b:10mm"></span> <code>/etc</code> wechselst Du ins Verzeichnis <code>/etc</code>, <span class="luecke" style="--b:10mm"></span> zeigt Dir, wo Du bist. Die Datei <code>hosts</code> zeigst Du mit <span class="luecke" style="--b:12mm"></span> <code>hosts</code> an. Ändern darf sie nur root: Du startest den Editor mit <span class="luecke" style="--b:12mm"></span> <code>nano hosts</code> und gibst dafür <span class="luecke" style="--b:26mm"></span> Passwort ein. In <code>nano</code> speicherst Du mit Strg + <span class="luecke" style="--b:7mm"></span> und beendest mit Strg + <span class="luecke" style="--b:7mm"></span>. Die Optionen von <code>ip</code> erklärt Dir <span class="luecke" style="--b:16mm"></span>.
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">3</div>
+      <div>
+        <div class="a-kopf"><h3>Was zeigt ip a an pc07?</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+<div class="term" style="font-size:7pt">azubi@pc07:~$ ip a show enp3s0
+2: enp3s0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 3c:52:82:4a:7e:19 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.10.112/24 brd 192.168.10.255 scope global dynamic noprefixroute enp3s0
+       valid_lft 85934sec preferred_lft 85934sec
+    inet6 fe80::8a4b:2f9e:1c07:d35a/64 scope link noprefixroute
+       valid_lft forever preferred_lft forever</div>
+          <div class="zwei-eng" style="line-height:2.2">
+            <div>Schnittstelle: <span class="luecke" style="--b:52mm"></span></div>
+            <div>MAC-Adresse: <span class="luecke" style="--b:52mm"></span></div>
+            <div>IPv4-Adresse: <span class="luecke" style="--b:52mm"></span></div>
+            <div>Subnetzmaske: <span class="luecke" style="--b:50mm"></span></div>
+          </div>
+          <p style="line-height:2.2">DHCP oder statisch? <span class="luecke" style="--b:24mm"></span> Woran erkennst Du es? <span class="luecke" style="--b:62mm"></span></p>
+        </div>
+      </div>
+    </div>
+
+    
+      </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 66 -->
+<section class="seite" data-nr="66">
+  <header class="kopf"><span class="wo"><b>Q.1</b> Linux-Grundlagen</span><span>Quer und Kür · jederzeit</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">4</div>
+      <div>
+        <div class="a-kopf"><h3>Linux und Windows</h3><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <table class="ausfuellen" style="--h:6mm">
+            <tr><th>Was willst Du wissen?</th><th style="width:38mm">Windows</th><th style="width:44mm">Linux</th></tr>
+            <tr><td>IP-Adresse und Maske der Schnittstellen</td><td class="geg">ipconfig</td><td></td></tr>
+            <tr><td>Antwortet der Router? Genau 4 Pakete</td><td class="geg">ping 192.168.10.1</td><td></td></tr>
+            <tr><td>Über welche Router läuft ein Paket?</td><td></td><td class="geg">tracepath, traceroute</td></tr>
+            <tr><td></td><td class="geg">arp -a</td><td class="geg">ip neigh</td></tr>
+            <tr><td>Welcher DNS-Server ist eingetragen?</td><td></td><td class="geg">cat /etc/resolv.conf</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="aufgabe">
+      <div class="a-nr">5</div>
+      <div>
+        <div class="a-kopf"><h3>Ein Raspberry Pi im Technikraum</h3><span class="chip buero">Am Büro</span><span class="chip praxis">Praxis</span><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Ein Raspberry Pi mit Linux soll im Technikraum die Geräte des Büros überwachen. Plane, wie Du prüfst, ob er richtig im Büronetz hängt. Prüfe dann im Übungsbüro (Pi oder VM) und hake ab.</p>
+          <table class="ausfuellen" style="--h:6mm">
+            <tr><th style="width:50mm">Was prüfst Du?</th><th style="width:46mm">Befehl</th><th>Was erwartest Du im Büro?</th><th class="mitte" style="width:8mm">✓</th></tr>
+            <tr><td>Standardgateway</td><td></td><td class="geg">default via 192.168.10.1</td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>Router antwortet</td><td></td><td></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>DNS-Server</td><td class="geg">cat /etc/resolv.conf</td><td></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>Namen auflösen, Internet</td><td></td><td></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>Fernwartung: Lauscht SSH?</td><td></td><td></td><td class="mitte"><span class="box"></span></td></tr>
+          </table>
+          <p style="display:flex;align-items:flex-end;gap:1mm;line-height:2.2">Warum genügt hier ein Einplatinenrechner statt eines alten PCs?<span class="luecke" style="flex:1"></span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">6</div>
+      <div>
+        <div class="a-kopf"><h3>Mitschnitt mit tcpdump</h3><span class="stufe s3"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Auf dem Raspberry Pi startest Du <code>sudo tcpdump -n -i eth0 icmp</code> und siehst, wie pc07 ihn anpingt.</p>
+          <p>a) Was bewirken <code>-n</code>, <code>-i eth0</code> und <code>icmp</code>?</p>
+          <div class="linien" style="--n:1"></div>
+          <p>b) Gleichzeitig pingt pc07 den Drucker an. Warum fehlt das im Mitschnitt?</p>
+          <div class="linien" style="--n:1"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pruefung">
+      <span class="punkte">4 Punkte</span>
+      <span class="label">Wie in der Prüfung</span>
+      <p class="situation">Ein Linux-Laptop im Büro öffnet keine Webseiten. Der Router antwortet auf <code>ping</code>, aber <code>ping -c 4 example.org</code> meldet „Temporary failure in name resolution“. <code>/etc/resolv.conf</code> enthält <code>nameserver 192.168.1.1</code>.</p>
+      <p>a) Erläutern Sie die Ursache des Fehlers und wie Sie ihn beheben. <span class="leise">(3 Punkte)</span></p>
+      <div class="linien" style="--n:2"></div>
+      <p style="display:flex;align-items:flex-end;gap:1mm;line-height:2.2"><span>b) Nennen Sie den Windows-Befehl, der den eingetragenen DNS-Server anzeigt. <span class="leise">(1 Punkt)</span></span><span class="luecke" style="flex:1"></span></p>
+    </div>
+
+    <div class="zwei" style="margin-top:auto">
+      <div class="wortschatz">
+        <span class="label dunkel">Fachwortschatz</span>
+        <table>
+          <tr><td>Eingabeaufforderung</td><td>prompt</td></tr>
+          <tr><td>Verzeichnis</td><td>directory</td></tr>
+          <tr><td>Netzwerkschnittstelle</td><td>network interface</td></tr>
+          <tr><td>Einplatinenrechner</td><td>single-board computer</td></tr>
+          <tr><td>Mitschnitt</td><td>packet capture</td></tr>
+        </table>
+      </div>
+      <div class="kann">
+        <span class="label dunkel">Das kann ich</span>
+        <table>
+          <tr><td>Prompt lesen, Dateien ansehen und ändern</td><td class="ref">1, 2</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Linux- und Windows-Befehle zuordnen</td><td class="ref">4, P</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>die Ausgabe von <code>ip a</code> deuten</td><td class="ref">3</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>einen Linux-Rechner im Büronetz prüfen</td><td class="ref">5, P</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Kür: mit <code>tcpdump</code> mitschneiden</td><td class="ref">6</td><td class="hak"><span class="box"></span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>

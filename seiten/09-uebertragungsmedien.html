@@ -1,0 +1,289 @@
+<!-- ================================================================ 9 -->
+<section class="seite" data-nr="9">
+  <header class="kopf"><span class="wo"><b>1.2</b> Übertragungsmedien</span><span>Etappe 1 · Planen und verkabeln</span></header>
+  <div class="inhalt">
+    <div class="thema-kopf">
+      <div>
+        <div class="nr">THEMA 1.2</div>
+        <h1>Übertragungsmedien<span class="cursor">_</span></h1>
+        <p class="kurz">Wie Kupferkabel, Glasfaser und Funk Daten übertragen, wo ihre Grenzen liegen und wie Du für eine Strecke das passende Medium wählst.</p>
+      </div>
+      <div class="buffet">
+        <div><span class="label dunkel">Im Lernbuffet</span>
+          <ul><li>Infoseite Übertragungsmedien</li><li>Lernpaket Übertragungsmedien</li><li>Input (freiwillig)</li><li>Video</li><li>Praxis im Übungsbüro</li><li>Selbstüberprüfung</li></ul>
+        </div>
+        <div class="qr">QR<br>zum<br>Thema</div>
+      </div>
+    </div>
+
+    <div class="blick">
+      <span class="label">Auf einen Blick</span>
+      <div class="drei" style="gap:3mm;font-size:8.2pt;line-height:1.36">
+        <div>
+          <h4>Kupfer: Twisted Pair</h4>
+          <ul style="margin-top:.8mm">
+            <li>vier verdrillte Adernpaare, Stecker RJ45</li>
+            <li>fest verlegt höchstens <b>90 m</b>, mit Patchkabeln <b>100 m</b></li>
+            <li>Schirmung, z. B. U/UTP, F/UTP, S/FTP: vor dem Schrägstrich das ganze Kabel, danach jedes Paar (U ohne, F Folie, S Geflecht)</li>
+            <li>günstig, liefert auch Strom (PoE)</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Glasfaser: LWL</h4>
+          <ul style="margin-top:.8mm">
+            <li>überträgt Licht, störsicher, leitet keinen Strom</li>
+            <li><b>Multimode</b> OM3, OM4 (Kern 50 µm) im Gebäude: 10 Gbit/s (10GBASE-SR) bis 300 m (OM3) und 400 m (OM4)</li>
+            <li><b>Singlemode</b> OS2 (Kern 9 µm): 10 Gbit/s (10GBASE-LR) bis 10 km</li>
+            <li>Stecker LC, SC, MPO; meist zwei Fasern je Verbindung</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Funk: WLAN</h4>
+          <ul style="margin-top:.8mm">
+            <li>Medium ist die Luft; alle Geräte an einem Access Point teilen sich die Datenrate</li>
+            <li>im Gebäude etwa 10 bis 30 m, Wände dämpfen stark</li>
+            <li>für Geräte, die sich bewegen; Server und feste Arbeitsplätze gehören ans Kabel</li>
+            <li>mehr in Thema 2.5</li>
+          </ul>
+        </div>
+      </div>
+      <table class="ausfuellen" style="--h:auto;font-size:7.8pt;background:#FFFFFF;margin-top:2mm">
+        <tr><th style="width:27mm">Kategorie</th><th class="mitte">Cat.5e</th><th class="mitte">Cat.6</th><th class="mitte">Cat.6A</th><th class="mitte">Cat.7</th><th class="mitte">Cat.8</th></tr>
+        <tr><td class="geg" style="padding:.6mm 1.6mm">bis Frequenz</td><td class="mitte" style="padding:.6mm 1mm">100 MHz</td><td class="mitte" style="padding:.6mm 1mm">250 MHz</td><td class="mitte" style="padding:.6mm 1mm">500 MHz</td><td class="mitte" style="padding:.6mm 1mm">600 MHz</td><td class="mitte" style="padding:.6mm 1mm">2000 MHz</td></tr>
+        <tr><td class="geg" style="padding:.6mm 1.6mm">Ethernet bis 100 m</td><td class="mitte" style="padding:.6mm 1mm">1 Gbit/s</td><td class="mitte" style="padding:.6mm 1mm">1 Gbit/s<br>(10 Gbit/s bis 55 m)</td><td class="mitte" style="padding:.6mm 1mm">10 Gbit/s</td><td class="mitte" style="padding:.6mm 1mm">10 Gbit/s,<br>immer S/FTP</td><td class="mitte" style="padding:.6mm 1mm">25 oder 40 Gbit/s,<br>nur bis 30 m</td></tr>
+      </table>
+      <p class="klein" style="margin-top:1.4mm"><b>So wählst Du:</b> Länge, Datenrate, Störquellen und Erdung der Strecke prüfen, dann das günstigste Medium nehmen, das alles erfüllt. Zwischen Gebäuden liegt Glasfaser.</p>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">1</div>
+      <div>
+        <div class="a-kopf"><h3>Kupfer, Glas oder Funk?</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Kreuze an, für welches Medium die Aussage gilt. Manchmal passen mehrere.</p>
+          <table class="ausfuellen" style="--h:5.8mm">
+            <tr><th>Aussage</th><th class="mitte" style="width:20mm">Kupfer</th><th class="mitte" style="width:20mm">Multimode</th><th class="mitte" style="width:20mm">Singlemode</th><th class="mitte" style="width:20mm">WLAN</th></tr>
+            <tr><td>a) überträgt Licht</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>b) fest verlegt höchstens 90 m</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>c) alle Geräte teilen sich die Datenrate</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>d) 10 Gbit/s über 10 km</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>e) unempfindlich gegen elektromagnetische Störungen</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>f) versorgt einen Access Point mit Strom (PoE)</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>g) Kern mit 50 µm, im Gebäude üblich</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>h) passt für Tablets, die durch den Raum getragen werden</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">2</div>
+      <div>
+        <div class="a-kopf"><h3>Multimode, Singlemode und die Stecker</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <div class="zwei" style="grid-template-columns:1.25fr 1fr;align-items:start">
+            <table class="ausfuellen" style="--h:6.6mm">
+              <tr><th></th><th>Multimode OM4</th><th>Singlemode OS2</th></tr>
+              <tr><td class="klein">Kern</td><td></td><td></td></tr>
+              <tr><td class="klein">10 Gbit/s bis</td><td></td><td></td></tr>
+              <tr><td class="klein">typischer Einsatz</td><td></td><td></td></tr>
+              <tr><td class="klein">Sender, Empfänger</td><td class="klein leise">günstiger / teurer</td><td class="klein leise">günstiger / teurer</td></tr>
+            </table>
+            <table class="ausfuellen" style="--h:6.6mm">
+              <tr><th>Stecker: LC, SC, ST oder MPO?</th><th style="width:14mm"></th></tr>
+              <tr><td class="klein">klein, meist im Paar, an fast jedem SFP-Modul</td><td></td></tr>
+              <tr><td class="klein">quadratisch, zum Einrasten, größer als LC</td><td></td></tr>
+              <tr><td class="klein">rund, mit Bajonett, in älteren Anlagen</td><td></td></tr>
+              <tr><td class="klein">12 oder mehr Fasern in einem Stecker</td><td></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 10 -->
+<section class="seite" data-nr="10">
+  <header class="kopf"><span class="wo"><b>1.2</b> Übertragungsmedien</span><span>Etappe 1 · Planen und verkabeln</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">3</div>
+      <div>
+        <div class="a-kopf"><h3>Schirmung erkennen</h3><span class="chip praxis">Praxis</span><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>a) Die Bilder zeigen vier Kabel im Querschnitt. Schreibe die Bezeichnung darunter.</p>
+          <svg viewBox="0 0 180 42" style="width:150mm;height:auto;display:block;margin:0 auto">
+            <defs>
+              <g id="e1m-paar"><circle cx="-2.3" cy="0" r="2.2" fill="#FFFFFF" stroke="#0B0F14" stroke-width=".6"/><circle cx="2.3" cy="0" r="2.2" fill="#FFFFFF" stroke="#0B0F14" stroke-width=".6"/><circle cx="-2.3" cy="0" r=".8" fill="#E08A00"/><circle cx="2.3" cy="0" r=".8" fill="#E08A00"/></g>
+              <g id="e1m-paare"><use href="#e1m-paar" x="-6" y="-6"/><use href="#e1m-paar" x="6" y="-6"/><use href="#e1m-paar" x="-6" y="6"/><use href="#e1m-paar" x="6" y="6"/></g>
+              <g id="e1m-folien" fill="none" stroke="#0B0F14" stroke-width=".55"><circle cx="-6" cy="-6" r="5.2"/><circle cx="6" cy="-6" r="5.2"/><circle cx="-6" cy="6" r="5.2"/><circle cx="6" cy="6" r="5.2"/></g>
+            </defs>
+            <!-- Kabel 1: S/FTP -->
+            <g transform="translate(22 20)">
+              <circle r="19" fill="#F4F6F8" stroke="#0B0F14" stroke-width="1.2"/>
+              <circle r="16.6" fill="none" stroke="#0B0F14" stroke-width="1.3" stroke-dasharray=".5 .8"/>
+              <use href="#e1m-paare"/><use href="#e1m-folien"/>
+            </g>
+            <!-- Kabel 2: U/UTP -->
+            <g transform="translate(67 20)">
+              <circle r="19" fill="#F4F6F8" stroke="#0B0F14" stroke-width="1.2"/>
+              <use href="#e1m-paare"/>
+            </g>
+            <!-- Kabel 3: F/UTP -->
+            <g transform="translate(112 20)">
+              <circle r="19" fill="#F4F6F8" stroke="#0B0F14" stroke-width="1.2"/>
+              <circle r="16.6" fill="none" stroke="#0B0F14" stroke-width=".55"/>
+              <use href="#e1m-paare"/>
+            </g>
+            <!-- Kabel 4: U/FTP -->
+            <g transform="translate(157 20)">
+              <circle r="19" fill="#F4F6F8" stroke="#0B0F14" stroke-width="1.2"/>
+              <use href="#e1m-paare"/><use href="#e1m-folien"/>
+            </g>
+          </svg>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;text-align:center;line-height:2">
+            <div>1 <span class="luecke" style="--b:24mm"></span></div><div>2 <span class="luecke" style="--b:24mm"></span></div><div>3 <span class="luecke" style="--b:24mm"></span></div><div>4 <span class="luecke" style="--b:24mm"></span></div>
+          </div>
+          <p class="klein leise">Dünne Linie: Folie. Gepunkteter Ring: Geflecht. Jeder Kreis mit Punkt ist eine Ader.</p>
+          <p>b) Auf einem Verlegekabel steht <span class="mono">CAT.7 S/FTP 4x2xAWG23/1</span>. Was bedeuten <span class="mono">CAT.7</span>, <span class="mono">S/FTP</span> und <span class="mono">4x2</span>?</p>
+          <div class="linien" style="--n:2"></div>
+          <p>c) Suche im Übungsbüro ein Patchkabel und schreibe ab, was auf dem Mantel steht. Welche Kategorie und welche Schirmung hat es?</p>
+          <div class="linien" style="--n:1"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">4</div>
+      <div>
+        <div class="a-kopf"><h3>Welche Kategorie reicht?</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <table class="ausfuellen" style="--h:6.6mm">
+            <tr><th>Strecke</th><th style="width:54mm">Kategorie mindestens</th></tr>
+            <tr><td>a) Arbeitsplatz, 1 Gbit/s, 70 m</td><td></td></tr>
+            <tr><td>b) Server, 10 Gbit/s, 80 m</td><td></td></tr>
+            <tr><td>c) zwei Switches im Rechenzentrum, 40 Gbit/s, 15 m</td><td></td></tr>
+            <tr><td>d) vorhandenes Cat.6-Kabel, 40 m, künftig 10 Gbit/s: Reicht es?</td><td></td></tr>
+          </table>
+          <p>e) Im Neubau reicht heute 1 Gbit/s. Warum verlegt man trotzdem kein Cat.5e mehr?</p>
+          <div class="linien" style="--n:2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">5</div>
+      <div>
+        <div class="a-kopf"><h3>Ein Medium für jede Strecke</h3><span class="chip buero">Am Büro</span><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Die LIFestyle Architekten wollen später auch ein Atelier auf der anderen Hofseite nutzen, ein eigenes Gebäude mit zwei Etagen. Wähle für jede Strecke ein Medium und begründe kurz.</p>
+          <table class="ausfuellen" style="--h:9mm">
+            <tr><th style="width:70mm">Strecke</th><th style="width:30mm">Medium</th><th>Begründung</th></tr>
+            <tr><td class="klein">a) Switch zum Server im Schrank, 2 m, 10 Gbit/s</td><td></td><td></td></tr>
+            <tr><td class="klein">b) Patchfeld zum Arbeitsplatz hinten links, 32 m, 1 Gbit/s</td><td></td><td></td></tr>
+            <tr><td class="klein">c) Laptops und Tablets der Kunden im Besprechungsraum</td><td></td><td></td></tr>
+            <tr><td class="klein">d) Patchfeld zum Drucker am Empfang, 9 m, das Kabel läuft direkt am Stromverteiler vorbei</td><td></td><td></td></tr>
+            <tr><td class="klein">e) Technikraum zum Atelier, 160 m durch ein Leerrohr im Hof, 10 Gbit/s</td><td></td><td></td></tr>
+            <tr><td class="klein">f) im Atelier vom Erdgeschoss ins Obergeschoss, 25 m, 10 Gbit/s</td><td></td><td></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 11 -->
+<section class="seite" data-nr="11">
+  <header class="kopf"><span class="wo"><b>1.2</b> Übertragungsmedien</span><span>Etappe 1 · Planen und verkabeln</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">6</div>
+      <div>
+        <div class="a-kopf"><h3>Wie lange dauert das Speichern?</h3><span class="chip">Rechner</span><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Eine Architektin speichert ein Projekt mit 12 GB auf dem Server. a) Berechne die Zeit bei 1 Gbit/s und bei 10 Gbit/s. Rechne mit 1 GB = 1000 MB und ohne Verluste.</p>
+          <div class="karo" style="--n:2"></div>
+          <p>b) Ihr Platz hat 10 Gbit/s, der Server nur 1 Gbit/s. Was ändert das? Welche Strecke sollte schneller sein?</p>
+          <div class="linien" style="--n:2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">7</div>
+      <div>
+        <div class="a-kopf"><h3>Glasfaser bis an jeden Platz?</h3><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Ein Kollege will auch die 15 Arbeitsplätze mit Glasfaser anschließen: „Das ist schneller und zukunftssicher.“ Beurteile das mit zwei Argumenten dagegen und einem dafür, auch mit Blick auf Kosten und Energie.</p>
+          <div class="linien" style="--n:3"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">8</div>
+      <div>
+        <div class="a-kopf"><h3>Warum Singlemode weiter reicht</h3><span class="stufe s3"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <div class="zwei" style="grid-template-columns:62mm 1fr;align-items:start">
+            <svg viewBox="0 0 100 46" style="width:62mm;height:auto;display:block">
+              <text x="0" y="4" font-size="3.6" font-weight="700">Multimode</text>
+              <rect x="0" y="7" width="100" height="14" fill="#F4F6F8" stroke="#0B0F14" stroke-width=".7"/>
+              <path d="M0 10 H100 M0 18 H100" stroke="#CBD3DD" stroke-width=".5"/>
+              <path d="M2 14 H98" stroke="#0B0F14" stroke-width=".8" fill="none"/>
+              <path d="M2 14 L14 10.4 L30 17.6 L46 10.4 L62 17.6 L78 10.4 L94 17.6 L98 16.5" stroke="#E08A00" stroke-width=".8" fill="none"/>
+              <path d="M2 14 L8 10.4 L16 17.6 L24 10.4 L32 17.6 L40 10.4 L48 17.6 L56 10.4 L64 17.6 L72 10.4 L80 17.6 L88 10.4 L96 17.6 L98 15" stroke="#5B6573" stroke-width=".6" stroke-dasharray="1.2 .8" fill="none"/>
+              <text x="0" y="29" font-size="3.6" font-weight="700">Singlemode</text>
+              <rect x="0" y="32" width="100" height="10" fill="#F4F6F8" stroke="#0B0F14" stroke-width=".7"/>
+              <path d="M0 36 H100 M0 38 H100" stroke="#CBD3DD" stroke-width=".5"/>
+              <path d="M2 37 H98" stroke="#0B0F14" stroke-width=".8" fill="none"/>
+            </svg>
+            <div>
+              <p>Erkläre mit der Skizze, warum ein Lichtimpuls in der Multimodefaser auf langer Strecke „verschmiert“ und Singlemode deshalb weiter reicht.</p>
+              <div class="linien" style="--n:3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pruefung">
+      <span class="punkte">5 Punkte</span>
+      <span class="label">Wie in der Prüfung</span>
+      <p class="situation">Ihr Kunde betreibt eine Schreinerei. Das U/UTP-Kabel vom Büro zur Werkstatt (75 m) läuft neben den Starkstromleitungen der Maschinen; die Verbindung bricht immer wieder ab.</p>
+      <p>a) Erläutern Sie, warum das U/UTP-Kabel hier ungeeignet ist. <span class="leise">(2 Punkte)</span></p>
+      <div class="linien" style="--n:2"></div>
+      <p>b) Nennen Sie zwei geeignete Lösungen und vergleichen Sie diese hinsichtlich der Kosten. <span class="leise">(3 Punkte)</span></p>
+      <div class="linien" style="--n:2"></div>
+    </div>
+
+    <div class="zwei" style="margin-top:auto">
+      <div class="wortschatz">
+        <span class="label dunkel">Fachwortschatz</span>
+        <table>
+          <tr><td>Übertragungsmedium</td><td>transmission medium</td></tr>
+          <tr><td>verdrilltes Adernpaar</td><td>twisted pair</td></tr>
+          <tr><td>Schirmung</td><td>shielding</td></tr>
+          <tr><td>Lichtwellenleiter</td><td>optical fibre</td></tr>
+          <tr><td>Dämpfung</td><td>attenuation</td></tr>
+          <tr><td>Steckverbinder</td><td>connector</td></tr>
+        </table>
+      </div>
+      <div class="kann">
+        <span class="label dunkel">Das kann ich</span>
+        <table>
+          <tr><td>Kupfer, Glasfaser und Funk beschreiben</td><td class="ref">1, 2</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Kategorien und Schirmungen unterscheiden</td><td class="ref">3, 4</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>ein Medium wählen und begründen</td><td class="ref">5, P</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Nutzen und Kosten eines Mediums beurteilen</td><td class="ref">6, 7</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Kür: erklären, warum Singlemode weiter reicht</td><td class="ref">8</td><td class="hak"><span class="box"></span></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="weiter"><span class="leise" style="border:none;padding:0;background:none">Weiter</span><i>›</i><span>Lernpaket Übertragungsmedien</span><i>›</i><span>Selbstüberprüfung</span><i>›</i><span class="ziel">Kompetenznachweis</span></div>
+  </div>
+  <footer class="fuss"></footer>
+</section>

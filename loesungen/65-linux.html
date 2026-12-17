@@ -1,0 +1,24 @@
+<h3>Q.1 Linux-Grundlagen (S. 65–66)</h3>
+<div class="l"><b class="n">1</b>
+  <table>
+    <tr><th>Benutzer</th><th>Rechner</th><th>Verzeichnis</th><th>Admin.?</th></tr>
+    <tr><td>azubi</td><td>pc07</td><td>/home/azubi (~)</td><td>nein ($)</td></tr>
+    <tr><td>root</td><td>srv-plaene</td><td>/etc</td><td>ja (#)</td></tr>
+    <tr><td>admin</td><td>pi-technik</td><td>/var/log</td><td>nein ($)</td></tr>
+  </table>
+  Der Name „admin“ allein gibt keine Administratorrechte; die holt sich der Benutzer bei Bedarf mit <code>sudo</code>.</div>
+<div class="l"><b class="n">2</b> <code>cd</code> · <code>pwd</code> · <code>cat</code> · <code>sudo</code> · Dein eigenes (das von azubi, nicht das von root) · O · X · <code>man ip</code> (Ende mit q). Hinweis: <code>sudo</code> darf nur nutzen, wer dafür freigeschaltet ist, unter Debian und Ubuntu z. B. Mitglieder der Gruppe sudo.</div>
+<div class="l"><b class="n">3</b> Schnittstelle <code>enp3s0</code> (Zustand UP) · MAC-Adresse <code>3c:52:82:4a:7e:19</code> · IPv4-Adresse <code>192.168.10.112/24</code> · Maske <code>255.255.255.0</code> · DHCP. Hinweise: <code>dynamic</code> in der inet-Zeile und die begrenzte Gültigkeit <code>valid_lft 85934sec</code> (rund 23 h 52 min Restlaufzeit); eine statische Adresse hätte <code>forever</code>. Die Zeile <code>inet6 fe80::…</code> ist eine IPv6-Link-local-Adresse (Thema Q.2).</div>
+<div class="l"><b class="n">4</b>
+  <table>
+    <tr><th>Was?</th><th>Windows</th><th>Linux</th></tr>
+    <tr><td>Adresse, Maske</td><td>ipconfig</td><td><b>ip a</b></td></tr>
+    <tr><td>4 Pakete</td><td>ping 192.168.10.1</td><td><b>ping -c 4 192.168.10.1</b></td></tr>
+    <tr><td>Weg</td><td><b>tracert</b></td><td>tracepath, traceroute</td></tr>
+    <tr><td><b>MAC-Adressen der Nachbarn (ARP-Cache)</b></td><td>arp -a</td><td>ip neigh</td></tr>
+    <tr><td>DNS-Server</td><td><b>ipconfig /all</b></td><td>cat /etc/resolv.conf</td></tr>
+  </table>
+  Windows-Ping hört nach 4 Paketen auf, Linux-Ping läuft ohne <code>-c</code> weiter, bis Du Strg + C drückst.</div>
+<div class="l"><b class="n">5</b> Beispiel: Standardgateway mit <code>ip route</code> · Router mit <code>ping -c 4 192.168.10.1</code>, erwartet „4 received, 0% packet loss“ · DNS-Server <code>nameserver 192.168.10.1</code> (der Router leitet DNS weiter; steht dort 127.0.0.53, mit <code>resolvectl status</code> nachsehen) · Namen und Internet mit <code>ping -c 4 example.org</code>: Der Name wird in eine Adresse aufgelöst, Antworten kommen · SSH mit <code>ss -tuln</code>: Zeile <code>tcp LISTEN … 0.0.0.0:22</code>. Gründe für den Einplatinenrechner: braucht nur wenige Watt (Beispiel: 3 W · 8 760 h ≈ 26 kWh im Jahr, ein alter PC mit 30 W das Zehnfache), ist klein, leise und günstig; für die Überwachung genügt die Leistung. Richtig ist jeder Prüfplan, der Gateway, Erreichbarkeit, DNS und den SSH-Dienst mit passenden Befehlen nachweist.</div>
+<div class="l"><b class="n">6</b> a) <code>-n</code>: Adressen nicht in Namen umwandeln · <code>-i eth0</code>: nur an der Schnittstelle eth0 mitschneiden · <code>icmp</code>: Filter, nur ICMP-Pakete (Ping). Ohne <code>sudo</code> darf tcpdump die Schnittstelle nicht mitlesen. b) Der Switch schickt die Frames zwischen pc07 und Drucker nur an deren Ports, nicht an den Port des Raspberry Pi. Mitschneiden ließe sich das nur an pc07 selbst oder über einen Spiegelport am Switch.</div>
+<div class="l"><b class="n">P</b> a) Das Netz funktioniert, der Router antwortet. Nur die Namensauflösung scheitert: Als DNS-Server ist 192.168.1.1 eingetragen, eine Adresse außerhalb des Büronetzes, vermutlich von Hand aus einem anderen Netz übernommen. Von dort kommt keine Antwort (2 P). Behebung: DNS-Server 192.168.10.1 eintragen oder die Verbindung auf DHCP stellen, dann erneut testen (1 P). b) <code>ipconfig /all</code> (1 P); auch <code>nslookup</code> zeigt den genutzten Server.</div>

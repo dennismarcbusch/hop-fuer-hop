@@ -1,0 +1,300 @@
+<!-- ================================================================ 12 -->
+<section class="seite" data-nr="12">
+  <header class="kopf"><span class="wo"><b>1.3</b> Strukturierte Verkabelung</span><span>Etappe 1 · Planen und verkabeln</span></header>
+  <div class="inhalt">
+    <div class="thema-kopf">
+      <div>
+        <div class="nr">THEMA 1.3</div>
+        <h1>Strukturierte Verkabelung<span class="cursor">_</span></h1>
+        <p class="kurz">Wie ein Gebäude nach einem festen Schema verkabelt wird, welche Längen gelten und wie Du Strecken prüfst und dokumentierst.</p>
+      </div>
+      <div class="buffet">
+        <div><span class="label dunkel">Im Lernbuffet</span>
+          <ul><li>Infoseite Strukturierte Verkabelung</li><li>Lernpaket Strukturierte Verkabelung</li><li>Input (freiwillig)</li><li>Video</li><li>Praxis im Übungsbüro</li><li>Selbstüberprüfung</li></ul>
+        </div>
+        <div class="qr">QR<br>zum<br>Thema</div>
+      </div>
+    </div>
+
+    <div class="blick">
+      <span class="label">Auf einen Blick</span>
+      <svg viewBox="0 0 170 58" style="width:140mm;height:auto;display:block;margin:0 auto">
+        <!-- Gebäude -->
+        <rect x="0.5" y="16.5" width="51" height="40" rx="2" fill="none" stroke="#CBD3DD" stroke-width=".6" stroke-dasharray="1.6 1"/>
+        <rect x="62.5" y="16.5" width="38" height="40" rx="2" fill="none" stroke="#CBD3DD" stroke-width=".6" stroke-dasharray="1.6 1"/>
+        <!-- Verbindungen -->
+        <g fill="none" stroke="#0B0F14">
+          <path d="M53 10 L25 20 M53 10 L81 20" stroke-width="1.4"/>
+          <path d="M25 28 L12 38 M25 28 L38 38 M81 28 V38" stroke-width="1"/>
+          <path d="M12 46 L6 52 M12 46 V52 M12 46 L18 52 M38 46 L32 52 M38 46 V52 M38 46 L44 52 M81 46 L75 52 M81 46 V52 M81 46 L87 52" stroke-width=".6"/>
+        </g>
+        <!-- Verteiler -->
+        <g stroke="#0B0F14" stroke-width=".8">
+          <rect x="38" y="2" width="30" height="8" rx="1.2" fill="#FFB020"/>
+          <rect x="10" y="20" width="30" height="8" rx="1.2" fill="#FFFFFF"/>
+          <rect x="66" y="20" width="30" height="8" rx="1.2" fill="#FFFFFF"/>
+          <rect x="2" y="38" width="20" height="8" rx="1.2" fill="#F4F6F8"/>
+          <rect x="28" y="38" width="20" height="8" rx="1.2" fill="#F4F6F8"/>
+          <rect x="71" y="38" width="20" height="8" rx="1.2" fill="#F4F6F8"/>
+        </g>
+        <g fill="#FFFFFF" stroke="#0B0F14" stroke-width=".5">
+          <rect x="4.7" y="52" width="2.6" height="2.6"/><rect x="10.7" y="52" width="2.6" height="2.6"/><rect x="16.7" y="52" width="2.6" height="2.6"/>
+          <rect x="30.7" y="52" width="2.6" height="2.6"/><rect x="36.7" y="52" width="2.6" height="2.6"/><rect x="42.7" y="52" width="2.6" height="2.6"/>
+          <rect x="73.7" y="52" width="2.6" height="2.6"/><rect x="79.7" y="52" width="2.6" height="2.6"/><rect x="85.7" y="52" width="2.6" height="2.6"/>
+        </g>
+        <g font-size="3.1" text-anchor="middle" font-weight="700">
+          <text x="53" y="7.2">SV</text>
+          <text x="25" y="25.2">GV Haus A</text><text x="81" y="25.2">GV Haus B</text>
+          <text x="12" y="43.2">EV EG</text><text x="38" y="43.2">EV OG</text><text x="81" y="43.2">EV EG</text>
+        </g>
+        <text x="97" y="55" font-size="2.7" fill="#5B6573" text-anchor="end">□ Dose</text>
+        <!-- Legende -->
+        <g font-size="3">
+          <text x="112" y="11" font-weight="800" fill="#A85F00">PRIMÄR · Gelände</text>
+          <text x="112" y="15">SV – GV · LWL OS2</text>
+          <text x="112" y="19" fill="#5B6573">bis 1500 m</text>
+          <text x="112" y="29" font-weight="800" fill="#A85F00">SEKUNDÄR · Gebäude</text>
+          <text x="112" y="33">GV – EV · LWL OM4</text>
+          <text x="112" y="37" fill="#5B6573">bis 500 m</text>
+          <text x="112" y="47" font-weight="800" fill="#A85F00">TERTIÄR · Etage</text>
+          <text x="112" y="51">EV – Dose · Kupfer</text>
+          <text x="112" y="55" fill="#5B6573">90 m fest + 10 m Patchkabel</text>
+        </g>
+        <g stroke="#CBD3DD" stroke-width=".5" stroke-dasharray="1 1"><path d="M68 15 H108 M50 33 H62 M96 33 H108 M100 49 H108"/></g>
+      </svg>
+      <ul style="margin-top:1.4mm">
+        <li><b>Anwendungsneutral</b> als <b>hierarchischer Stern</b>: Dieselben Kabel dienen Daten, Telefonie oder Video. Im kleinen Büro steht alles in einem Schrank.</li>
+        <li>Fest verlegte Kabel enden am <b>Patchfeld</b> und an der <b>Anschlussdose</b>; umgesteckt wird nur mit Patchkabeln.</li>
+        <li>Jede Strecke wird nach dem Auflegen <b>gemessen</b> und an Dose und Patchfeld <b>gleich beschriftet</b>. Plan, Belegungsliste und Messprotokoll gehören zur Dokumentation.</li>
+      </ul>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">1</div>
+      <div>
+        <div class="a-kopf"><h3>Welcher Bereich?</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <table class="ausfuellen" style="--h:6mm">
+            <tr><th>Strecke</th><th class="mitte" style="width:19mm">Primär</th><th class="mitte" style="width:19mm">Sekundär</th><th class="mitte" style="width:19mm">Tertiär</th></tr>
+            <tr><td>a) Glasfaser vom Hauptgebäude einer Schule zur Sporthalle</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>b) Kupferkabel vom Etagenverteiler im 2. OG zur Dose in Raum 2.14</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>c) Glasfaser vom Gebäudeverteiler im Keller ins 1. OG</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>d) Kabel vom Technikraum des Büros zur Dose an Arbeitsplatz 7</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>e) Glasfaser vom Standortverteiler zum Gebäudeverteiler im Nachbarhaus</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">2</div>
+      <div>
+        <div class="a-kopf"><h3>Vom Switch bis zum PC</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Benenne die Teile A bis E und ergänze die Längen.</p>
+          <svg viewBox="0 0 170 34" style="width:150mm;height:auto;display:block;margin:0 auto">
+            <use href="#sw" x="2" y="5" width="22" height="9.8"/>
+            <path d="M24 10 C29 10, 29 16, 36 10" fill="none" stroke="#5B6573" stroke-width=".9"/>
+            <rect x="36" y="5.5" width="20" height="9" rx="1" fill="#FFFFFF" stroke="#0B0F14" stroke-width=".8"/>
+            <g fill="#FFFFFF" stroke="#0B0F14" stroke-width=".35"><rect x="38" y="9" width="1.6" height="1.8"/><rect x="40.6" y="9" width="1.6" height="1.8"/><rect x="43.2" y="9" width="1.6" height="1.8"/><rect x="45.8" y="9" width="1.6" height="1.8"/><rect x="48.4" y="9" width="1.6" height="1.8"/><rect x="51" y="9" width="1.6" height="1.8"/></g>
+            <path d="M56 10 H118" fill="none" stroke="#0B0F14" stroke-width="1.3"/>
+            <rect x="118" y="5" width="10" height="10" rx="1" fill="#FFFFFF" stroke="#0B0F14" stroke-width=".8"/><rect x="121.5" y="8.5" width="3" height="3" fill="none" stroke="#0B0F14" stroke-width=".5"/>
+            <path d="M128 10 C134 10, 136 4, 144 8" fill="none" stroke="#5B6573" stroke-width=".9"/>
+            <use href="#pc" x="144" y="3" width="18" height="13.5"/>
+            <g font-size="3.4" font-weight="800" text-anchor="middle">
+              <circle cx="29" cy="19" r="2.5" fill="#FFFFFF" stroke="#0B0F14" stroke-width=".5"/><text x="29" y="20.2">A</text>
+              <circle cx="46" cy="19" r="2.5" fill="#FFFFFF" stroke="#0B0F14" stroke-width=".5"/><text x="46" y="20.2">B</text>
+              <circle cx="87" cy="14.5" r="2.5" fill="#FFFFFF" stroke="#0B0F14" stroke-width=".5"/><text x="87" y="15.7">C</text>
+              <circle cx="123" cy="19" r="2.5" fill="#FFFFFF" stroke="#0B0F14" stroke-width=".5"/><text x="123" y="20.2">D</text>
+              <circle cx="136" cy="14" r="2.5" fill="#FFFFFF" stroke="#0B0F14" stroke-width=".5"/><text x="136" y="15.2">E</text>
+            </g>
+            <g stroke="#0B0F14" stroke-width=".6" fill="none"><path d="M46 23 V25 H123 V23"/><path d="M2 28 V30 H162 V28"/></g>
+            <g font-size="3" text-anchor="middle">
+              <text x="84.5" y="23.6" font-weight="700">Permanent Link</text>
+              <text x="84.5" y="33.6" font-weight="700">Channel</text>
+            </g>
+          </svg>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:2mm;line-height:2.1">
+            <div>A <span class="luecke" style="--b:25mm"></span></div><div>B <span class="luecke" style="--b:25mm"></span></div><div>C <span class="luecke" style="--b:25mm"></span></div><div>D <span class="luecke" style="--b:25mm"></span></div><div>E <span class="luecke" style="--b:25mm"></span></div>
+          </div>
+          <p style="line-height:2.1">Permanent Link höchstens <span class="luecke" style="--b:11mm"></span> m · Channel höchstens <span class="luecke" style="--b:11mm"></span> m · A + E höchstens <span class="luecke" style="--b:11mm"></span> m</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 13 -->
+<section class="seite" data-nr="13">
+  <header class="kopf"><span class="wo"><b>1.3</b> Strukturierte Verkabelung</span><span>Etappe 1 · Planen und verkabeln</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">3</div>
+      <div>
+        <div class="a-kopf"><h3>Nach Schema verkabelt</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text" style="line-height:2.25">
+          Die Verkabelung ist <span class="luecke" style="--b:32mm"></span>: Dieselben Kabel dienen Daten, Telefonie oder Video. Sie ist als <span class="luecke" style="--b:38mm"></span> aufgebaut. Zwischen Gebäuden liegt <span class="luecke" style="--b:26mm"></span>, weil sie keinen Strom leitet. Verteiler stehen in <span class="luecke" style="--b:28mm"></span> Schränken. Liegt eine Dose mehr als 90 m vom Etagenverteiler entfernt, <span class="luecke" style="--b:70mm"></span>.
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">4</div>
+      <div>
+        <div class="a-kopf"><h3>Reicht die Länge?</h3><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>a) Prüfe jede Strecke. Kreuze an, wenn der Grenzwert eingehalten ist.</p>
+          <table class="ausfuellen" style="--h:6mm">
+            <tr><th class="mitte" style="width:8mm"></th><th class="mitte">Patchkabel im Schrank</th><th class="mitte">fest verlegt</th><th class="mitte">Anschlusskabel am Platz</th><th class="mitte" style="width:22mm">Permanent Link</th><th class="mitte" style="width:22mm">Patch- und Anschlusskabel</th><th class="mitte" style="width:18mm">Channel</th></tr>
+            <tr><td class="geg mitte">1</td><td class="geg mitte">2 m</td><td class="geg mitte">85 m</td><td class="geg mitte">3 m</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td class="geg mitte">2</td><td class="geg mitte">3 m</td><td class="geg mitte">92 m</td><td class="geg mitte">2 m</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td class="geg mitte">3</td><td class="geg mitte">5 m</td><td class="geg mitte">88 m</td><td class="geg mitte">8 m</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td class="geg mitte">4</td><td class="geg mitte">1 m</td><td class="geg mitte">89 m</td><td class="geg mitte">9 m</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+          </table>
+          <p>b) Kabelweg: 35 m Flur, 55 m im Raum, 2 m Reserve. Reicht eine Kupferstrecke? Was schlägst Du vor?</p>
+          <div class="linien" style="--n:2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">5</div>
+      <div>
+        <div class="a-kopf"><h3>Der Kabeltester meldet …</h3><span class="chip praxis">Praxis</span><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Der Tester zeigt, welcher Pin am Patchfeld (oben) mit welchem in der Dose (unten) verbunden ist. Deute die Ergebnisse und miss danach im Übungsbüro selbst.</p>
+          <svg viewBox="0 0 170 30" style="width:150mm;height:auto;display:block;margin:0 auto">
+            <defs>
+              <g id="e1v-pins" fill="#FFFFFF" stroke="#0B0F14" stroke-width=".5">
+                <circle cx="5" cy="6" r="1.5"/><circle cx="10.5" cy="6" r="1.5"/><circle cx="16" cy="6" r="1.5"/><circle cx="21.5" cy="6" r="1.5"/><circle cx="27" cy="6" r="1.5"/><circle cx="32.5" cy="6" r="1.5"/><circle cx="38" cy="6" r="1.5"/><circle cx="43.5" cy="6" r="1.5"/>
+                <circle cx="5" cy="22" r="1.5"/><circle cx="10.5" cy="22" r="1.5"/><circle cx="16" cy="22" r="1.5"/><circle cx="21.5" cy="22" r="1.5"/><circle cx="27" cy="22" r="1.5"/><circle cx="32.5" cy="22" r="1.5"/><circle cx="38" cy="22" r="1.5"/><circle cx="43.5" cy="22" r="1.5"/>
+              </g>
+              <g id="e1v-nr" font-size="2.8" text-anchor="middle" fill="#5B6573">
+                <text x="5" y="3">1</text><text x="10.5" y="3">2</text><text x="16" y="3">3</text><text x="21.5" y="3">4</text><text x="27" y="3">5</text><text x="32.5" y="3">6</text><text x="38" y="3">7</text><text x="43.5" y="3">8</text>
+                <text x="5" y="27.2">1</text><text x="10.5" y="27.2">2</text><text x="16" y="27.2">3</text><text x="21.5" y="27.2">4</text><text x="27" y="27.2">5</text><text x="32.5" y="27.2">6</text><text x="38" y="27.2">7</text><text x="43.5" y="27.2">8</text>
+              </g>
+            </defs>
+            <!-- Strecke 1: in Ordnung -->
+            <g transform="translate(4 0)">
+              <g stroke="#0B0F14" stroke-width=".7"><path d="M5 7.5 V20.5 M10.5 7.5 V20.5 M16 7.5 V20.5 M21.5 7.5 V20.5 M27 7.5 V20.5 M32.5 7.5 V20.5 M38 7.5 V20.5 M43.5 7.5 V20.5"/></g>
+              <use href="#e1v-pins"/><use href="#e1v-nr"/>
+            </g>
+            <!-- Strecke 2: 4 und 5 offen -->
+            <g transform="translate(61 0)">
+              <g stroke="#0B0F14" stroke-width=".7"><path d="M5 7.5 V20.5 M10.5 7.5 V20.5 M16 7.5 V20.5 M32.5 7.5 V20.5 M38 7.5 V20.5 M43.5 7.5 V20.5"/><path d="M21.5 7.5 V11 M21.5 17 V20.5 M27 7.5 V11 M27 17 V20.5"/></g>
+              <use href="#e1v-pins"/><use href="#e1v-nr"/>
+            </g>
+            <!-- Strecke 3: 1 und 2 vertauscht -->
+            <g transform="translate(118 0)">
+              <g stroke="#0B0F14" stroke-width=".7"><path d="M5 7.5 L10.5 20.5 M10.5 7.5 L5 20.5 M16 7.5 V20.5 M21.5 7.5 V20.5 M27 7.5 V20.5 M32.5 7.5 V20.5 M38 7.5 V20.5 M43.5 7.5 V20.5"/></g>
+              <use href="#e1v-pins"/><use href="#e1v-nr"/>
+            </g>
+          </svg>
+          <table class="ausfuellen" style="--h:6.4mm">
+            <tr><th style="width:20mm">Strecke</th><th>Was ist los?</th><th>Was tust Du?</th></tr>
+            <tr><td class="geg">1</td><td></td><td></td></tr>
+            <tr><td class="geg">2</td><td></td><td></td></tr>
+            <tr><td class="geg">3</td><td></td><td></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">6</div>
+      <div>
+        <div class="a-kopf"><h3>Beschriften und dokumentieren</h3><span class="chip buero">Am Büro</span><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Jede Dose bekommt Raumkürzel und Nummer, z. B. <span class="mono">GB-07</span> (GB Großraumbüro, BE Besprechung, EM Empfang), der Patchfeld-Port dieselbe. Ergänze die Belegungsliste.</p>
+          <table class="ausfuellen" style="--h:6.2mm">
+            <tr><th>Gerät</th><th style="width:26mm">Dose</th><th class="mitte" style="width:26mm">Patchfeld-Port</th><th class="mitte" style="width:24mm">Switch-Port</th><th class="mitte" style="width:22mm">gemessen</th></tr>
+            <tr><td>Arbeitsplatz 7</td><td class="geg">GB-07</td><td class="geg mitte">7</td><td class="geg mitte">7</td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>Arbeitsplatz 15</td><td></td><td></td><td></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>Besprechung, Dose 2</td><td></td><td></td><td></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>Access Point</td><td></td><td></td><td></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>Drucker am Empfang</td><td></td><td></td><td></td><td class="mitte"><span class="box"></span></td></tr>
+          </table>
+          <p>Warum lohnt sich die gleiche Bezeichnung an Dose und Patchfeld, wenn ein Arbeitsplatz kein Netz hat?</p>
+          <div class="linien" style="--n:1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 14 -->
+<section class="seite" data-nr="14">
+  <header class="kopf"><span class="wo"><b>1.3</b> Strukturierte Verkabelung</span><span>Etappe 1 · Planen und verkabeln</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">7</div>
+      <div>
+        <div class="a-kopf"><h3>Das Atelier kommt dazu</h3><span class="chip buero">Am Büro</span><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>a) Das Büro hat einen Schrank im Technikraum. Welche Verteiler und Bereiche gibt es heute?</p>
+          <div class="linien" style="--n:1"></div>
+          <p>b) Später kommt ein Atelier auf der anderen Hofseite dazu: ein eigenes Gebäude mit zwei Etagen, 160 m Kabelweg. Skizziere die Hierarchie mit SV, GV und EV. Schreibe an jede Verbindung den Bereich und das Medium.</p>
+          <div class="karo" style="--n:7"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">8</div>
+      <div>
+        <div class="a-kopf"><h3>T568A trifft T568B</h3><span class="stufe s3"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Die Adern einer RJ45-Dose werden nach T568A oder nach T568B aufgelegt.</p>
+          <table class="ausfuellen" style="--h:auto;font-size:8pt">
+            <tr><th style="width:22mm">Pin</th><th class="mitte">1</th><th class="mitte">2</th><th class="mitte">3</th><th class="mitte">4</th><th class="mitte">5</th><th class="mitte">6</th><th class="mitte">7</th><th class="mitte">8</th></tr>
+            <tr><td class="geg" style="padding:.7mm 1.6mm">T568A</td><td class="mitte" style="padding:.7mm .6mm">weiß-grün</td><td class="mitte">grün</td><td class="mitte" style="padding:.7mm .6mm">weiß-orange</td><td class="mitte">blau</td><td class="mitte" style="padding:.7mm .6mm">weiß-blau</td><td class="mitte">orange</td><td class="mitte" style="padding:.7mm .6mm">weiß-braun</td><td class="mitte">braun</td></tr>
+            <tr><td class="geg" style="padding:.7mm 1.6mm">T568B</td><td class="mitte" style="padding:.7mm .6mm">weiß-orange</td><td class="mitte">orange</td><td class="mitte" style="padding:.7mm .6mm">weiß-grün</td><td class="mitte">blau</td><td class="mitte" style="padding:.7mm .6mm">weiß-blau</td><td class="mitte">grün</td><td class="mitte" style="padding:.7mm .6mm">weiß-braun</td><td class="mitte">braun</td></tr>
+          </table>
+          <p style="line-height:2.2">a) Patchfeld T568B, Dose T568A. Der Tester zeigt: Pin 1 → <span class="luecke" style="--b:8mm"></span> · 2 → <span class="luecke" style="--b:8mm"></span> · 3 → <span class="luecke" style="--b:8mm"></span> · 6 → <span class="luecke" style="--b:8mm"></span></p>
+          <p>b) Die meisten Geräte gleichen das von selbst aus. Warum ist es trotzdem ein Fehler?</p>
+          <div class="linien" style="--n:1"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pruefung">
+      <span class="punkte">6 Punkte</span>
+      <span class="label">Wie in der Prüfung</span>
+      <p class="situation">Sie planen die Verkabelung einer Arztpraxis. Vom Etagenverteiler zur entferntesten Dose sind es 84 m Kabelweg. Im Schrank sind 3 m Patchkabel vorgesehen, am Arbeitsplatz 5 m Anschlusskabel.</p>
+      <p>a) Prüfen Sie rechnerisch, ob die Strecke die Grenzwerte einhält. <span class="leise">(2 Punkte)</span></p>
+      <div class="linien" style="--n:1"></div>
+      <p>b) Nennen Sie zwei Angaben, die zur Dokumentation einer Strecke gehören. <span class="leise">(2 Punkte)</span></p>
+      <div class="linien" style="--n:1"></div>
+      <p>c) Erläutern Sie zwei Vorteile einer strukturierten Verkabelung. <span class="leise">(2 Punkte)</span></p>
+      <div class="linien" style="--n:2"></div>
+    </div>
+
+    <div class="zwei" style="margin-top:auto">
+      <div class="wortschatz">
+        <span class="label dunkel">Fachwortschatz</span>
+        <table>
+          <tr><td>strukturierte Verkabelung</td><td>structured cabling</td></tr>
+          <tr><td>Etagenverteiler</td><td>floor distributor</td></tr>
+          <tr><td>Anschlussdose</td><td>telecommunications outlet</td></tr>
+          <tr><td>fest verlegte Strecke</td><td>permanent link</td></tr>
+          <tr><td>Patchkabel</td><td>patch cord</td></tr>
+          <tr><td>Kabeltester</td><td>cable tester</td></tr>
+        </table>
+      </div>
+      <div class="kann">
+        <span class="label dunkel">Das kann ich</span>
+        <table>
+          <tr><td>Bereiche und Verteiler zuordnen</td><td class="ref">1, 3</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Längen von Strecken prüfen</td><td class="ref">2, 4, P</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Messergebnisse deuten</td><td class="ref">5</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Verkabelung planen und dokumentieren</td><td class="ref">6, 7</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Kür: Belegung T568A und T568B prüfen</td><td class="ref">8</td><td class="hak"><span class="box"></span></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="weiter"><span class="leise" style="border:none;padding:0;background:none">Weiter</span><i>›</i><span>Lernpaket Strukturierte Verkabelung</span><i>›</i><span>Selbstüberprüfung</span><i>›</i><span class="ziel">Kompetenznachweis</span></div>
+  </div>
+  <footer class="fuss"></footer>
+</section>

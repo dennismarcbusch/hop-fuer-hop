@@ -1,0 +1,205 @@
+<!-- ================================================================ 67 -->
+<section class="seite" data-nr="67">
+  <header class="kopf"><span class="wo"><b>Q.2</b> IPv6-Basics</span><span>Quer und Kür · jederzeit</span></header>
+  <div class="inhalt">
+    <div class="thema-kopf">
+      <div>
+        <div class="nr">THEMA Q.2</div>
+        <h1>IPv6-Basics<span class="cursor">_</span></h1>
+        <p class="kurz">Ein Ausblick, am besten nach Etappe 3: wie eine IPv6-Adresse aufgebaut ist, wie Du sie kürzt und welche Adressarten es gibt. Alle Beispiele stammen aus <code>2001:db8::/32</code>, dem Bereich für Dokumentation.</p>
+      </div>
+      <div class="buffet">
+        <div><span class="label dunkel">Im Lernbuffet</span>
+          <ul><li>Infoseite IPv6-Basics</li><li>Video</li><li>Input (freiwillig)</li><li>Simulation in Packet Tracer</li><li>Selbstüberprüfung</li></ul>
+        </div>
+        <div class="qr">QR<br>zum<br>Thema</div>
+      </div>
+    </div>
+
+    <div class="blick">
+      <span class="label">Auf einen Blick</span>
+      <ul>
+        <li><b>128 Bit</b> in 8 Blöcken zu je 16 Bit, je 4 <b>Hexadezimalziffern</b> (0–9, a–f), getrennt durch Doppelpunkte.</li>
+      </ul>
+      <svg viewBox="0 0 165 29" style="width:130mm;height:auto;display:block;margin:1.2mm auto">
+        <g fill="none" stroke="#5B6573" stroke-width=".45">
+          <path d="M12.3 8.6V7.2H80.7V8.6M84.3 8.6V7.2H152.7V8.6"/>
+          <path d="M12.3 20.4V21.8H73.2V20.4M73.8 20.4V21.8H80.7V20.4M42.75 21.8V23M77.25 21.8V25.9H80.2"/>
+        </g>
+        <g font-size="3.4" fill="#0B0F14">
+          <text x="46.5" y="5" text-anchor="middle">Präfix /64 (Netzanteil)</text>
+          <text x="118.5" y="5" text-anchor="middle">Interface-ID: 64 Bit (Hostanteil)</text>
+          <text x="42.75" y="27" text-anchor="middle">vom Provider: /56</text>
+          <text x="81.2" y="27">Subnetz-ID: 8 Bit, 00 bis ff</text>
+        </g>
+        <g stroke="#0B0F14" stroke-width=".4">
+          <rect x="12" y="10" width="15" height="9" rx="1" fill="#FFF3DB"/><rect x="30" y="10" width="15" height="9" rx="1" fill="#FFF3DB"/>
+          <rect x="48" y="10" width="15" height="9" rx="1" fill="#FFF3DB"/><rect x="66" y="10" width="15" height="9" rx="1" fill="#FFF3DB"/>
+          <rect x="84" y="10" width="15" height="9" rx="1" fill="#FFFFFF"/><rect x="102" y="10" width="15" height="9" rx="1" fill="#FFFFFF"/>
+          <rect x="120" y="10" width="15" height="9" rx="1" fill="#FFFFFF"/><rect x="138" y="10" width="15" height="9" rx="1" fill="#FFFFFF"/>
+          <path d="M73.5 10.6V18.4" stroke-dasharray=".8 .6"/>
+        </g>
+        <g font-size="5" fill="#0B0F14" text-anchor="middle">
+          <text x="19.5" y="16.3">2001</text><text x="37.5" y="16.3">0db8</text><text x="55.5" y="16.3">4a2c</text><text x="73.5" y="16.3">3e00</text>
+          <text x="91.5" y="16.3">8d4f</text><text x="109.5" y="16.3">2a61</text><text x="127.5" y="16.3">c03b</text><text x="145.5" y="16.3">7e15</text>
+          <text x="28.5" y="16.3">:</text><text x="46.5" y="16.3">:</text><text x="64.5" y="16.3">:</text><text x="82.5" y="16.3">:</text>
+          <text x="100.5" y="16.3">:</text><text x="118.5" y="16.3">:</text><text x="136.5" y="16.3">:</text>
+        </g>
+      </svg>
+      <ul>
+        <li><b>Kürzen:</b> Führende Nullen eines Blocks fallen weg (<code>0000</code> → <code>0</code>), die längste Folge von Nullblöcken ersetzt Du <b>einmal</b> durch <code>::</code>. <code>2001:0db8:0000:0000:0000:0000:0000:0001</code> → <code>2001:db8::1</code></li>
+        <li><b>SLAAC:</b> Der Router schickt ein <b>Router Advertisement</b> mit dem Präfix, der Client bildet seine Interface-ID selbst; ein DHCP-Server ist nicht nötig. <b>Dual Stack:</b> Geräte nutzen IPv4 und IPv6 gleichzeitig.</li>
+      </ul>
+      <div style="display:grid;grid-template-columns:19mm 25mm 1fr;column-gap:2mm;row-gap:.4mm;font-size:8pt;line-height:1.3;margin-top:1.4mm">
+        <code>::1</code><b>Loopback</b><span>der eigene Rechner, wie <code>127.0.0.1</code></span>
+        <code>fe80::/10</code><b>Link-local</b><span>hat jede IPv6-Schnittstelle, gilt nur im eigenen Netz</span>
+        <code>2000::/3</code><b>Global Unicast</b><span>weltweit eindeutig, wird im Internet geroutet</span>
+        <code>fc00::/7</code><b>Unique Local</b><span>nur intern, ähnlich den privaten IPv4-Adressen; genutzt wird <code>fd00::/8</code></span>
+        <code>ff00::/8</code><b>Multicast</b><span>an eine Gruppe, z. B. <code>ff02::1</code> an alle Geräte im Netz. <b>Broadcast gibt es nicht.</b></span>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">1</div>
+      <div>
+        <div class="a-kopf"><h3>Aufbau einer IPv6-Adresse</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text" style="line-height:2.2">
+          Eine IPv6-Adresse hat <span class="luecke" style="--b:11mm"></span> Bit in <span class="luecke" style="--b:8mm"></span> Blöcken zu je <span class="luecke" style="--b:8mm"></span> Bit. Jede der <span class="luecke" style="--b:8mm"></span> Hexadezimalziffern eines Blocks steht für <span class="luecke" style="--b:8mm"></span> Bit. Die ersten <span class="luecke" style="--b:8mm"></span> Bit sind das Präfix, der Rest die <span class="luecke" style="--b:26mm"></span>.
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">2</div>
+      <div>
+        <div class="a-kopf"><h3>Kürzen und erweitern</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Beim Erweitern steht <code>::</code> für so viele Nullblöcke, dass es 8 Blöcke werden.</p>
+          <table class="ausfuellen" style="--h:6.2mm">
+            <tr><th style="width:8mm"></th><th>vollständig</th><th style="width:62mm">so kurz wie möglich</th></tr>
+            <tr><td class="mitte">a</td><td class="geg">2001:0db8:4a2c:3e00:0000:0000:0000:0010</td><td></td></tr>
+            <tr><td class="mitte">b</td><td class="geg">fe80:0000:0000:0000:0a1b:00ff:fe00:0c05</td><td></td></tr>
+            <tr><td class="mitte">c</td><td class="geg">fd4c:a1e2:93b0:0001:0000:0000:0000:0020</td><td></td></tr>
+            <tr><td class="mitte">d</td><td></td><td class="geg">2001:db8:4a2c:3e01::1</td></tr>
+            <tr><td class="mitte">e</td><td></td><td class="geg">ff02::1:2</td></tr>
+            <tr><td class="mitte">f</td><td></td><td class="geg">::1</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">3</div>
+      <div>
+        <div class="a-kopf"><h3>Welche Adressart?</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <table class="ausfuellen" style="--h:6.2mm">
+            <tr><th>Adresse</th><th class="mitte" style="width:21mm">Loopback</th><th class="mitte" style="width:21mm">Link-local</th><th class="mitte" style="width:21mm">Global Unicast</th><th class="mitte" style="width:21mm">Unique Local</th><th class="mitte" style="width:21mm">Multicast</th></tr>
+            <tr><td class="geg">fe80::8a4b:2f9e:1c07:d35a</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td class="geg">2001:db8:4a2c:3e00::1</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td class="geg">ff02::1</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td class="geg">fd4c:a1e2:93b0:1::20</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td class="geg">::1</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 68 -->
+<section class="seite" data-nr="68">
+  <header class="kopf"><span class="wo"><b>Q.2</b> IPv6-Basics</span><span>Quer und Kür · jederzeit</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">4</div>
+      <div>
+        <div class="a-kopf"><h3>Richtig gekürzt?</h3><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Ein Kollege hat gekürzt. Gesucht ist immer die kürzeste Schreibweise. Kreuze an und verbessere.</p>
+          <table class="ausfuellen" style="--h:6.1mm">
+            <tr><th>vollständig</th><th style="width:36mm">gekürzt</th><th class="mitte" style="width:12mm">richtig</th><th class="mitte" style="width:12mm">falsch</th><th style="width:44mm">Verbesserung</th></tr>
+            <tr><td class="geg" style="font-size:7.6pt">2001:0db8:0000:0000:0001:0000:0000:0001</td><td class="geg">2001:db8::1::1</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td></tr>
+            <tr><td class="geg" style="font-size:7.6pt">2001:0db8:4a2c:3e10:0000:0000:0000:0001</td><td class="geg">2001:db8:4a2c:3e1::1</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td></tr>
+            <tr><td class="geg" style="font-size:7.6pt">fe80:0000:0000:0000:0200:00ff:fe00:0001</td><td class="geg">fe80::200:ff:fe00:1</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td></tr>
+            <tr><td class="geg" style="font-size:7.6pt">2001:0db8:0000:0000:00a0:0000:0000:0000</td><td class="geg">2001:db8::a0:0:0:0</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">5</div>
+      <div>
+        <div class="a-kopf"><h3>Ein Präfix für das Büro</h3><span class="chip buero">Am Büro</span><span class="chip">Rechner</span><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Der Provider teilt dem Router der LIFestyle Architekten zusätzlich zur IPv4-Adresse <code>84.150.23.7</code> das Präfix <code>2001:db8:4a2c:3e00::/56</code> zu. Jedes Netz im Büro bekommt ein /64.</p>
+          <p style="line-height:2.2">a) Die Subnetz-ID hat <span class="luecke" style="--b:10mm"></span> Bit, also gibt es <span class="luecke" style="--b:14mm"></span> Netze. Ein /64 hat 2<sup><span class="luecke" style="--b:7mm;height:3mm"></span></sup> Interface-IDs.</p>
+          <p>b) Ergänze die Präfixe. Die Netznummer steht hexadezimal am Ende des vierten Blocks.</p>
+          <table class="ausfuellen" style="--h:6.2mm">
+            <tr><th class="mitte" style="width:12mm">Netz</th><th>Präfix</th><th class="mitte" style="width:12mm">Netz</th><th>Präfix</th></tr>
+            <tr><td class="geg mitte">0</td><td class="geg">2001:db8:4a2c:3e00::/64</td><td class="geg mitte">10</td><td></td></tr>
+            <tr><td class="geg mitte">100</td><td></td><td class="geg mitte">255</td><td></td></tr>
+          </table>
+          <p style="display:flex;align-items:flex-end;gap:1mm;line-height:2.2">c) Der Router bekommt in Netz 0 die Interface-ID <code>::1</code>. Seine Adresse:<span class="luecke" style="flex:1"></span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">6</div>
+      <div>
+        <div class="a-kopf"><h3>Interface-ID aus der MAC-Adresse</h3><span class="chip sim">Simulation</span><span class="stufe s3"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Nach <b>EUI-64</b> wird die MAC-Adresse zur Interface-ID: <code>ff:fe</code> in die Mitte setzen und im ersten Byte das Bit mit dem Stellenwert 2 umdrehen. So arbeiten die PCs in Packet Tracer; prüfe es dort nach.</p>
+          <div style="display:flex;gap:2mm;align-items:center;flex-wrap:wrap">
+            <span>a) MAC <code>3c:52:82:4a:7e:19</code>: <code>3c</code> =</span>
+            <div class="bits eng"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <span>→</span>
+            <div class="bits eng"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <span>= <span class="luecke" style="--b:8mm"></span></span>
+          </div>
+          <p style="display:flex;align-items:flex-end;gap:1mm;line-height:2.2">b) Link-local-Adresse nach EUI-64: <code>fe80::</code><span class="luecke" style="flex:1"></span></p>
+          <p>c) pc07 (Q.1) zeigt aber <code>fe80::8a4b:2f9e:1c07:d35a</code>. Warum ist eine zufällige Interface-ID besser?</p>
+          <div class="linien" style="--n:1"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pruefung">
+      <span class="punkte">4 Punkte</span>
+      <span class="label">Wie in der Prüfung</span>
+      <p class="situation">Ihr Kunde fragt, ob er für IPv6 einen DHCP-Server braucht und ob IPv4 dann wegfällt.</p>
+      <p>a) Erläutern Sie, wie ein Client ohne DHCP-Server eine globale IPv6-Adresse erhält. <span class="leise">(2 Punkte)</span></p>
+      <div class="linien" style="--n:2"></div>
+      <p>b) Erklären Sie den Begriff Dual Stack. <span class="leise">(2 Punkte)</span></p>
+      <div class="linien" style="--n:1"></div>
+    </div>
+
+    <div class="zwei" style="margin-top:auto">
+      <div class="wortschatz">
+        <span class="label dunkel">Fachwortschatz</span>
+        <table>
+          <tr><td>Präfix</td><td>prefix</td></tr>
+          <tr><td>Interface-ID</td><td>interface identifier</td></tr>
+          <tr><td>Hexadezimalzahl</td><td>hexadecimal number</td></tr>
+          <tr><td>verbindungslokale Adresse</td><td>link-local address</td></tr>
+          <tr><td>eindeutige lokale Adresse</td><td>unique local address</td></tr>
+          <tr><td>Autokonfiguration</td><td>autoconfiguration</td></tr>
+        </table>
+      </div>
+      <div class="kann">
+        <span class="label dunkel">Das kann ich</span>
+        <table>
+          <tr><td>IPv6-Adressen kürzen und erweitern</td><td class="ref">1, 2, 4</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Adressarten erkennen</td><td class="ref">3</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>aus einem Präfix /64-Netze bilden</td><td class="ref">5</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>SLAAC und Dual Stack erklären</td><td class="ref">P</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Kür: eine Interface-ID nach EUI-64 bilden</td><td class="ref">6</td><td class="hak"><span class="box"></span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
