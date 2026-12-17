@@ -87,6 +87,62 @@ Die Situation: Die LIFestyle Architekten GmbH zieht in neue Büroräume mit 15 A
 - Schwarzweißdruck an Seite 39 geprüft: lesbar. Die gefüllten Stufen-Kästchen nutzen deshalb das dunklere Amber.
 - Schreiblinien 7 mm, Kästchen 5 mm.
 
+## Durchsicht
+
+Zur Durchsicht wird das Heft in fünf Teile aufgeteilt. Jeder Teil hat eigene Dateien, so kommen sich Änderungen nicht in die Quere.
+
+| Teil | Seiten | Dateien in `seiten/` und `loesungen/` |
+| --- | --- | --- |
+| Vorspann und Etappe 1 | 1–21 | `00` bis `20` |
+| Etappe 2 | 22–37 | `22` bis `36` |
+| Etappe 3 | 38–49 | `38` bis `48` |
+| Etappe 4 | 50–64 | `50` bis `63` |
+| Quer und Kür, Anhang | 65–72 | `65` bis `72` |
+
+Worauf achten:
+
+- **Fachlich:** Stimmen Werte, Normen, Befehle und Ausgaben?
+- **Niveau:** Passt die Aufgabe zur Jahrgangsstufe 10 und zu ihrer Stufe (Basis, Standard, Kür)?
+- **Platz:** Reichen Lücken, Linien und Kästchen zum Hineinschreiben?
+- **Lösungen:** Stimmen sie, und passt die Nummer zur Aufgabe?
+- **Situation:** Passen Zahlen und Namen zur LIFestyle Architekten GmbH und zum Übungsbüro?
+
+Rückmeldung als Liste mit Seite und Aufgabe („S. 27, A3: …“) oder direkt als Änderung in der Datei. Nach einer Änderung `python bauen.py` laufen lassen: Das Skript meldet jede Seite, die überläuft.
+
+### Bitte besonders prüfen
+
+Annahmen und Vereinfachungen, die beim Schreiben getroffen wurden:
+
+**Etappe 1**
+
+- **OM4:** Das Heft nennt für 10GBASE-SR über OM4 400 m (IEEE 802.3). Die Inputs und das Lernpaket „ping-medien“ im Repo fachinformatiker.schule nennen 550 m; das gilt nur für 1 Gbit/s.
+- **Längen:** vereinfacht auf Permanent Link höchstens 90 m, Channel höchstens 100 m, Patch- und Anschlusskabel zusammen höchstens 10 m.
+- **Atelier:** im Heft ein späterer Ausbau (S. 10, 14, 18); die Inputs nennen „Haupthaus/Atelier“ von Anfang an.
+- **Erfundene Werte:** Switch-Datenblatt auf S. 8 (Preise, Leistung), Strompreis 0,30 €/kWh, Maßstab im Grundriss auf S. 19 (entferntester Platz etwa 20 m vom Rack).
+- **Kabeltester** (S. 13, A5 und S. 19, Schritt 4): hängt davon ab, was im Übungsbüro vorhanden ist.
+- **Netzwerkdimensionen:** Im Repo gibt es dazu keine Quelle; die Reichweiten stehen als Richtwerte ohne feste Grenzen.
+
+**Etappe 2**
+
+- **Auftrag ohne Router:** Im Auftrag (S. 35) bleibt der Router bis Etappe 3 vom Switch getrennt; die Clients nehmen sich eine APIPA-Adresse (169.254.0.0/16), wenn die Lehrkraft keine Adressen vorgibt. Die Windows-Firewall blockiert ping oft; ARP ist im Mitschnitt trotzdem zu sehen.
+- **Beispieladressen:** Server 192.168.10.10, Drucker 192.168.10.30, Clients .23 und .42, Angreifer .66, Webserver im Internet 203.0.113.80 (Dokumentationsbereich). MAC-Adressen sind erfunden.
+- **Wireshark-Zeile „Frame“:** im Heft Schicht 1 zugeordnet; die Lösung erklärt, dass es Angaben von Wireshark selbst sind.
+- **Vereinfachungen:** ARP zwischen Schicht 2 und 3, ICMP Schicht 3, HTTPS Schicht 7; „T oder TX steht für Twisted Pair, S und L für Glasfaser“; zwei Kanäle bei 2,4 GHz überschneiden sich, wenn sie weniger als 20 MHz auseinanderliegen.
+- **WLAN:** Datenraten sind theoretische Höchstwerte brutto. Beim Gastnetz ist von der „Gastnetz-Funktion des Access Points“ die Rede, VLANs kommen nicht vor.
+- **Erfundenes Switch-Datenblatt** in 2.3, A5 (PoE+ auf Port 1–8, 130 W, idle 9 W, max. 21 W).
+- Den genauen Inhalt des Leistungsnachweises „Schichtenmodelle“ in ByCS kennt das Heft nicht.
+
+**Quer und Kür**
+
+- **Linux:** Ausgaben auf Englisch; Rechnernamen `srv-plaene` (Server unter Linux) und `pi-technik` (Raspberry Pi im Technikraum) sind angenommen. Unter Ubuntu steht in `/etc/resolv.conf` `127.0.0.53` (systemd-resolved), das sagt nur die Lösung. `traceroute` muss unter Debian und Ubuntu oft erst installiert werden.
+- **IPv6:** Das Heft sagt, dass PCs in Packet Tracer ihre SLAAC-Adresse nach EUI-64 bilden; bitte in der aktuellen Version nachsehen. Alle Beispiele stammen aus `2001:db8::/32`.
+- **Lehrplan:** Der GUI-Teil von „Betriebssystem-CLI und -GUI“ fehlt.
+
+**Im ganzen Heft**
+
+- Tausender sind mit normalem Leerzeichen getrennt („1 048 574“).
+- QR-Codes und Videotitel im Lernbuffet-Kasten sind noch leer.
+
 ## Offene Fragen
 
 1. **Lösungen:** als Beilage zum Heraustrennen (Entwurf), als eigenes Lösungsheft oder nur digital in ByCS?

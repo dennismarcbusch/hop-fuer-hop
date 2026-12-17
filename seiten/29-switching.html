@@ -1,0 +1,194 @@
+<!-- ================================================================ 29 -->
+<section class="seite" data-nr="29">
+  <header class="kopf"><span class="wo"><b>2.3</b> Switching</span><span>Etappe 2 · Geräte verbinden</span></header>
+  <div class="inhalt">
+    <div class="thema-kopf">
+      <div>
+        <div class="nr">THEMA 2.3</div>
+        <h1>Switching<span class="cursor">_</span></h1>
+        <p class="kurz">Wie ein Switch lernt, an welchem Port welches Gerät hängt, wann er Frames gezielt weiterleitet und wann er sie an alle schickt.</p>
+      </div>
+      <div class="buffet">
+        <div><span class="label dunkel">Im Lernbuffet</span>
+          <ul><li>Infoseite Switching</li><li>Video</li><li>Input (freiwillig)</li><li>Packet Tracer</li><li>Selbstüberprüfung</li></ul>
+        </div>
+        <div class="qr">QR<br>zum<br>Thema</div>
+      </div>
+    </div>
+
+    <div class="blick">
+      <span class="label">Auf einen Blick</span>
+      <div style="display:grid;grid-template-columns:76mm 1fr;gap:4mm;align-items:center">
+        <svg viewBox="0 0 112 50" style="width:100%;height:auto;display:block">
+          <g stroke="#0B0F14" stroke-width="1" fill="none">
+            <path d="M29.6 18 L9 30 M36 18 L29 30 M42.4 18 L49 30 M48.8 18 L69 30"/>
+          </g>
+          <use href="#sw" x="21" y="2" width="36" height="16"/>
+          <use href="#pc" x="2" y="30" width="14" height="10.5"/><use href="#pc" x="22" y="30" width="14" height="10.5"/>
+          <use href="#pc" x="42" y="30" width="14" height="10.5"/><use href="#pc" x="62" y="30" width="14" height="10.5"/>
+          <g font-size="4.4" font-weight="700" text-anchor="middle"><text x="9" y="37.3">A</text><text x="29" y="37.3">B</text><text x="49" y="37.3">C</text><text x="69" y="37.3">D</text></g>
+          <g font-size="3.5" text-anchor="middle" fill="#5B6573"><text x="9" y="47.5">Port 1</text><text x="29" y="47.5">Port 2</text><text x="49" y="47.5">Port 3</text><text x="69" y="47.5">Port 4</text></g>
+          <rect x="78" y="4" width="33.4" height="36" rx="1.6" fill="#FFFFFF" stroke="#0B0F14" stroke-width=".8"/>
+          <text x="94.7" y="10.4" font-size="3.4" font-weight="700" text-anchor="middle">MAC-TABELLE</text>
+          <path d="M78 13.5 H111.4 M99.5 13.5 V40 M78 21 H111.4 M78 30.5 H111.4" stroke="#CBD3DD" stroke-width=".6"/>
+          <g font-size="3.3" fill="#5B6573"><text x="80" y="18.8">MAC</text><text x="105.4" y="18.8" text-anchor="middle">Port</text></g>
+          <g font-size="3.6"><text x="80" y="27.2">von A</text><text x="105.4" y="27.2" text-anchor="middle">1</text><text x="80" y="36.6">von C</text><text x="105.4" y="36.6" text-anchor="middle">3</text></g>
+        </svg>
+        <ul>
+          <li><b>Lernen:</b> Zu jeder <b>Quell-MAC-Adresse</b> merkt sich der Switch den Port, an dem der Frame ankam. Alte Einträge löscht er nach einiger Zeit (oft 300 s).</li>
+          <li><b>Weiterleiten:</b> Steht die <b>Ziel-MAC-Adresse</b> in der Tabelle, geht der Frame nur an diesen einen Port.</li>
+          <li><b>Fluten:</b> Bei <b>Broadcast</b> oder <b>unbekanntem Ziel</b> geht der Frame an alle Ports außer dem Eingangsport.</li>
+        </ul>
+      </div>
+      <ul style="margin-top:1.2mm">
+        <li><b>Switching-Verfahren</b> unterscheiden sich darin, wie viel vom Frame der Switch liest, bevor er weiterleitet: <b>Store-and-Forward</b> (den ganzen Frame), <b>Fragment-Free</b> (die ersten 64 Byte), <b>Cut-Through</b> (nur bis zur Ziel-MAC-Adresse).</li>
+        <li>Jeder Switch-Port ist eine eigene <b>Kollisionsdomäne</b>. Alle Ports eines Switches bilden eine <b>Broadcastdomäne</b>; erst ein Router trennt Broadcastdomänen.</li>
+      </ul>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">1</div>
+      <div>
+        <div class="a-kopf"><h3>Lernen, weiterleiten, fluten</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text" style="line-height:2.2">
+          Für die MAC-Tabelle wertet der Switch die <span class="luecke" style="--b:32mm"></span> aus, zum Weiterleiten die <span class="luecke" style="--b:32mm"></span>.
+          Einen Frame an <span class="mono">ff:ff:ff:ff:ff:ff</span> sendet er an <span class="luecke" style="--b:44mm"></span>, einen Frame mit unbekannter Ziel-MAC-Adresse an <span class="luecke" style="--b:44mm"></span>.
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">2</div>
+      <div>
+        <div class="a-kopf"><h3>Die MAC-Tabelle füllt sich</h3><span class="chip sim">Simulation</span><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Der Switch aus dem Kasten startet mit leerer MAC-Tabelle. Trage ein, was er lernt und wohin er sendet. In Packet Tracer kannst Du das im Simulationsmodus nachstellen.</p>
+          <table class="ausfuellen" style="--h:6.6mm">
+            <tr><th class="mitte" style="width:9mm">Nr.</th><th style="width:40mm">Frame von → an</th><th>neuer Eintrag in der MAC-Tabelle</th><th style="width:46mm">Switch sendet an Port(s)</th></tr>
+            <tr><td class="geg mitte">1</td><td class="geg">A → B</td><td></td><td></td></tr>
+            <tr><td class="geg mitte">2</td><td class="geg">B → A</td><td></td><td></td></tr>
+            <tr><td class="geg mitte">3</td><td class="geg">C → Broadcast</td><td></td><td></td></tr>
+            <tr><td class="geg mitte">4</td><td class="geg">A → D</td><td></td><td></td></tr>
+            <tr><td class="geg mitte">5</td><td class="geg">D → A</td><td></td><td></td></tr>
+            <tr><td class="geg mitte">6</td><td class="geg">B → C</td><td></td><td></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">3</div>
+      <div>
+        <div class="a-kopf"><h3>Switching-Verfahren vergleichen</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <table class="ausfuellen" style="--h:7mm">
+            <tr><th style="width:36mm">Verfahren</th><th>leitet weiter nach …</th><th class="mitte" style="width:22mm">prüft FCS</th><th>Vorteil</th><th>Nachteil</th></tr>
+            <tr><td class="geg">Store-and-Forward</td><td></td><td class="mitte"><span class="box"></span></td><td></td><td></td></tr>
+            <tr><td class="geg">Fragment-Free</td><td></td><td class="mitte"><span class="box"></span></td><td></td><td></td></tr>
+            <tr><td class="geg">Cut-Through</td><td></td><td class="mitte"><span class="box"></span></td><td></td><td></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 30 -->
+<section class="seite" data-nr="30">
+  <header class="kopf"><span class="wo"><b>2.3</b> Switching</span><span>Etappe 2 · Geräte verbinden</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">4</div>
+      <div>
+        <div class="a-kopf"><h3>Domänen zählen</h3><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <div style="display:grid;grid-template-columns:86mm 1fr;gap:6mm;align-items:center">
+            <svg viewBox="0 0 150 46" style="width:100%;height:auto;display:block">
+              <g stroke="#0B0F14" stroke-width="1" fill="none">
+                <path d="M68 9 L37 20 M82 9 L113 20"/>
+                <path d="M32 28 L12 37 M37 28 L37 37 M42 28 L62 37"/>
+                <path d="M108 28 L91 37 M113 28 L113 37 M118 28 L135 37"/>
+              </g>
+              <use href="#router" x="65" y="1" width="20" height="13"/>
+              <use href="#sw" x="26" y="20" width="22" height="9.8"/><use href="#sw" x="102" y="20" width="22" height="9.8"/>
+              <use href="#pc" x="5" y="36" width="14" height="10.5"/><use href="#pc" x="30" y="36" width="14" height="10.5"/><use href="#pc" x="55" y="36" width="14" height="10.5"/>
+              <use href="#pc" x="84" y="36" width="14" height="10.5"/><use href="#pc" x="106" y="36" width="14" height="10.5"/><use href="#drucker" x="129" y="35.5" width="13" height="10.8"/>
+              <g font-size="3.6" font-weight="700"><text x="88" y="7">Router</text><text x="16" y="25">S1</text><text x="126" y="25">S2</text></g>
+            </svg>
+            <div style="line-height:2.3">
+              a) Kollisionsdomänen: <span class="luecke" style="--b:14mm"></span><br>
+              b) Broadcastdomänen: <span class="luecke" style="--b:14mm"></span><br>
+              c) Begründe b):
+              <div class="linien" style="--n:1;line-height:normal"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">5</div>
+      <div>
+        <div class="a-kopf"><h3>Ein Switch für das Büro</h3><span class="chip buero">Am Büro</span><span class="chip">Rechner</span><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Dein Team schlägt den LIFestyle Architekten diesen Switch vor (Auszug aus dem Datenblatt):</p>
+<div class="term" style="background:#F4F6F8;color:#0B0F14;border:1px solid #CBD3DD;font-size:7.6pt">24-port Gigabit smart switch, fanless
+· 24 × 10/100/1000BASE-T (RJ45), ports 1–8 with PoE+ (IEEE 802.3at), PoE budget 130 W
+· 4 × 10G SFP+ uplink slots · MAC address table: 16K entries
+· forwarding mode: store-and-forward · Energy Efficient Ethernet (IEEE 802.3az)
+· power consumption without PoE: idle 9 W, max. 21 W</div>
+          <p>a) Reicht der Switch für 21 Anschlüsse? Wo schließt Du den Server an?</p>
+          <div class="linien" style="--n:1"></div>
+          <p>b) Wozu nutzt Ihr im Büro einen PoE+-Port? Was bewirkt IEEE 802.3az?</p>
+          <div class="linien" style="--n:2"></div>
+          <p>c) Er braucht im Mittel 12 W, Tag und Nacht. Berechne kWh und Kosten im Jahr (0,30 € je kWh).</p>
+          <div class="linien" style="--n:1"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">6</div>
+      <div>
+        <div class="a-kopf"><h3>Angriff auf die MAC-Tabelle</h3><span class="stufe s3"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Ein Angreifer sendet in Sekunden Zehntausende Frames mit erfundenen Quell-MAC-Adressen (MAC-Flooding). Erkläre, warum er danach fremde Frames mitlesen kann und wie <b>Port Security</b> das verhindert.</p>
+          <div class="linien" style="--n:2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pruefung">
+      <span class="punkte">4 Punkte</span>
+      <span class="label">Wie in der Prüfung</span>
+      <p>Erläutern Sie, wie ein Switch entscheidet, an welche Ports er einen Frame weiterleitet, auch bei Broadcasts.</p>
+      <div class="linien" style="--n:3"></div>
+    </div>
+
+    <div class="zwei" style="margin-top:auto">
+      <div class="wortschatz">
+        <span class="label dunkel">Fachwortschatz</span>
+        <table>
+          <tr><td>MAC-Tabelle</td><td>MAC address table</td></tr>
+          <tr><td>weiterleiten</td><td>forward</td></tr>
+          <tr><td>fluten</td><td>flood</td></tr>
+          <tr><td>Kollisionsdomäne</td><td>collision domain</td></tr>
+          <tr><td>Broadcastdomäne</td><td>broadcast domain</td></tr>
+        </table>
+      </div>
+      <div class="kann">
+        <span class="label dunkel">Das kann ich</span>
+        <table>
+          <tr><td>Lernen und Weiterleiten erklären</td><td class="ref">1, 2, P</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Switching-Verfahren vergleichen</td><td class="ref">3</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Kollisions- und Broadcastdomänen zählen</td><td class="ref">4</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>einen Switch nach Datenblatt beurteilen</td><td class="ref">5</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Kür: MAC-Flooding erklären</td><td class="ref">6</td><td class="hak"><span class="box"></span></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="weiter"><span class="leise" style="border:none;padding:0;background:none">Weiter</span><i>›</i><span>Simulation in Packet Tracer</span><i>›</i><span>Selbstüberprüfung</span><i>›</i><span class="ziel">Kompetenznachweis</span></div>
+  </div>
+  <footer class="fuss"></footer>
+</section>

@@ -1,0 +1,197 @@
+<!-- ================================================================ 31 -->
+<section class="seite" data-nr="31">
+  <header class="kopf"><span class="wo"><b>2.4</b> ARP</span><span>Etappe 2 · Geräte verbinden</span></header>
+  <div class="inhalt">
+    <div class="thema-kopf">
+      <div>
+        <div class="nr">THEMA 2.4</div>
+        <h1>ARP<span class="cursor">_</span></h1>
+        <p class="kurz">Wie ein Client zu einer IP-Adresse die passende MAC-Adresse findet, damit er den Frame überhaupt adressieren kann.</p>
+      </div>
+      <div class="buffet">
+        <div><span class="label dunkel">Im Lernbuffet</span>
+          <ul><li>Infoseite ARP</li><li>Video</li><li>Input (freiwillig)</li><li>Wireshark-Mitschnitt</li><li>Selbstüberprüfung</li></ul>
+        </div>
+        <div class="qr">QR<br>zum<br>Thema</div>
+      </div>
+    </div>
+
+    <div class="blick">
+      <span class="label">Auf einen Blick</span>
+      <svg viewBox="0 0 170 42" style="width:140mm;height:auto;display:block;margin:.6mm auto 1.2mm">
+        <rect x="1" y="2" width="33" height="34" rx="3" fill="#FFFFFF" stroke="#0B0F14" stroke-width="1"/>
+        <rect x="136" y="2" width="33" height="34" rx="3" fill="#FFFFFF" stroke="#0B0F14" stroke-width="1"/>
+        <use href="#pc" x="10.5" y="5" width="14" height="10.5"/><use href="#pc" x="145.5" y="5" width="14" height="10.5"/>
+        <g font-size="4" font-weight="700" text-anchor="middle"><text x="17.5" y="21">PC A</text><text x="152.5" y="21">PC B</text></g>
+        <g font-size="2.9" text-anchor="middle" fill="#5B6573"><text x="17.5" y="27">192.168.10.23</text><text x="17.5" y="32">3c:52:a1:4e:07:1b</text><text x="152.5" y="27">192.168.10.42</text><text x="152.5" y="32">3c:52:a1:9b:22:f0</text></g>
+        <g stroke="#0B0F14" stroke-width=".9" fill="none" marker-end="url(#spitze)">
+          <path d="M37 11 H133" stroke-dasharray="2.4 1.6"/>
+          <path d="M133 27 H37"/>
+        </g>
+        <g font-size="3.1" text-anchor="middle">
+          <text x="85" y="8.6"><tspan font-weight="800" fill="#A85F00">1</tspan> ARP-Request · Broadcast an ff:ff:ff:ff:ff:ff</text>
+          <text x="85" y="24.6"><tspan font-weight="800" fill="#A85F00">2</tspan> ARP-Reply · Unicast an 3c:52:a1:4e:07:1b</text>
+        </g>
+        <g font-size="3.1" text-anchor="middle" fill="#5B6573" font-style="italic">
+          <text x="85" y="16.2">„Wer hat 192.168.10.42? Sag es 192.168.10.23.“</text>
+          <text x="85" y="32.2">„192.168.10.42 ist bei 3c:52:a1:9b:22:f0.“</text>
+        </g>
+        <text x="85" y="41" font-size="3.1" text-anchor="middle"><tspan font-weight="800" fill="#A85F00">3</tspan> A speichert die Zuordnung im ARP-Cache.</text>
+      </svg>
+      <ul>
+        <li>Für einen Frame braucht der Absender die <b>Ziel-MAC-Adresse</b>, kennt aber meist nur die <b>IP-Adresse</b>. <b>ARP</b> (Address Resolution Protocol) findet zu einer IPv4-Adresse im eigenen Netz die MAC-Adresse.</li>
+        <li>Zuerst schaut der Client in seinen <b>ARP-Cache</b> (Windows: <code>arp -a</code>). Steht dort nichts, fragt er per <b>Request</b> als Broadcast; nur das gesuchte Gerät antwortet per <b>Reply</b> als Unicast. Einträge verfallen nach kurzer Zeit.</li>
+        <li>Liegt das Ziel in einem <b>fremden Netz</b>, z. B. im Internet, fragt der Client nach der MAC-Adresse seines <b>Standardgateways</b> (Router). Router leiten ARP-Broadcasts nicht weiter.</li>
+      </ul>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">1</div>
+      <div>
+        <div class="a-kopf"><h3>Wozu ARP?</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text" style="line-height:2.2">
+          ARP findet zur <span class="luecke" style="--b:28mm"></span> eines Geräts die <span class="luecke" style="--b:28mm"></span>. Die Anfrage geht an <span class="luecke" style="--b:30mm"></span>, die Antwort nur an <span class="luecke" style="--b:30mm"></span>. Das Ergebnis landet im <span class="luecke" style="--b:26mm"></span>.
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">2</div>
+      <div>
+        <div class="a-kopf"><h3>Request oder Reply?</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <table class="ausfuellen" style="--h:6.6mm">
+            <tr><th style="width:62mm">im Beispiel aus dem Kasten</th><th>ARP-Request</th><th>ARP-Reply</th></tr>
+            <tr><td>Wer sendet?</td><td></td><td></td></tr>
+            <tr><td>Ziel-MAC-Adresse im Ethernet-Header</td><td></td><td></td></tr>
+            <tr><td>Broadcast oder Unicast?</td><td></td><td></td></tr>
+            <tr><td>Welche Geräte bekommen den Frame?</td><td></td><td></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">3</div>
+      <div>
+        <div class="a-kopf"><h3>Den ARP-Cache lesen</h3><span class="chip">Zu zweit</span><span class="chip praxis">Praxis</span><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <div class="zwei" style="grid-template-columns:92mm 1fr;gap:4mm;align-items:start">
+<div class="term" style="font-size:7.2pt">C:\&gt; arp -a
+
+Schnittstelle: 192.168.10.23 --- 0xc
+  Internetadresse    Physische Adresse   Typ
+  192.168.10.1       b0-4e-26-71-3a-01   dynamisch
+  192.168.10.10      d8-9e-f3-10-44-2c   dynamisch
+  192.168.10.42      3c-52-a1-9b-22-f0   dynamisch
+  192.168.10.255     ff-ff-ff-ff-ff-ff   statisch
+  224.0.0.22         01-00-5e-00-00-16   statisch</div>
+            <div class="klein">
+              <p>a) Welche MAC-Adresse hat der Router 192.168.10.1?</p>
+              <div class="linien" style="--n:1"></div>
+              <p>b) Welche Einträge hat der Client per ARP gelernt? Woran erkennst Du sie?</p>
+              <div class="linien" style="--n:2"></div>
+            </div>
+          </div>
+          <p style="line-height:2.2">c) Löscht als Administrator den Cache (<code>arp -d *</code>), startet Wireshark mit dem Filter <code>arp</code>, pingt Euch gegenseitig an und zeigt <code>arp -a</code>.<br>Neuer Eintrag: IP <span class="luecke" style="--b:34mm"></span> MAC <span class="luecke" style="--b:44mm"></span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 32 -->
+<section class="seite" data-nr="32">
+  <header class="kopf"><span class="wo"><b>2.4</b> ARP</span><span>Etappe 2 · Geräte verbinden</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">4</div>
+      <div>
+        <div class="a-kopf"><h3>Erster ping von A nach B</h3><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>A und B aus dem Kasten hängen am selben Switch, die ARP-Caches sind leer. Nummeriere von 1 bis 7.</p>
+          <table class="ausfuellen" style="--h:5.5mm">
+            <tr><td style="width:10mm"></td><td>B sendet einen ARP-Reply als Unicast an A.</td></tr>
+            <tr><td></td><td>A sucht in seinem ARP-Cache nach 192.168.10.42 und findet nichts.</td></tr>
+            <tr><td></td><td>Der Switch flutet den Request an alle Ports außer dem Eingangsport.</td></tr>
+            <tr><td></td><td>A speichert die MAC-Adresse von B in seinem ARP-Cache.</td></tr>
+            <tr><td></td><td>A sendet einen ARP-Request als Broadcast.</td></tr>
+            <tr><td></td><td>A sendet die ping-Anfrage (ICMP) an die MAC-Adresse von B.</td></tr>
+            <tr><td></td><td>B erkennt seine IP-Adresse und merkt sich die MAC-Adresse von A.</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">5</div>
+      <div>
+        <div class="a-kopf"><h3>Ziel im Internet</h3><span class="chip buero">Am Büro</span><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>PC A (<code>192.168.10.23</code>) ruft eine Webseite auf einem Server im Internet auf (<code>203.0.113.80</code>). Sein Standardgateway ist der Router <code>192.168.10.1</code>. Der ARP-Cache von A ist leer.</p>
+          <table class="ausfuellen" style="--h:6.6mm">
+            <tr><td style="width:80mm">Nach welcher IP-Adresse fragt A per ARP?</td><td></td></tr>
+            <tr><td>Wessen MAC-Adresse steht als Ziel im Frame?</td><td></td></tr>
+            <tr><td>Welche IP-Adresse steht als Ziel im IP-Paket?</td><td></td></tr>
+          </table>
+          <p>Erkläre, warum A nicht nach der MAC-Adresse des Webservers fragt.</p>
+          <div class="linien" style="--n:2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">6</div>
+      <div>
+        <div class="a-kopf"><h3>Etwas stimmt nicht</h3><span class="stufe s3"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <div class="zwei" style="grid-template-columns:92mm 1fr;gap:4mm;align-items:start">
+<div class="term" style="font-size:7.2pt">C:\&gt; arp -a
+  Internetadresse    Physische Adresse   Typ
+  192.168.10.1       <b>a4-6b-b6-0c-71-d9</b>   dynamisch
+  192.168.10.10      d8-9e-f3-10-44-2c   dynamisch
+  192.168.10.66      <b>a4-6b-b6-0c-71-d9</b>   dynamisch</div>
+            <div>
+              <p class="klein">Gestern stand beim Router noch <code>b0-4e-26-71-3a-01</code>. Erkläre, was passiert ist (ARP-Spoofing) und was der Angreifer jetzt tun kann. Nenne eine Gegenmaßnahme.</p>
+              <div class="linien" style="--n:1"></div>
+            </div>
+          </div>
+          <div class="linien" style="--n:2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pruefung">
+      <span class="punkte">4 Punkte</span>
+      <span class="label">Wie in der Prüfung</span>
+      <p>Beschreiben Sie, wie ein Client erstmals die MAC-Adresse des Netzwerkdruckers ermittelt.</p>
+      <div class="linien" style="--n:3"></div>
+    </div>
+
+    <div class="zwei" style="margin-top:auto">
+      <div class="wortschatz">
+        <span class="label dunkel">Fachwortschatz</span>
+        <table>
+          <tr><td>Adressauflösung</td><td>address resolution</td></tr>
+          <tr><td>Anfrage, Antwort</td><td>request, reply</td></tr>
+          <tr><td>Zwischenspeicher</td><td>cache</td></tr>
+          <tr><td>Standardgateway</td><td>default gateway</td></tr>
+          <tr><td>gefälschte ARP-Antworten</td><td>ARP spoofing</td></tr>
+        </table>
+      </div>
+      <div class="kann">
+        <span class="label dunkel">Das kann ich</span>
+        <table>
+          <tr><td>erklären, wozu ARP dient</td><td class="ref">1</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Request und Reply beschreiben</td><td class="ref">2, 4, P</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>den ARP-Cache lesen</td><td class="ref">3</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Ziele im fremden Netz erklären</td><td class="ref">5</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Kür: ARP-Spoofing erkennen</td><td class="ref">6</td><td class="hak"><span class="box"></span></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="weiter"><span class="leise" style="border:none;padding:0;background:none">Weiter</span><i>›</i><span>Wireshark-Mitschnitt</span><i>›</i><span>Selbstüberprüfung</span><i>›</i><span class="ziel">Kompetenznachweis</span></div>
+  </div>
+  <footer class="fuss"></footer>
+</section>

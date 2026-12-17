@@ -1,0 +1,253 @@
+<!-- ================================================================ 23 -->
+<section class="seite" data-nr="23">
+  <header class="kopf"><span class="wo"><b>2.1</b> Schichtenmodelle</span><span>Etappe 2 · Geräte verbinden</span></header>
+  <div class="inhalt">
+    <div class="thema-kopf">
+      <div>
+        <div class="nr">THEMA 2.1</div>
+        <h1>Schichtenmodelle<span class="cursor">_</span></h1>
+        <p class="kurz">Wie OSI- und TCP/IP-Modell die Kommunikation in Schichten ordnen und wie Daten beim Senden verpackt werden.</p>
+      </div>
+      <div class="buffet">
+        <div><span class="label dunkel">Im Lernbuffet</span>
+          <ul><li>Infoseite</li><li>Video</li><li>Input (freiwillig)</li><li>Wireshark-Mitschnitt</li><li>Selbstüberprüfung</li></ul>
+        </div>
+        <div class="qr">QR<br>zum<br>Thema</div>
+      </div>
+    </div>
+
+    <div class="blick">
+      <span class="label">Auf einen Blick</span>
+      <table class="ausfuellen" style="--h:auto;font-size:8pt;background:#FFFFFF">
+        <tr><th class="mitte" style="width:9mm">Nr.</th><th>OSI-Schicht</th><th>TCP/IP-Schicht</th><th>Dateneinheit (PDU)</th><th>Beispiele</th></tr>
+        <tr><td class="geg mitte"><b>7</b></td><td style="padding:.9mm 1.6mm">Anwendungsschicht</td><td rowspan="3">Anwendungsschicht</td><td rowspan="3">Daten</td><td rowspan="3">HTTP, DNS, DHCP</td></tr>
+        <tr><td class="geg mitte"><b>6</b></td><td style="padding:.9mm 1.6mm">Darstellungsschicht</td></tr>
+        <tr><td class="geg mitte"><b>5</b></td><td style="padding:.9mm 1.6mm">Sitzungsschicht</td></tr>
+        <tr><td class="geg mitte"><b>4</b></td><td style="padding:.9mm 1.6mm">Transportschicht</td><td>Transportschicht</td><td>Segment, bei UDP Datagramm</td><td>TCP, UDP · Portnummern</td></tr>
+        <tr><td class="geg mitte"><b>3</b></td><td style="padding:.9mm 1.6mm">Vermittlungsschicht</td><td>Internetschicht</td><td>Paket</td><td>IPv4, IPv6, ICMP · Router</td></tr>
+        <tr><td class="geg mitte"><b>2</b></td><td style="padding:.9mm 1.6mm">Sicherungsschicht</td><td rowspan="2">Netzzugangsschicht</td><td>Frame</td><td>Ethernet, WLAN · Switch</td></tr>
+        <tr><td class="geg mitte"><b>1</b></td><td style="padding:.9mm 1.6mm">Bitübertragungsschicht</td><td>Bit</td><td>Kabel, Stecker, Funk</td></tr>
+      </table>
+      <ul style="margin-top:1.6mm">
+        <li><b>Kapselung:</b> Beim Senden setzt jede Schicht ihre Steuerdaten als <b>Header</b> vor die Daten der Schicht darüber; Schicht 2 hängt zusätzlich einen <b>Trailer</b> an. Beim Empfänger nimmt jede Schicht ihren Teil wieder ab: <b>Entkapselung</b>.</li>
+        <li>Jede Schicht nutzt die Dienste der Schicht darunter und „spricht“ mit derselben Schicht auf der Gegenseite. Das <b>OSI-Modell</b> ist das Referenzmodell zum Beschreiben und für die Fehlersuche; das <b>TCP/IP-Modell</b> beschreibt die Protokolle, mit denen das Internet tatsächlich arbeitet.</li>
+        <li>Merkspruch von 7 nach 1: „<b>A</b>lle <b>d</b>eutschen <b>S</b>tudenten <b>t</b>rinken <b>v</b>erschiedene <b>S</b>orten <b>B</b>ier.“</li>
+      </ul>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">1</div>
+      <div>
+        <div class="a-kopf"><h3>Welche Schicht ist zuständig?</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <table class="ausfuellen" style="--h:6.4mm">
+            <tr><th>Aufgabe</th><th class="mitte" style="width:10mm">Nr.</th><th style="width:38mm">OSI-Schicht</th></tr>
+            <tr><td>a) bringt Bits als elektrische Signale, Licht oder Funkwellen auf das Medium</td><td></td><td></td></tr>
+            <tr><td>b) sucht über mehrere Netze den Weg zum Ziel, nutzt IP-Adressen</td><td></td><td></td></tr>
+            <tr><td>c) stellt Programmen Dienste bereit, z. B. eine Webseite abrufen</td><td></td><td></td></tr>
+            <tr><td>d) adressiert Geräte im selben Netz, erkennt fehlerhafte Frames</td><td></td><td></td></tr>
+            <tr><td>e) übergibt Daten über Portnummern an das richtige Programm</td><td></td><td></td></tr>
+            <tr><td>f) bringt Daten in ein gemeinsames Format, z. B. Zeichenkodierung</td><td></td><td></td></tr>
+            <tr><td>g) baut eine Sitzung zwischen zwei Programmen auf und beendet sie</td><td></td><td></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">2</div>
+      <div>
+        <div class="a-kopf"><h3>Was gehört auf welche Schicht?</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Schreibe die Nummer der OSI-Schicht in das Kästchen.</p>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.8mm;font-size:8.4pt">
+            <div style="border:1px solid #CBD3DD;border-radius:1.5mm;padding:1mm 1mm 1mm 2mm;display:flex;justify-content:space-between;align-items:center">HTTPS<span class="box" style="width:6mm;height:6mm"></span></div>
+            <div style="border:1px solid #CBD3DD;border-radius:1.5mm;padding:1mm 1mm 1mm 2mm;display:flex;justify-content:space-between;align-items:center">Switch<span class="box" style="width:6mm;height:6mm"></span></div>
+            <div style="border:1px solid #CBD3DD;border-radius:1.5mm;padding:1mm 1mm 1mm 2mm;display:flex;justify-content:space-between;align-items:center">UDP<span class="box" style="width:6mm;height:6mm"></span></div>
+            <div style="border:1px solid #CBD3DD;border-radius:1.5mm;padding:1mm 1mm 1mm 2mm;display:flex;justify-content:space-between;align-items:center">Lichtwellenleiter<span class="box" style="width:6mm;height:6mm"></span></div>
+            <div style="border:1px solid #CBD3DD;border-radius:1.5mm;padding:1mm 1mm 1mm 2mm;display:flex;justify-content:space-between;align-items:center">IP-Adresse<span class="box" style="width:6mm;height:6mm"></span></div>
+            <div style="border:1px solid #CBD3DD;border-radius:1.5mm;padding:1mm 1mm 1mm 2mm;display:flex;justify-content:space-between;align-items:center">MAC-Adresse<span class="box" style="width:6mm;height:6mm"></span></div>
+            <div style="border:1px solid #CBD3DD;border-radius:1.5mm;padding:1mm 1mm 1mm 2mm;display:flex;justify-content:space-between;align-items:center">DNS<span class="box" style="width:6mm;height:6mm"></span></div>
+            <div style="border:1px solid #CBD3DD;border-radius:1.5mm;padding:1mm 1mm 1mm 2mm;display:flex;justify-content:space-between;align-items:center">Router<span class="box" style="width:6mm;height:6mm"></span></div>
+            <div style="border:1px solid #CBD3DD;border-radius:1.5mm;padding:1mm 1mm 1mm 2mm;display:flex;justify-content:space-between;align-items:center">Portnummer<span class="box" style="width:6mm;height:6mm"></span></div>
+            <div style="border:1px solid #CBD3DD;border-radius:1.5mm;padding:1mm 1mm 1mm 2mm;display:flex;justify-content:space-between;align-items:center">RJ45-Stecker<span class="box" style="width:6mm;height:6mm"></span></div>
+            <div style="border:1px solid #CBD3DD;border-radius:1.5mm;padding:1mm 1mm 1mm 2mm;display:flex;justify-content:space-between;align-items:center">ICMP (ping)<span class="box" style="width:6mm;height:6mm"></span></div>
+            <div style="border:1px solid #CBD3DD;border-radius:1.5mm;padding:1mm 1mm 1mm 2mm;display:flex;justify-content:space-between;align-items:center">Ethernet-Frame<span class="box" style="width:6mm;height:6mm"></span></div>
+            <div style="border:1px solid #CBD3DD;border-radius:1.5mm;padding:1mm 1mm 1mm 2mm;display:flex;justify-content:space-between;align-items:center">TCP<span class="box" style="width:6mm;height:6mm"></span></div>
+            <div style="border:1px solid #CBD3DD;border-radius:1.5mm;padding:1mm 1mm 1mm 2mm;display:flex;justify-content:space-between;align-items:center">IPv6<span class="box" style="width:6mm;height:6mm"></span></div>
+            <div style="border:1px solid #CBD3DD;border-radius:1.5mm;padding:1mm 1mm 1mm 2mm;display:flex;justify-content:space-between;align-items:center">Zeichenkodierung UTF-8<span class="box" style="width:6mm;height:6mm"></span></div>
+            <div style="border:1px solid #CBD3DD;border-radius:1.5mm;padding:1mm 1mm 1mm 2mm;display:flex;justify-content:space-between;align-items:center">Medienkonverter<span class="box" style="width:6mm;height:6mm"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 24 -->
+<section class="seite" data-nr="24">
+  <header class="kopf"><span class="wo"><b>2.1</b> Schichtenmodelle</span><span>Etappe 2 · Geräte verbinden</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">3</div>
+      <div>
+        <div class="a-kopf"><h3>Kapselung beim Senden</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Ein Client fordert eine Webseite an. Beschrifte in jeder Zeile das neue Feld (amber umrandet) und schreibe rechts den Namen der Dateneinheit. Die erste Zeile ist ein Beispiel.</p>
+          <svg viewBox="0 0 180 54" style="width:150mm;height:auto;display:block">
+            <g font-size="3.4" font-weight="700" fill="#0B0F14">
+              <text x="0" y="7.3">Schicht 7–5</text><text x="0" y="17.3">Schicht 4</text><text x="0" y="27.3">Schicht 3</text><text x="0" y="37.3">Schicht 2</text><text x="0" y="47.3">Schicht 1</text>
+            </g>
+            <path d="M33 4 V47" stroke="#5B6573" stroke-width=".7" marker-end="url(#spitze)"/>
+            <text x="35" y="28" font-size="2.8" fill="#5B6573" transform="rotate(90 35 28)" text-anchor="middle">Senden</text>
+            <g stroke="#0B0F14" stroke-width=".6">
+              <rect x="112" y="1.5" width="22" height="7.5" fill="#F4F6F8"/>
+              <rect x="112" y="11.5" width="22" height="7.5" fill="#F4F6F8"/>
+              <rect x="90" y="21.5" width="22" height="7.5" fill="#F4F6F8"/><rect x="112" y="21.5" width="22" height="7.5" fill="#F4F6F8"/>
+              <rect x="68" y="31.5" width="22" height="7.5" fill="#F4F6F8"/><rect x="90" y="31.5" width="22" height="7.5" fill="#F4F6F8"/><rect x="112" y="31.5" width="22" height="7.5" fill="#F4F6F8"/>
+            </g>
+            <g stroke="#E08A00" stroke-width="1.1" fill="#FFFFFF">
+              <rect x="90" y="11.5" width="22" height="7.5"/>
+              <rect x="68" y="21.5" width="22" height="7.5"/>
+              <rect x="46" y="31.5" width="22" height="7.5"/><rect x="134" y="31.5" width="18" height="7.5"/>
+            </g>
+            <g font-size="3.2" text-anchor="middle" fill="#0B0F14">
+              <text x="123" y="6.4">Daten</text><text x="123" y="16.4">Daten</text><text x="123" y="26.4">Daten</text><text x="123" y="36.4">Daten</text>
+            </g>
+            <text x="99" y="47.4" font-size="3.6" text-anchor="middle" letter-spacing=".9" fill="#0B0F14">0110100101110010100110…</text>
+            <g stroke="#9AA3AE" stroke-width=".4"><path d="M157 8 H180 M157 18 H180 M157 28 H180 M157 38 H180 M157 48 H180"/></g>
+            <text x="158" y="6.8" font-size="3.2" fill="#5B6573" font-style="italic">Daten</text>
+          </svg>
+          <p>Welche Schicht hängt als einzige auch hinten etwas an? Wie heißt dieses Feld, und wozu dient es?</p>
+          <div class="linien" style="--n:1"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">4</div>
+      <div>
+        <div class="a-kopf"><h3>Entkapselung beim Empfänger</h3><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Die Antwort mit der Webseite kommt beim Client an. Nummeriere die Schritte von 1 bis 5.</p>
+          <table class="ausfuellen" style="--h:6.4mm">
+            <tr><td style="width:10mm"></td><td>Der Browser zeigt die Webseite an.</td></tr>
+            <tr><td></td><td>Die Netzwerkkarte empfängt Signale und setzt daraus Bits zusammen.</td></tr>
+            <tr><td></td><td>Die Transportschicht liest den Zielport, entfernt den TCP-Header und übergibt die Daten an den Browser.</td></tr>
+            <tr><td></td><td>Die Sicherungsschicht prüft Ziel-MAC-Adresse und Prüfsumme und entfernt Header und Trailer.</td></tr>
+            <tr><td></td><td>Die Vermittlungsschicht prüft die Ziel-IP-Adresse und entfernt den IP-Header.</td></tr>
+          </table>
+          <p>Was macht die Sicherungsschicht mit einem Frame, dessen Ziel-MAC-Adresse weder die eigene noch die Broadcastadresse ist?</p>
+          <div class="linien" style="--n:1"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">5</div>
+      <div>
+        <div class="a-kopf"><h3>Schichten im Mitschnitt</h3><span class="chip">Zu zweit</span><span class="chip praxis">Praxis</span><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Ein Client ruft eine Testseite im Übungsbüro auf (unverschlüsselt). Wireshark zeigt zu einem Frame:</p>
+<div class="term">&gt; Frame 27: 543 bytes on wire (4344 bits), 543 bytes captured (4344 bits)
+&gt; Ethernet II, Src: 3c:52:a1:4e:07:1b, Dst: d8:9e:f3:10:44:2c
+&gt; Internet Protocol Version 4, Src: 192.168.10.23, Dst: 192.168.10.10
+&gt; Transmission Control Protocol, Src Port: 51734, Dst Port: 80, Seq: 1, Ack: 1, Len: 489
+&gt; Hypertext Transfer Protocol</div>
+          <p>a) Ordne jede Zeile zu und notiere, welche Adressen oder Nummern darin stehen.</p>
+          <table class="ausfuellen" style="--h:6.3mm">
+            <tr><th style="width:48mm">Zeile</th><th class="mitte" style="width:24mm">OSI-Schicht</th><th style="width:30mm">TCP/IP-Schicht</th><th>Adressen oder Nummern</th></tr>
+            <tr><td>Frame</td><td></td><td></td><td></td></tr>
+            <tr><td>Ethernet II</td><td></td><td></td><td></td></tr>
+            <tr><td>Internet Protocol Version 4</td><td></td><td></td><td></td></tr>
+            <tr><td>Transmission Control Protocol</td><td></td><td></td><td></td></tr>
+            <tr><td>Hypertext Transfer Protocol</td><td></td><td></td><td></td></tr>
+          </table>
+          <p>b) Schneidet selbst mit: Wireshark starten, eine Seite aufrufen, einen Frame anklicken. Welche Protokolle seht Ihr von oben nach unten?</p>
+          <div class="linien" style="--n:1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 25 -->
+<section class="seite" data-nr="25">
+  <header class="kopf"><span class="wo"><b>2.1</b> Schichtenmodelle</span><span>Etappe 2 · Geräte verbinden</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">6</div>
+      <div>
+        <div class="a-kopf"><h3>Fehlersuche Schicht für Schicht</h3><span class="chip buero">Am Büro</span><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Bei der Inbetriebnahme im Büro fallen Fehler auf. Auf welcher OSI-Schicht liegt jeweils das Problem?</p>
+          <table class="ausfuellen" style="--h:6.4mm">
+            <tr><th>Beobachtung</th><th class="mitte" style="width:22mm">Schicht</th></tr>
+            <tr><td>a) Am Arbeitsplatz 7 leuchtet die Link-LED nicht, das Patchkabel steckt nur halb.</td><td></td></tr>
+            <tr><td>b) Der Browser meldet „404 – Seite nicht gefunden“.</td><td></td></tr>
+            <tr><td>c) Ein Client hat eine IP-Adresse aus einem fremden Netz und erreicht den Router nicht.</td><td></td></tr>
+            <tr><td>d) Die Firewall des Servers lässt keine Anfragen an Port 443 durch.</td><td></td></tr>
+            <tr><td>e) Der Switch verwirft am Druckerport viele Frames, weil die Prüfsumme nicht stimmt.</td><td></td></tr>
+          </table>
+          <p>Erkläre, warum man bei der Fehlersuche oft bei Schicht 1 beginnt.</p>
+          <div class="linien" style="--n:2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">7</div>
+      <div>
+        <div class="a-kopf"><h3>Wie viel Verpackung?</h3><span class="chip">Rechner</span><span class="stufe s3"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>TCP-Header 20 Byte, IP-Header 20 Byte, Ethernet-Header 14 Byte, FCS 4 Byte. Ein Frame hat mindestens 64 Byte; zu kurze Nutzdaten werden aufgefüllt. Berechne die Größen und den Anteil der Anwendungsdaten am Frame.</p>
+          <table class="ausfuellen" style="--h:7.4mm">
+            <tr><th>Anwendungsdaten</th><th>Segment</th><th>Paket</th><th>Frame</th><th>Anteil Anwendungsdaten</th></tr>
+            <tr><td class="geg">a) 1460 Byte (Teil einer Datei)</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="geg">b) 1 Byte (ein Tastendruck)</td><td></td><td></td><td></td><td></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="pruefung">
+      <span class="punkte">6 Punkte</span>
+      <span class="label">Wie in der Prüfung</span>
+      <p class="situation">Ein neuer Auszubildender fragt bei der Inbetriebnahme des Büronetzes, wozu man das OSI-Modell braucht.</p>
+      <p>a) Nennen Sie zwei Vorteile eines Schichtenmodells. <span class="leise">(2 Punkte)</span></p>
+      <div class="linien" style="--n:2"></div>
+      <p>b) Erläutern Sie am Beispiel eines Ethernet-Frames, was man unter Kapselung versteht. <span class="leise">(2 Punkte)</span></p>
+      <div class="linien" style="--n:2"></div>
+      <p>c) Nennen Sie für Switch und Router jeweils die OSI-Schicht und die Adressart, die das Gerät auswertet. <span class="leise">(2 Punkte)</span></p>
+      <div class="linien" style="--n:1"></div>
+    </div>
+
+    <div class="zwei" style="margin-top:auto">
+      <div class="wortschatz">
+        <span class="label dunkel">Fachwortschatz</span>
+        <table>
+          <tr><td>Schichtenmodell</td><td>layer model</td></tr>
+          <tr><td>Bitübertragungsschicht</td><td>physical layer</td></tr>
+          <tr><td>Sicherungsschicht</td><td>data link layer</td></tr>
+          <tr><td>Vermittlungsschicht</td><td>network layer</td></tr>
+          <tr><td>Kapselung</td><td>encapsulation</td></tr>
+          <tr><td>Dateneinheit</td><td>protocol data unit (PDU)</td></tr>
+        </table>
+      </div>
+      <div class="kann">
+        <span class="label dunkel">Das kann ich</span>
+        <table>
+          <tr><td>die Schichten von OSI und TCP/IP nennen</td><td class="ref">1</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Protokolle, Adressen und Geräte zuordnen</td><td class="ref">2, 5, P</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Kapselung und Entkapselung beschreiben</td><td class="ref">3, 4, P</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Fehler der passenden Schicht zuordnen</td><td class="ref">6</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Kür: den Platzbedarf berechnen</td><td class="ref">7</td><td class="hak"><span class="box"></span></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="weiter"><span class="leise" style="border:none;padding:0;background:none">Weiter</span><i>›</i><span>Mitschnitt mit Wireshark</span><i>›</i><span>Selbstüberprüfung</span><i>›</i><span class="ziel">Kompetenznachweis</span></div>
+  </div>
+  <footer class="fuss"></footer>
+</section>

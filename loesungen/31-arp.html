@@ -1,0 +1,15 @@
+<h3>2.4 ARP (S. 31–32)</h3>
+<div class="l"><b class="n">1</b> MAC-Adresse · IP-Adresse · alle Geräte im Netz (Broadcast an ff:ff:ff:ff:ff:ff) · den Fragenden (Unicast) · ARP-Cache</div>
+<div class="l"><b class="n">2</b>
+  <table>
+    <tr><th></th><th>Request</th><th>Reply</th></tr>
+    <tr><td>sendet</td><td>PC A</td><td>PC B</td></tr>
+    <tr><td>Ziel-MAC</td><td>ff:ff:ff:ff:ff:ff</td><td>3c:52:a1:4e:07:1b</td></tr>
+    <tr><td>Art</td><td>Broadcast</td><td>Unicast</td></tr>
+    <tr><td>bekommen</td><td>alle Geräte im Netz</td><td>nur PC A</td></tr>
+  </table></div>
+<div class="l"><b class="n">3</b> a) b0-4e-26-71-3a-01 b) 192.168.10.1, 192.168.10.10 und 192.168.10.42: Typ „dynamisch“. Diese Einträge stammen aus ARP und verfallen wieder. Die statischen Einträge (Broadcast 192.168.10.255 und die Multicast-Adresse 224.0.0.22) legt das Betriebssystem selbst an. c) Kontrolle zu zweit: Die MAC-Adresse im Cache muss mit der „Physischen Adresse“ aus <code>ipconfig /all</code> beim Partner übereinstimmen. Antwortet der ping nicht, blockiert oft die Firewall des Partners eingehende Echoanforderungen; Request und Reply von ARP sind trotzdem im Mitschnitt zu sehen.</div>
+<div class="l"><b class="n">4</b> Reihenfolge der Zeilen von oben: 5 · 1 · 3 · 6 · 2 · 7 · 4</div>
+<div class="l"><b class="n">5</b> 192.168.10.1 (Standardgateway) · die MAC-Adresse des Routers · 203.0.113.80. ARP wirkt nur im eigenen Netz: Der Request ist ein Broadcast, und Router leiten keine Broadcasts weiter. Der Webserver würde die Frage nie bekommen. Ein Frame kommt immer nur bis zum nächsten Gerät im selben Netz; deshalb geht er an den Router, der das Paket weiterleitet. Die Ziel-IP-Adresse bleibt auf dem ganzen Weg gleich, die MAC-Adressen wechseln bei jedem Hop.</div>
+<div class="l"><b class="n">6</b> Router (192.168.10.1) und das Gerät 192.168.10.66 haben dieselbe MAC-Adresse. Der Angreifer hat gefälschte ARP-Replies geschickt („192.168.10.1 ist bei a4-6b-b6-0c-71-d9“). ARP prüft nicht, ob eine Antwort echt ist; der Client hat den Eintrag überschrieben. Jetzt gehen alle Frames für das Internet an den Angreifer. Er kann mitlesen, Daten verändern und weiterleiten (Man-in-the-Middle) oder die Verbindung blockieren. Gegenmaßnahmen, eine genügt: Dynamic ARP Inspection auf einem verwaltbaren Switch · fester ARP-Eintrag für das Gateway · Verschlüsselung (HTTPS, VPN) gegen das Mitlesen · Überwachung mit einem Erkennungsprogramm.</div>
+<div class="l"><b class="n">P</b> Der Client sucht die IP-Adresse des Druckers in seinem ARP-Cache und findet keinen Eintrag (1). Er sendet einen ARP-Request als Broadcast (Ziel-MAC FF-FF-FF-FF-FF-FF) mit der IP-Adresse des Druckers (1). Nur der Drucker antwortet mit einem ARP-Reply als Unicast und nennt seine MAC-Adresse (1). Der Client speichert die Zuordnung im ARP-Cache und schickt den Druckauftrag an diese MAC-Adresse (1).</div>

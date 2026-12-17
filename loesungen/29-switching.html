@@ -1,0 +1,17 @@
+<h3>2.3 Switching (S. 29–30)</h3>
+<div class="l"><b class="n">1</b> Quell-MAC-Adresse · Ziel-MAC-Adresse · alle Ports außer dem, an dem er ankam · flutet er ihn ebenfalls an alle Ports außer dem Eingangsport</div>
+<div class="l"><b class="n">2</b>
+  <table>
+    <tr><th>Nr.</th><th>neuer Eintrag</th><th>sendet an</th></tr>
+    <tr><td>1</td><td>A an Port 1</td><td>2, 3, 4 (B unbekannt, fluten)</td></tr>
+    <tr><td>2</td><td>B an Port 2</td><td>1</td></tr>
+    <tr><td>3</td><td>C an Port 3</td><td>1, 2, 4 (Broadcast)</td></tr>
+    <tr><td>4</td><td>keiner (A wird aufgefrischt)</td><td>2, 3, 4 (D unbekannt)</td></tr>
+    <tr><td>5</td><td>D an Port 4</td><td>1</td></tr>
+    <tr><td>6</td><td>keiner (B wird aufgefrischt)</td><td>3</td></tr>
+  </table></div>
+<div class="l"><b class="n">3</b> <b>Store-and-Forward:</b> nach dem ganzen Frame · prüft FCS: ja · Vorteil: fehlerhafte Frames werden verworfen; Ports mit verschiedener Geschwindigkeit möglich · Nachteil: größte Verzögerung, sie wächst mit der Framegröße. <b>Fragment-Free:</b> nach den ersten 64 Byte · FCS: nein · Vorteil: Bruchstücke aus Kollisionen (kürzer als 64 Byte) werden ausgefiltert, schneller als Store-and-Forward · Nachteil: andere fehlerhafte Frames laufen weiter. <b>Cut-Through:</b> nach der Ziel-MAC-Adresse (den ersten 6 Byte nach Präambel und SFD) · FCS: nein · Vorteil: geringste Verzögerung · Nachteil: fehlerhafte Frames werden weitergeleitet. In Büro-Switches ist heute Store-and-Forward üblich.</div>
+<div class="l"><b class="n">4</b> a) 8: jede Verbindung zwischen einem Switch-Port und einem Gerät (Router–S1, 3 PCs an S1, Router–S2, 2 PCs und Drucker an S2). b) 2. c) Der Router leitet Broadcasts nicht weiter; jeder seiner Anschlüsse begrenzt eine eigene Broadcastdomäne (S1 mit seinen Geräten, S2 mit seinen Geräten).</div>
+<div class="l"><b class="n">5</b> a) Ja: 24 RJ45-Ports für 21 Anschlüsse, dazu 4 SFP+-Steckplätze. Den Server am besten an einen 10G-SFP+-Port (mit passendem Modul oder Kabel), weil alle gleichzeitig auf ihn zugreifen; ein RJ45-Port bleibt dann zusätzlich frei. b) PoE+: Der Access Point im Besprechungsraum bekommt seinen Strom über das Netzwerkkabel, ohne eigenes Netzteil an der Decke. IEEE 802.3az (Energy Efficient Ethernet): Ports gehen in Pausen ohne Datenverkehr in einen Stromsparmodus; das senkt den Verbrauch. c) 12 W · 24 h · 365 = 105 120 Wh ≈ 105,1 kWh; 105,12 kWh · 0,30 €/kWh ≈ 31,54 € im Jahr. Zum Vergleich: dauerhaft 21 W wären 183,96 kWh ≈ 55,19 €.</div>
+<div class="l"><b class="n">6</b> Die MAC-Tabelle läuft voll (hier 16 000 Einträge). Echte Geräte, deren Einträge verfallen oder die neu dazukommen, finden keinen Platz mehr. Für deren Ziel-MAC-Adressen kennt der Switch keinen Port und flutet die Frames an alle Ports, auch an den Port des Angreifers. Der Switch verhält sich dann wie ein Hub; der Angreifer liest mit Wireshark mit. Port Security begrenzt die Zahl der MAC-Adressen je Port (z. B. eine) oder lässt nur bekannte Adressen zu. Bei einem Verstoß verwirft der Switch die Frames oder schaltet den Port ab.</div>
+<div class="l"><b class="n">P</b> Der Switch liest die Ziel-MAC-Adresse und sucht sie in seiner MAC-Tabelle (1). Ist sie eingetragen, sendet er den Frame nur an diesen Port (1). Ist sie unbekannt, flutet er den Frame an alle Ports außer dem Eingangsport (1). Broadcasts an FF-FF-FF-FF-FF-FF sendet er immer an alle Ports außer dem Eingangsport (1). Nebenbei lernt er aus der Quell-MAC-Adresse, an welchem Port der Absender hängt.</div>

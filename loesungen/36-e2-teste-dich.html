@@ -1,0 +1,17 @@
+<h3>Teste Dich: Etappe 2 (S. 36–37)</h3>
+<div class="l"><b class="n">T1</b> 4 Transportschicht – Segment · 3 Vermittlungsschicht – Paket · 2 Sicherungsschicht – Frame (Rahmen) · 1 Bitübertragungsschicht – Bit</div>
+<div class="l"><b class="n">T2</b> Switch 2 · Router 3 · Patchkabel 1 · HTTP 7 · TCP 4 · IPv4 3</div>
+<div class="l"><b class="n">T3</b> a) Ziel-MAC · Quell-MAC · Typ · Nutzdaten · FCS b) 64 · 1518 · 1500 c) a4-6b-b6 (die ersten drei Byte) · 48 Bit</div>
+<div class="l"><b class="n">T4</b>
+  <table>
+    <tr><th>Frame</th><th>neuer Eintrag</th><th>sendet an</th></tr>
+    <tr><td>A an C</td><td>A – Port 1</td><td>Port 2 und 3 (C noch unbekannt, fluten)</td></tr>
+    <tr><td>C an A</td><td>C – Port 3</td><td>Port 1</td></tr>
+    <tr><td>B an ff:ff:ff:ff:ff:ff</td><td>B – Port 2</td><td>Port 1 und 3 (Broadcast)</td></tr>
+  </table></div>
+<div class="l"><b class="n">T5</b> ff:ff:ff:ff:ff:ff · Unicast · Drucker · 192.168.10.1 (Standardgateway, denn 203.0.113.80 liegt in einem fremden Netz)</div>
+<div class="l"><b class="n">T6</b> a) 1, 6, 11 (auch richtig: 1, 5, 9, 13) b) 802.11ax c) WPA3, z. B. WPA3-Personal mit langer Passphrase d) Gastnetz</div>
+<div class="l"><b class="n">T7</b> a) Schicht 2: Der Switch wertet nur die MAC-Adressen aus; EtherType, IP-Header und TCP lässt er unverändert. b) Per ARP: aus dem ARP-Cache oder durch Request (Broadcast) und Reply des Servers. c) Er flutet den Frame an alle Ports außer Port 5. d) Schicht 4 (Transportschicht, TCP); der Port bestimmt, welches Programm die Daten bekommt, hier der Webserver (Schicht 7).</div>
+
+<h3>So wertest Du aus</h3>
+<div class="l">Trage jeden Fehler in die Tabelle „Meine Fehler“ ein. Fehler beim Auswendigwissen (Schichtnamen, Framegrößen, Standards) verschwinden mit Wiederholung, z. B. mit dem Merkspruch von S. 23. Fehler beim Ablauf (Switch, ARP, T7) klärst Du besser mit der Simulation oder einem eigenen Mitschnitt, bevor Du den Leistungsnachweis „Schichtenmodelle“ schreibst.</div>

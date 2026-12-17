@@ -1,0 +1,280 @@
+<!-- ================================================================ 26 -->
+<section class="seite" data-nr="26">
+  <header class="kopf"><span class="wo"><b>2.2</b> Ethernet</span><span>Etappe 2 · Geräte verbinden</span></header>
+  <div class="inhalt">
+    <div class="thema-kopf">
+      <div>
+        <div class="nr">THEMA 2.2</div>
+        <h1>Ethernet<span class="cursor">_</span></h1>
+        <p class="kurz">Wie ein Ethernet-Frame aufgebaut ist, was in einer MAC-Adresse steckt und wie zwei Geräte Geschwindigkeit und Duplex aushandeln.</p>
+      </div>
+      <div class="buffet">
+        <div><span class="label dunkel">Im Lernbuffet</span>
+          <ul><li>Infoseite Ethernet</li><li>Video</li><li>Input (freiwillig)</li><li>Wireshark-Mitschnitt</li><li>Selbstüberprüfung</li></ul>
+        </div>
+        <div class="qr">QR<br>zum<br>Thema</div>
+      </div>
+    </div>
+
+    <div class="blick">
+      <span class="label">Auf einen Blick</span>
+      <svg viewBox="0 0 180 33" style="width:100%;height:auto;display:block;margin:.6mm 0 1.4mm">
+        <g stroke="#0B0F14" stroke-width=".6">
+          <rect x="2" y="8" width="22" height="9" fill="#F4F6F8" stroke-dasharray="1.4 .9"/>
+          <rect x="24" y="8" width="10" height="9" fill="#F4F6F8" stroke-dasharray="1.4 .9"/>
+          <rect x="34" y="8" width="25" height="9" fill="#FFFFFF"/>
+          <rect x="59" y="8" width="25" height="9" fill="#FFFFFF"/>
+          <rect x="84" y="8" width="17" height="9" fill="#FFFFFF"/>
+          <rect x="101" y="8" width="58" height="9" fill="#FFD470"/>
+          <rect x="159" y="8" width="19" height="9" fill="#FFFFFF"/>
+        </g>
+        <g font-size="3.1" text-anchor="middle" fill="#0B0F14">
+          <text x="13" y="13.6">Präambel</text><text x="29" y="13.6">SFD</text><text x="46.5" y="13.6" font-weight="700">Ziel-MAC</text><text x="71.5" y="13.6" font-weight="700">Quell-MAC</text>
+          <text x="92.5" y="13.6">EtherType</text><text x="130" y="13.6" font-weight="700">Nutzdaten (z. B. IP-Paket)</text><text x="168.5" y="13.6">FCS</text>
+        </g>
+        <g font-size="2.9" text-anchor="middle" fill="#5B6573">
+          <text x="13" y="21.4">7 Byte</text><text x="29" y="21.4">1</text><text x="46.5" y="21.4">6 Byte</text><text x="71.5" y="21.4">6 Byte</text><text x="92.5" y="21.4">2 Byte</text><text x="130" y="21.4">46 bis 1500 Byte</text><text x="168.5" y="21.4">4 Byte</text>
+        </g>
+        <path d="M101 5.6 V4 H159 V5.6" fill="none" stroke="#A85F00" stroke-width=".6"/>
+        <text x="130" y="3" font-size="2.9" text-anchor="middle" fill="#A85F00" font-weight="700">MTU: höchstens 1500 Byte</text>
+        <path d="M34 24.4 V26 H178 V24.4" fill="none" stroke="#0B0F14" stroke-width=".6"/>
+        <text x="106" y="30" font-size="3" text-anchor="middle" font-weight="700">Frame: 64 bis 1518 Byte</text>
+        <path d="M2 24.4 V26 H34 V24.4" fill="none" stroke="#5B6573" stroke-width=".5" stroke-dasharray="1 .8"/>
+        <text x="18" y="30" font-size="2.7" text-anchor="middle" fill="#5B6573">Takt, Beginn</text>
+      </svg>
+      <ul>
+        <li><b>Ethernet</b> ist in <b>IEEE 802.3</b> genormt. Der <b>Frame</b> ist seine Dateneinheit auf Schicht 2. Der <b>EtherType</b> sagt, was in den Nutzdaten steckt: <code>0x0800</code> IPv4, <code>0x0806</code> ARP, <code>0x86DD</code> IPv6. Mit der Prüfsumme <b>FCS</b> erkennt der Empfänger verfälschte Frames und verwirft sie. Nutzdaten unter 46 Byte werden aufgefüllt (Padding).</li>
+        <li>Eine <b>MAC-Adresse</b> hat 48 Bit, geschrieben als 6 Byte in Hexadezimal: <code>3C-52-A1-4E-07-1B</code> (Windows) oder <code>3c:52:a1:4e:07:1b</code> (Linux, Wireshark). Die ersten 3 Byte sind die Herstellerkennung <b>OUI</b>. <code>FF-FF-FF-FF-FF-FF</code> ist die <b>Broadcastadresse</b>: Dieser Frame geht an alle.</li>
+        <li><b>1000BASE-T</b> heißt: 1000 Mbit/s, Basisband, Twisted Pair. Heutige Ports arbeiten im <b>Vollduplex</b>: Sie senden und empfangen gleichzeitig. Per <b>Autonegotiation</b> handeln beide Seiten Geschwindigkeit und Duplex selbst aus.</li>
+      </ul>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">1</div>
+      <div>
+        <div class="a-kopf"><h3>Welches Feld ist gemeint?</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <table class="ausfuellen" style="--h:6.1mm">
+            <tr><th>Beschreibung</th><th style="width:34mm">Feld</th><th class="mitte" style="width:20mm">Byte</th></tr>
+            <tr><td>a) gibt an, welches Protokoll in den Nutzdaten steckt</td><td></td><td></td></tr>
+            <tr><td>b) Prüfsumme, mit der der Empfänger Übertragungsfehler erkennt</td><td></td><td></td></tr>
+            <tr><td>c) Bitfolge, mit der sich der Empfänger auf den Takt einstellt</td><td></td><td></td></tr>
+            <tr><td>d) Adresse des Geräts, das den Frame bekommen soll</td><td></td><td></td></tr>
+            <tr><td>e) enthält das Paket der Schicht darüber, z. B. ein IP-Paket</td><td></td><td></td></tr>
+            <tr><td>f) Adresse der Netzwerkkarte, die den Frame verschickt hat</td><td></td><td></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">2</div>
+      <div>
+        <div class="a-kopf"><h3>Rund um die MTU</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text" style="line-height:2.2">
+          Die MTU gibt an, wie viele Byte <span class="luecke" style="--b:30mm"></span> ein Frame höchstens transportiert; bei Ethernet sind es <span class="luecke" style="--b:16mm"></span> Byte.
+          Ohne Präambel und SFD ist ein Frame mindestens <span class="luecke" style="--b:12mm"></span> und höchstens <span class="luecke" style="--b:14mm"></span> Byte groß.
+          Eine ARP-Nachricht ist nur 28 Byte lang; der Absender füllt deshalb <span class="luecke" style="--b:12mm"></span> Byte auf.
+          Ein IP-Paket mit 4000 Byte passt nicht in einen Frame. Es muss auf mindestens <span class="luecke" style="--b:10mm"></span> Frames verteilt werden.
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">3</div>
+      <div>
+        <div class="a-kopf"><h3>Halb oder voll?</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <div class="zwei" style="grid-template-columns:92mm 1fr;align-items:start">
+            <table class="ausfuellen" style="--h:6.2mm">
+              <tr><th></th><th class="mitte" style="width:22mm">halbduplex</th><th class="mitte" style="width:22mm">vollduplex</th></tr>
+              <tr><td>a) Sprechfunkgerät</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+              <tr><td>b) Telefonat</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+              <tr><td>c) Switch-Port mit 1000BASE-T</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+              <tr><td>d) alter Hub mit vier PCs</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            </table>
+            <div>
+              <p>Ein Port arbeitet mit 1 Gbit/s im Vollduplex. Wie viele Daten kann er gleichzeitig senden und empfangen?</p>
+              <div class="linien" style="--n:2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 27 -->
+<section class="seite" data-nr="27">
+  <header class="kopf"><span class="wo"><b>2.2</b> Ethernet</span><span>Etappe 2 · Geräte verbinden</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">4</div>
+      <div>
+        <div class="a-kopf"><h3>MAC-Adressen lesen</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <table class="ausfuellen" style="--h:6.4mm">
+            <tr><th>MAC-Adresse</th><th class="mitte" style="width:15mm">gültig</th><th class="mitte" style="width:17mm">ungültig</th><th style="width:30mm">OUI</th><th style="width:52mm">Begründung oder Besonderheit</th></tr>
+            <tr><td class="geg">a) 3C-52-A1-4E-07-1B</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td><td></td></tr>
+            <tr><td class="geg">b) 00-1A-2B-6C-90</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td><td></td></tr>
+            <tr><td class="geg">c) ff:ff:ff:ff:ff:ff</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td><td></td></tr>
+            <tr><td class="geg">d) D8-9E-F3-10-4G-2C</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td><td></td></tr>
+            <tr><td class="geg">e) 3c:52:a1:9b:22:f0</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td></td><td></td></tr>
+          </table>
+          <p style="line-height:2.2">Welche zwei Netzwerkkarten stammen vom selben Hersteller? <span class="luecke" style="--b:22mm"></span> Wie viele Adressen kann ein Hersteller mit einer OUI vergeben? 2<sup><span class="luecke" style="--b:7mm;height:3.4mm"></span></sup> = <span class="luecke" style="--b:30mm"></span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">5</div>
+      <div>
+        <div class="a-kopf"><h3>Bezeichnungen entschlüsseln</h3><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Die Zahl vor BASE nennt die Datenrate (ohne Einheit: Mbit/s, mit G: Gbit/s). Danach folgt das Medium: T oder TX steht für Twisted Pair, S und L stehen für Glasfaser (kürzere und längere Strecken).</p>
+          <table class="ausfuellen" style="--h:6.2mm">
+            <tr><th>Bezeichnung</th><th>Datenrate</th><th>Medium</th><th>Bezeichnung</th><th>Datenrate</th><th>Medium</th></tr>
+            <tr><td class="geg">100BASE-TX</td><td></td><td></td><td class="geg">10GBASE-T</td><td></td><td></td></tr>
+            <tr><td class="geg">1000BASE-T</td><td></td><td></td><td class="geg">1000BASE-SX</td><td></td><td></td></tr>
+            <tr><td class="geg">2.5GBASE-T</td><td></td><td></td><td class="geg">10GBASE-LR</td><td></td><td></td></tr>
+          </table>
+          <p>Welche Bezeichnung wählst Du im Büro für die Arbeitsplätze, welche für den Anschluss des Servers, auf den alle zugreifen? Begründe kurz.</p>
+          <div class="linien" style="--n:2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">6</div>
+      <div>
+        <div class="a-kopf"><h3>Ein Frame in Wireshark</h3><span class="chip praxis">Praxis</span><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <div class="zwei" style="grid-template-columns:1fr 64mm;align-items:start;gap:4mm">
+<div class="term" style="font-size:7.2pt">&gt; Frame 5: 60 bytes on wire (480 bits)
+v Ethernet II, Src: d8:9e:f3:10:44:2c,
+               Dst: 3c:52:a1:4e:07:1b
+    Destination: 3c:52:a1:4e:07:1b
+    Source: d8:9e:f3:10:44:2c
+    Type: <b>ARP (0x0806)</b>
+    Padding: 000000000000000000000000…
+&gt; Address Resolution Protocol (reply)</div>
+            <div class="klein">
+              <p>a) Welches Protokoll steckt in den Nutzdaten? Woran erkennst Du es?</p>
+              <div class="linien" style="--n:1"></div>
+              <p>b) Wozu dient das Padding?</p>
+              <div class="linien" style="--n:1"></div>
+            </div>
+          </div>
+          <p>c) Wireshark zeigt 60 Byte, ein Frame hat aber mindestens 64 Byte. Welches Feld fehlt im Mitschnitt?</p>
+          <div class="linien" style="--n:1"></div>
+        </div>
+      </div>
+    </div>
+    <div class="aufgabe">
+      <div class="a-nr">7</div>
+      <div>
+        <div class="a-kopf"><h3>Bytes lesen</h3><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Im unteren Fenster zeigt Wireshark die Bytes eines Frames hexadezimal, 16 Byte pro Zeile; vorne steht die Position. So beginnt ein Frame, den ein Client im Büro verschickt:</p>
+<div class="term" style="background:#FFFFFF;color:#0B0F14;border:1px solid #CBD3DD;font-size:9pt;letter-spacing:.04em;line-height:1.7">0000   ff ff ff ff ff ff 3c 52 a1 4e 07 1b 08 06 00 01
+0010   08 00 06 04 00 01 3c 52 a1 4e 07 1b c0 a8 0a 17
+0020   00 00 00 00 00 00 c0 a8 0a 2a</div>
+          <p>a) Rahme im Kasten die Ziel-MAC-Adresse, die Quell-MAC-Adresse und den EtherType ein.</p>
+          <p style="line-height:2.2">b) Ziel-MAC: <span class="luecke" style="--b:42mm"></span> Quell-MAC: <span class="luecke" style="--b:42mm"></span><br>
+          Protokoll in den Nutzdaten: <span class="luecke" style="--b:24mm"></span> Der Frame geht an <span class="luecke" style="--b:46mm"></span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 28 -->
+<section class="seite" data-nr="28">
+  <header class="kopf"><span class="wo"><b>2.2</b> Ethernet</span><span>Etappe 2 · Geräte verbinden</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">8</div>
+      <div>
+        <div class="a-kopf"><h3>Nur 100 Mbit/s am Arbeitsplatz</h3><span class="chip buero">Am Büro</span><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Alle Geräte im Büro können 1000BASE-T. Links Arbeitsplatz 4 (Windows), rechts Arbeitsplatz 9 (Linux):</p>
+          <div class="zwei" style="gap:3mm">
+<div class="term" style="font-size:7pt">PS C:\&gt; Get-NetAdapter | fl Name,LinkSpeed,FullDuplex
+
+Name       : Ethernet
+LinkSpeed  : <b>100 Mbps</b>
+FullDuplex : True</div>
+<div class="term" style="font-size:7.2pt">$ ethtool enp3s0
+Settings for enp3s0:
+        Speed: <b>1000Mb/s</b>
+        Duplex: Full
+        Auto-negotiation: on
+        Link detected: yes</div>
+          </div>
+          <p>a) Welcher Arbeitsplatz hat ein Problem? Woran erkennst Du es?</p>
+          <div class="linien" style="--n:1"></div>
+          <p>b) 1000BASE-T braucht alle vier Adernpaare, 100BASE-TX nur zwei. Nenne zwei mögliche Ursachen und wie Du sie prüfst.</p>
+          <div class="linien" style="--n:2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">9</div>
+      <div>
+        <div class="a-kopf"><h3>Früher: CSMA/CD</h3><span class="stufe s3"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Früher teilten sich alle Geräte am Hub eine Leitung. Nummeriere die Schritte von CSMA/CD.</p>
+          <div class="zwei-eng" style="grid-template-columns:1fr 1fr;font-size:8.4pt">
+            <div><span class="box" style="width:5mm;height:5mm"></span> Kollision erkannt: ein Störsignal senden</div>
+            <div><span class="box" style="width:5mm;height:5mm"></span> zufällig lange warten, dann neu versuchen</div>
+            <div><span class="box" style="width:5mm;height:5mm"></span> Leitung abhören: Ist sie frei?</div>
+            <div><span class="box" style="width:5mm;height:5mm"></span> senden und dabei weiter mithören</div>
+          </div>
+          <p>Erkläre, warum ein Switch-Port im Vollduplex ohne CSMA/CD auskommt.</p>
+          <div class="linien" style="--n:2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pruefung">
+      <span class="punkte">6 Punkte</span>
+      <span class="label">Wie in der Prüfung</span>
+      <p class="situation">Im Datenblatt der Netzwerkkarten steht: „10/100/1000BASE-T, auto-negotiation, full duplex“.</p>
+      <p>a) Erläutern Sie die Angabe 1000BASE-T. <span class="leise">(2 Punkte)</span></p>
+      <div class="linien" style="--n:1"></div>
+      <p>b) Erklären Sie, wozu Autonegotiation dient. <span class="leise">(2 Punkte)</span></p>
+      <div class="linien" style="--n:2"></div>
+      <p>c) Nennen Sie die MTU bei Ethernet und erklären Sie den Begriff. <span class="leise">(2 Punkte)</span></p>
+      <div class="linien" style="--n:1"></div>
+    </div>
+
+    <div class="zwei" style="margin-top:auto">
+      <div class="wortschatz">
+        <span class="label dunkel">Fachwortschatz</span>
+        <table>
+          <tr><td>Nutzdaten</td><td>payload</td></tr>
+          <tr><td>Prüfsumme (FCS)</td><td>frame check sequence</td></tr>
+          <tr><td>Herstellerkennung (OUI)</td><td>org. unique identifier</td></tr>
+          <tr><td>MTU</td><td>maximum transmission unit</td></tr>
+          <tr><td>Vollduplex</td><td>full duplex</td></tr>
+          <tr><td>automatische Aushandlung</td><td>auto-negotiation</td></tr>
+        </table>
+      </div>
+      <div class="kann">
+        <span class="label dunkel">Das kann ich</span>
+        <table>
+          <tr><td>den Aufbau eines Frames beschreiben</td><td class="ref">1, 2, 6, 7</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>MAC-Adressen lesen und prüfen</td><td class="ref">4, 7</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Bezeichnungen wie 1000BASE-T erklären</td><td class="ref">5, P</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Geschwindigkeit und Duplex prüfen</td><td class="ref">3, 8</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Kür: CSMA/CD erklären</td><td class="ref">9</td><td class="hak"><span class="box"></span></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="weiter"><span class="leise" style="border:none;padding:0;background:none">Weiter</span><i>›</i><span>Wireshark-Mitschnitt</span><i>›</i><span>Selbstüberprüfung</span><i>›</i><span class="ziel">Kompetenznachweis</span></div>
+  </div>
+  <footer class="fuss"></footer>
+</section>

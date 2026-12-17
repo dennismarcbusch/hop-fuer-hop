@@ -1,0 +1,18 @@
+<h3>2.1 Schichtenmodelle (S. 23–25)</h3>
+<div class="l"><b class="n">1</b> a) 1 Bitübertragungsschicht · b) 3 Vermittlungsschicht · c) 7 Anwendungsschicht · d) 2 Sicherungsschicht · e) 4 Transportschicht · f) 6 Darstellungsschicht · g) 5 Sitzungsschicht</div>
+<div class="l"><b class="n">2</b> HTTPS 7 · Switch 2 · UDP 4 · Lichtwellenleiter 1 · IP-Adresse 3 · MAC-Adresse 2 · DNS 7 · Router 3 · Portnummer 4 · RJ45-Stecker 1 · ICMP 3 · Ethernet-Frame 2 · TCP 4 · IPv6 3 · Zeichenkodierung UTF-8 6 · Medienkonverter 1</div>
+<div class="l"><b class="n">3</b> Schicht 4: TCP-Header (bei UDP: UDP-Header), Segment · Schicht 3: IP-Header, Paket · Schicht 2: Ethernet-Header vorne und FCS hinten, Frame · Schicht 1: Bits. Nur die Sicherungsschicht (Schicht 2) hängt hinten etwas an: den Trailer FCS (Frame Check Sequence). Mit dieser Prüfsumme erkennt der Empfänger, ob der Frame unterwegs verfälscht wurde.</div>
+<div class="l"><b class="n">4</b> Reihenfolge der Zeilen von oben: 5 · 1 · 4 · 2 · 3. Die Sicherungsschicht verwirft den Frame, weil er nicht für dieses Gerät bestimmt ist. (Ausnahmen: Multicast-Frames, die das Gerät empfangen will, und der Mitschnittmodus von Wireshark.)</div>
+<div class="l"><b class="n">5</b> a)
+  <table>
+    <tr><th>Zeile</th><th>OSI</th><th>TCP/IP</th><th>Adressen oder Nummern</th></tr>
+    <tr><td>Frame</td><td>1</td><td>Netzzugang</td><td>keine; Länge 543 Byte = 4344 Bit</td></tr>
+    <tr><td>Ethernet II</td><td>2</td><td>Netzzugang</td><td>MAC: Quelle 3c:52:a1:4e:07:1b, Ziel d8:9e:f3:10:44:2c</td></tr>
+    <tr><td>IPv4</td><td>3</td><td>Internet</td><td>IP: Quelle 192.168.10.23, Ziel 192.168.10.10</td></tr>
+    <tr><td>TCP</td><td>4</td><td>Transport</td><td>Ports: Quelle 51734 (Client), Ziel 80 (Webserver)</td></tr>
+    <tr><td>HTTP</td><td>7 (5–7)</td><td>Anwendung</td><td>keine</td></tr>
+  </table>
+  Die Zeile „Frame“ sind Angaben von Wireshark selbst zur Übertragung (Länge ohne Präambel und ohne FCS). b) Meist: Frame, Ethernet II, Internet Protocol Version 4 (oder 6), Transmission Control Protocol (oder UDP), dann die Anwendung; bei HTTPS steht dort „Transport Layer Security“.</div>
+<div class="l"><b class="n">6</b> a) 1 · b) 7 · c) 3 · d) 4 · e) 2 (die Prüfsumme wird auf Schicht 2 geprüft; die Ursache liegt oft auf Schicht 1, z. B. ein beschädigtes Kabel). Jede Schicht setzt eine funktionierende Schicht darunter voraus: Ohne Verbindung auf Schicht 1 kann darüber nichts funktionieren. Außerdem sind Kabel und Link-LED schnell und ohne Werkzeug geprüft.</div>
+<div class="l"><b class="n">7</b> a) Segment 1480 Byte · Paket 1500 Byte · Frame 1518 Byte · 1460 : 1518 ≈ 96,2 % b) Segment 21 Byte · Paket 41 Byte · Frame 64 Byte (14 + 41 + 4 = 59 Byte, um 5 Byte auf 64 Byte aufgefüllt) · 1 : 64 ≈ 1,6 %. Bei sehr kleinen Daten besteht der Frame fast nur aus Verpackung.</div>
+<div class="l"><b class="n">P</b> a) Zwei von: zerlegt die Kommunikation in überschaubare Teilaufgaben · Geräte und Programme verschiedener Hersteller arbeiten über genormte Schnittstellen zusammen · eine Schicht lässt sich austauschen, ohne die anderen zu ändern (z. B. WLAN statt Ethernet) · Fehler lassen sich Schicht für Schicht eingrenzen · gemeinsame Fachsprache. b) Beim Senden setzt jede Schicht ihren Header vor die Daten der Schicht darüber. Auf Schicht 2 wird das IP-Paket in einen Frame verpackt: davor der Ethernet-Header mit Ziel- und Quell-MAC-Adresse und EtherType, dahinter die Prüfsumme FCS. Der Empfänger entfernt die Teile in umgekehrter Reihenfolge. c) Switch: Schicht 2, MAC-Adressen · Router: Schicht 3, IP-Adressen (je 1 Punkt).</div>

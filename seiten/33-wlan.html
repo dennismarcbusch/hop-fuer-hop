@@ -1,0 +1,177 @@
+<!-- ================================================================ 33 -->
+<section class="seite" data-nr="33">
+  <header class="kopf"><span class="wo"><b>2.5</b> WLAN</span><span>Etappe 2 · Geräte verbinden</span></header>
+  <div class="inhalt">
+    <div class="thema-kopf">
+      <div>
+        <div class="nr">THEMA 2.5</div>
+        <h1>WLAN<span class="cursor">_</span></h1>
+        <p class="kurz">Welche WLAN-Standards es gibt, wie Du Frequenzband und Kanal wählst und wie Du ein Funknetz mit Gastzugang sicher einrichtest.</p>
+      </div>
+      <div class="buffet">
+        <div><span class="label dunkel">Im Lernbuffet</span>
+          <ul><li>Infoseite WLAN</li><li>Video</li><li>Input (freiwillig)</li><li>Packet Tracer</li><li>Selbstüberprüfung</li></ul>
+        </div>
+        <div class="qr">QR<br>zum<br>Thema</div>
+      </div>
+    </div>
+
+    <div class="blick">
+      <span class="label">Auf einen Blick</span>
+      <table class="ausfuellen" style="--h:auto;font-size:8pt;background:#FFFFFF">
+        <tr><th>Name</th><th>Standard</th><th>Frequenzbänder</th><th>höchste Datenrate (brutto, theoretisch)</th></tr>
+        <tr><td style="padding:.7mm 1.6mm"><b>Wi-Fi 4</b></td><td class="geg">IEEE 802.11n</td><td>2,4 und 5 GHz</td><td>600 Mbit/s</td></tr>
+        <tr><td style="padding:.7mm 1.6mm"><b>Wi-Fi 5</b></td><td class="geg">IEEE 802.11ac</td><td>5 GHz</td><td>6,9 Gbit/s</td></tr>
+        <tr><td style="padding:.7mm 1.6mm"><b>Wi-Fi 6</b> / <b>6E</b></td><td class="geg">IEEE 802.11ax</td><td>2,4 und 5 GHz, bei 6E auch 6 GHz</td><td>9,6 Gbit/s</td></tr>
+        <tr><td style="padding:.7mm 1.6mm"><b>Wi-Fi 7</b></td><td class="geg">IEEE 802.11be</td><td>2,4, 5 und 6 GHz</td><td>rund 46 Gbit/s</td></tr>
+      </table>
+      <ul style="margin-top:1.4mm">
+        <li><b>2,4 GHz</b> reicht am weitesten, ist aber voll: In Europa gibt es die Kanäle 1 bis 13, bei 20 MHz Breite überschneiden sich nur 1, 6, 11 (oder 1, 5, 9, 13) nicht. <b>5 GHz</b> und <b>6 GHz</b> bieten viel mehr Kanäle und Datenrate, aber weniger Reichweite.</li>
+        <li>Die <b>SSID</b> ist der Name des Funknetzes. Verschlüsselt wird mit <b>WPA3</b>, für ältere Geräte notfalls WPA2; WEP und WPA gelten als geknackt. Gäste kommen in ein eigenes <b>Gastnetz</b> mit Internet, aber ohne Zugriff auf das Büronetz.</li>
+        <li>Ein <b>Access Point</b> verbindet Funkgeräte mit dem kabelgebundenen Netz. Ein <b>WLAN-Router</b> vereint Router, Switch, Access Point und meist einen DHCP-Server.</li>
+        <li>Alle Geräte einer Funkzelle teilen sich einen Kanal; es sendet immer nur eines. Mit <b>CSMA/CA</b> hört ein Gerät vor dem Senden, ob der Kanal frei ist, wartet eine zufällige Zeit, und der Empfänger bestätigt jeden Frame.</li>
+      </ul>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">1</div>
+      <div>
+        <div class="a-kopf"><h3>Welches Band?</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <table class="ausfuellen" style="--h:5.4mm">
+            <tr><th>Kreuze an, auch mehrere je Zeile.</th><th class="mitte" style="width:18mm">2,4 GHz</th><th class="mitte" style="width:18mm">5 GHz</th><th class="mitte" style="width:18mm">6 GHz</th></tr>
+            <tr><td>a) größte Reichweite, kommt am besten durch Wände</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>b) wird von Wi-Fi 5 (IEEE 802.11ac) genutzt</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>c) nur mit Wi-Fi 6E oder Wi-Fi 7 nutzbar</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>d) Hier funken auch Bluetooth-Geräte und Mikrowellenherde.</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>e) wird von Wi-Fi 7 (IEEE 802.11be) genutzt</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">2</div>
+      <div>
+        <div class="a-kopf"><h3>Sicher oder nicht?</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <table class="ausfuellen" style="--h:5.4mm">
+            <tr><th>Einstellung am Access Point</th><th class="mitte" style="width:20mm">unsicher</th><th class="mitte" style="width:26mm">nur notfalls</th><th class="mitte" style="width:22mm">empfohlen</th></tr>
+            <tr><td>a) WEP</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>b) WPA3-Personal mit einer langen Passphrase</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>c) offenes WLAN, die SSID ist versteckt</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>d) WPA2/WPA3 gemischt, weil ein alter Beamer nur WPA2 kann</td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+            <tr><td>e) WPA2 mit dem Passwort <span class="mono">lifestyle1</span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td><td class="mitte"><span class="box"></span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">3</div>
+      <div>
+        <div class="a-kopf"><h3>Zwölf Laptops, ein Kanal</h3><span class="stufe s1"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Beim Kundentermin laden 12 Laptops gleichzeitig große Pläne, der Access Point schafft real etwa 600&nbsp;Mbit/s. Wie viel bleibt jedem Laptop höchstens? Warum ist es in der Praxis noch weniger? Denk an CSMA/CA.</p>
+          <div class="linien" style="--n:2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="fuss"></footer>
+</section>
+
+<!-- ================================================================ 34 -->
+<section class="seite" data-nr="34">
+  <header class="kopf"><span class="wo"><b>2.5</b> WLAN</span><span>Etappe 2 · Geräte verbinden</span></header>
+  <div class="inhalt">
+    <div class="aufgabe">
+      <div class="a-nr">4</div>
+      <div>
+        <div class="a-kopf"><h3>Kanäle im 2,4-GHz-Band</h3><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Kanal n hat die Mittenfrequenz 2407 MHz + 5 MHz · n und ist hier 20 MHz breit.</p>
+          <svg viewBox="0 7 170 23" style="width:100%;height:auto;display:block">
+            <path d="M8.8 23 Q27.8 -2 46.8 23" fill="#F4F6F8" stroke="#5B6573" stroke-width=".7" stroke-dasharray="1.6 1"/>
+            <path d="M4 23 H166" stroke="#0B0F14" stroke-width=".8"/>
+            <g stroke="#0B0F14" stroke-width=".6">
+              <path d="M27.8 21.6 V24.4 M37.3 21.6 V24.4 M46.8 21.6 V24.4 M56.3 21.6 V24.4 M65.8 21.6 V24.4 M75.3 21.6 V24.4 M84.8 21.6 V24.4 M94.3 21.6 V24.4 M103.8 21.6 V24.4 M113.3 21.6 V24.4 M122.8 21.6 V24.4 M132.3 21.6 V24.4 M141.8 21.6 V24.4"/>
+              <path d="M5 20 V26 M163.7 20 V26" stroke="#A85F00" stroke-width=".9"/>
+            </g>
+            <g font-size="3.4" text-anchor="middle"><text x="27.8" y="28.6">1</text><text x="37.3" y="28.6">2</text><text x="46.8" y="28.6">3</text><text x="56.3" y="28.6">4</text><text x="65.8" y="28.6">5</text><text x="75.3" y="28.6">6</text><text x="84.8" y="28.6">7</text><text x="94.3" y="28.6">8</text><text x="103.8" y="28.6">9</text><text x="113.3" y="28.6">10</text><text x="122.8" y="28.6">11</text><text x="132.3" y="28.6">12</text><text x="141.8" y="28.6">13</text></g>
+            <g font-size="2.9" fill="#A85F00"><text x="5" y="18.4" text-anchor="middle">2400</text><text x="165" y="18.4" text-anchor="end">2483,5 MHz</text></g>
+            <text x="27.8" y="19.6" font-size="2.9" text-anchor="middle" fill="#5B6573">Kanal 1</text>
+          </svg>
+          <p style="line-height:2.2">a) Mittenfrequenz Kanal 6: <span class="luecke" style="--b:18mm"></span> MHz, Kanal 11: <span class="luecke" style="--b:18mm"></span> MHz, Kanal 13: <span class="luecke" style="--b:18mm"></span> MHz</p>
+          <p>b) Zeichne die Kanäle 6 und 11 ein. c) Ein Nachbar-WLAN funkt auf Kanal 3. Mit welchen Kanälen überlappt es? Welchen Kanal wählst Du für das Büro?</p>
+          <div class="linien" style="--n:1"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aufgabe">
+      <div class="a-nr">5</div>
+      <div>
+        <div class="a-kopf"><h3>Access Point für den Besprechungsraum planen</h3><span class="chip buero">Am Büro</span><span class="stufe s2"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+                    <table class="ausfuellen" style="--h:5.4mm">
+            <tr><td style="width:64mm">SSIDs für das Team und für Gäste</td><td></td></tr>
+            <tr><td>Verschlüsselung</td><td></td></tr>
+            <tr><td>Frequenzband und Kanal</td><td></td></tr>
+            <tr><td>So bleibt das Gastnetz getrennt</td><td></td></tr>
+            <tr><td>Stromversorgung des Access Points</td><td></td></tr>
+            <tr><td>So spart Ihr Energie</td><td></td></tr>
+          </table>
+          <p>Warum setzt Ihr einen Access Point ein und keinen zweiten WLAN-Router?</p>
+          <div class="linien" style="--n:1"></div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="aufgabe">
+      <div class="a-nr">6</div>
+      <div>
+        <div class="a-kopf"><h3>Ein Passwort für alle?</h3><span class="stufe s3"><i></i><i></i><i></i></span></div>
+        <div class="a-text">
+          <p>Bei WPA3-Personal teilen sich alle ein Passwort. Bei <b>WPA3-Enterprise</b> meldet sich jede Person mit eigenen Zugangsdaten an, ein <b>RADIUS-Server</b> prüft sie. Erkläre den Vorteil, wenn eine Mitarbeiterin die Firma verlässt.</p>
+          <div class="linien" style="--n:1"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pruefung">
+      <span class="punkte">4 Punkte</span>
+      <span class="label">Wie in der Prüfung</span>
+      <p>a) Vergleichen Sie die Frequenzbänder 2,4 GHz und 5 GHz in zwei Merkmalen. <span class="leise">(2 Punkte)</span></p>
+      <div class="linien" style="--n:2"></div>
+      <p>b) Erläutern Sie, warum Gäste ein eigenes Gastnetz bekommen. <span class="leise">(2 Punkte)</span></p>
+      <div class="linien" style="--n:1"></div>
+    </div>
+
+    <div class="zwei" style="margin-top:auto">
+      <div class="wortschatz">
+        <span class="label dunkel">Fachwortschatz</span>
+        <table>
+          <tr><td>Frequenzband</td><td>frequency band</td></tr>
+          <tr><td>Kanal</td><td>channel</td></tr>
+          <tr><td>Netzname (SSID)</td><td>service set identifier</td></tr>
+          <tr><td>Gastnetz</td><td>guest network</td></tr>
+          <tr><td>Kollisionsvermeidung</td><td>collision avoidance</td></tr>
+        </table>
+      </div>
+      <div class="kann">
+        <span class="label dunkel">Das kann ich</span>
+        <table>
+          <tr><td>Wi-Fi-Standards und Bänder zuordnen</td><td class="ref">1, P</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Verschlüsselung beurteilen</td><td class="ref">2</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>überschneidungsfreie Kanäle wählen</td><td class="ref">4</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>ein WLAN mit Gastnetz planen</td><td class="ref">3, 5, P</td><td class="hak"><span class="box"></span></td></tr>
+          <tr><td>Kür: WPA-Enterprise erklären</td><td class="ref">6</td><td class="hak"><span class="box"></span></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="weiter"><span class="leise" style="border:none;padding:0;background:none">Weiter</span><i>›</i><span>Simulation in Packet Tracer</span><i>›</i><span>Selbstüberprüfung</span><i>›</i><span class="ziel">Kompetenznachweis</span></div>
+  </div>
+  <footer class="fuss"></footer>
+</section>

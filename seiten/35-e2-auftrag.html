@@ -1,0 +1,65 @@
+<!-- ================================================================ 35 -->
+<section class="seite" data-nr="35">
+  <header class="kopf"><span class="wo"><b>Auftrag am Büro</b> Etappe 2</span><span>Etappe 2 · Geräte verbinden</span></header>
+  <div class="inhalt">
+    <div>
+      <div class="rechts-oben"><span class="label">Auftrag am Büro · Etappe 2</span><span><span class="chip">Zu zweit</span> <span class="chip praxis">Praxis</span></span></div>
+      <h1 style="margin-top:1mm">Inbetriebnahmeprotokoll mit Mitschnitt<span class="cursor">_</span></h1>
+    </div>
+    <p>Die LIFestyle Architekten wollen schriftlich sehen, dass ihre Arbeitsplätze richtig am Switch hängen. Schließt im Übungsbüro zwei Clients an und schneidet mit Wireshark den ersten ping mit. Der Router bleibt bis Etappe 3 getrennt; ohne DHCP-Server nehmen sich die Clients eine Adresse aus <code>169.254.0.0/16</code> (APIPA), außer Eure Lehrkraft gibt Adressen vor. Gebt die Seite als Foto in ByCS ab („Inbetriebnahmeprotokoll“).</p>
+    <p style="line-height:2.2">Namen <span class="luecke" style="--b:56mm"></span> Datum <span class="luecke" style="--b:22mm"></span> Switch (Modell) <span class="luecke" style="--b:36mm"></span></p>
+
+    <div>
+      <h3 style="margin-bottom:1.4mm">1 · Anschließen</h3>
+      <table class="ausfuellen" style="--h:6mm">
+        <tr><th style="width:22mm">Client</th><th style="width:22mm">Dose</th><th class="mitte" style="width:26mm">Patchfeld-Port</th><th class="mitte" style="width:22mm">Switch-Port</th><th class="mitte" style="width:20mm">Link-LED</th><th>Geschwindigkeit</th><th class="mitte" style="width:22mm">Duplex</th></tr>
+        <tr><td>Client 1</td><td></td><td></td><td></td><td class="mitte"><span class="box"></span></td><td></td><td></td></tr>
+        <tr><td>Client 2</td><td></td><td></td><td></td><td class="mitte"><span class="box"></span></td><td></td><td></td></tr>
+      </table>
+      <p class="klein" style="margin-top:1.2mm">Geschwindigkeit und Duplex: Windows <code>Get-NetAdapter</code> oder Status des Netzwerkadapters, Linux <code>ethtool</code>.</p>
+    </div>
+
+    <div>
+      <h3 style="margin-bottom:1.4mm">2 · Clients erfassen</h3>
+      <table class="ausfuellen" style="--h:6mm">
+        <tr><th style="width:22mm">Client</th><th style="width:34mm">Hostname</th><th>MAC-Adresse (Physische Adresse)</th><th style="width:30mm">Hersteller (OUI)</th><th style="width:36mm">IPv4-Adresse</th></tr>
+        <tr><td>Client 1</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Client 2</td><td></td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="klein" style="margin-top:1.2mm"><code>ipconfig /all</code> zeigt Hostname, MAC- und IPv4-Adresse. Den Hersteller nennt Wireshark vor der MAC-Adresse.</p>
+    </div>
+
+    <div>
+      <h3 style="margin-bottom:1.4mm">3 · Mitschnitt: der erste ping</h3>
+      <p class="klein">Wireshark auf Client 1 starten, Anzeigefilter <code>arp or icmp</code>. Als Administrator <code>arp -d *</code>, dann Client 2 anpingen. Fehlt die Antwort, blockiert oft die Firewall von Client 2 (Lehrkraft fragen); ARP seht Ihr trotzdem.</p>
+      <table class="ausfuellen" style="--h:6mm;margin-top:1.2mm">
+        <tr><th style="width:44mm">Was passiert?</th><th>Quell-MAC-Adresse</th><th>Ziel-MAC-Adresse</th><th class="mitte" style="width:34mm">Broad-/Unicast</th></tr>
+        <tr><td>ARP-Request</td><td></td><td></td><td></td></tr>
+        <tr><td>ARP-Reply</td><td></td><td></td><td></td></tr>
+        <tr><td>ping: Echo-Anfrage (ICMP)</td><td></td><td></td><td></td></tr>
+        <tr><td>ping: Echo-Antwort (ICMP)</td><td></td><td></td><td></td></tr>
+      </table>
+    </div>
+
+    <div>
+      <h3 style="margin-bottom:1.4mm">4 · Die Echo-Anfrage Schicht für Schicht</h3>
+      <table class="ausfuellen" style="--h:6mm">
+        <tr><th style="width:62mm">Zeile in der Detailansicht</th><th class="mitte" style="width:26mm">OSI-Schicht</th><th>eine Angabe aus dieser Zeile</th></tr>
+        <tr><td class="mono">Frame …</td><td></td><td></td></tr>
+        <tr><td class="mono">Ethernet II …</td><td></td><td></td></tr>
+        <tr><td class="mono">Internet Protocol Version 4 …</td><td></td><td></td></tr>
+        <tr><td class="mono">Internet Control Message Protocol</td><td></td><td></td></tr>
+      </table>
+    </div>
+
+    <div>
+      <h3 style="margin-bottom:1.4mm">5 · Rückblick</h3>
+      <div class="zwei" style="gap:6mm">
+        <div><p class="klein">Was lief gut? Was würdet Ihr beim nächsten Mal anders machen?</p><div class="linien" style="--n:3"></div></div>
+        <div><p class="klein">Kann Euer Switch laut Datenblatt IEEE 802.3az? Was bringt das, wenn abends die Clients aus sind?</p><div class="linien" style="--n:3"></div></div>
+      </div>
+    </div>
+    <p class="klein leise" style="margin-top:auto">Lehrplan Lernfeld 3: Kompetenzen K2 (Komponenten und Standards ermitteln), K4 (Clients einbinden), K5 (prüfen und protokollieren), K6 (reflektieren, Energie).</p>
+  </div>
+  <footer class="fuss"></footer>
+</section>
