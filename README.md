@@ -95,4 +95,14 @@ Die Situation: Die LIFestyle Architekten GmbH zieht in neue Büroräume mit 15 A
 4. **Quelle:** Nach Freigabe des Musters die Aufgaben je Thema als Markdoc-Datei neben `thema.mdoc` führen und das Heft daraus bauen, damit Kompetenzen und Lernbuffet aus einer Quelle kommen? Der Entwurf ist von Hand gesetzt.
 5. **Situation:** Text der E-Mail und Grundriss mit dem ITS10-Kurs in ByCS abgleichen.
 6. **Fachliche Prüfung:** Aufgaben und Lösungen sind von Claude und nicht von einer Lehrkraft geprüft.
-7. **Lizenz:** Das Repo ist öffentlich, hat aber noch keine Lizenz.
+
+## Lizenz
+
+Hop für Hop steht unter der Lizenz
+[Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/deed.de).
+Das gilt für alles in diesem Repository: Heftseiten, Lösungen, Grafiken, Bilder und Code. Ausgenommen sind die Schriften in `schrift/` (Inter und JetBrains Mono); sie stehen unter der SIL Open Font License 1.1, die Lizenztexte liegen dort.
+Der vollständige Lizenztext steht in [`LICENSE`](LICENSE).
+
+Du darfst das Heft nutzen, drucken, verändern und weitergeben, auch kommerziell. Bedingung: Du nennst den Urheber und gibst Deine Fassung unter derselben Lizenz weiter.
+
+Namensnennung: „Hop für Hop“ von Dennis Busch, <https://github.com/dennismarcbusch/hop-fuer-hop>, CC BY-SA 4.0.

@@ -183,7 +183,7 @@ svg text{font-family:var(--mono)}
 .toc td{padding:.42mm 0;border-bottom:1px dotted var(--line2)}
 .toc td.s{font-family:var(--mono);font-weight:700;text-align:right;width:12mm}
 .toc td.n{font-family:var(--mono);color:var(--muted);width:10mm;font-size:7.6pt}
-.toc tr.etappe td{border-bottom:1.5px solid var(--ink);padding-top:1.9mm;font-family:var(--mono);font-weight:800;font-size:9pt}
+.toc tr.etappe td{border-bottom:1.5px solid var(--ink);padding-top:1.5mm;font-family:var(--mono);font-weight:800;font-size:9pt}
 .toc tr.etappe td.n{color:var(--amber-text)}
 .toc tr.extra td{color:#2A323C;font-style:italic}
 .toc .probe{display:inline-block;width:2.2mm;height:2.2mm;border-radius:50%;background:var(--amber);border:.6px solid var(--ink);margin-left:1.6mm;vertical-align:.2mm}
